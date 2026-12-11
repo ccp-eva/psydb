@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
     gatherLocationsFromLabProcedureSettings
 } from '@mpieva/psydb-common-lib';
 
+import { useI18N } from '@mpieva/psydb-ui-contexts';
 import { useFetchAll } from '@mpieva/psydb-ui-hooks';
 import { LoadingIndicator, TabNav } from '@mpieva/psydb-ui-layout';
 
 import LocationCalendarList from './location-calendar-list';
+import getLocationIdsEnabledForSubjectTypes from './get-location-ids-enabled-for-subject-types';
 
 
 const StudyInhouseLocations = (ps) => {
@@ -17,6 +19,8 @@ const StudyInhouseLocations = (ps) => {
         studyRecordType,
 
         subjectRecordType,
+        // only show locations enabled for all of these subject types
+        subjectTypeKeys,
         currentExperimentId,
         currentExperimentType,
         currentSubjectRecord,
@@ -47,6 +51,15 @@ const StudyInhouseLocations = (ps) => {
         // used to force update of the calendar
         calendarRevision = 0,
     } = ps;
+
+    var [{ translate }] = useI18N();
+
+    // NOTE: used when the parent does not control the active tab
+    var [ localLocationType, setLocalLocationType ] = useState();
+    if (!onSelectLocationType) {
+        activeLocationType = localLocationType;
+        onSelectLocationType = setLocalLocationType;
+    }
 
     var [ didFetch, fetched, isTransmitting ] = useFetchAll((agent) => ({
         customTypes: agent.readCustomRecordTypeMetadata(),
@@ -86,7 +99,32 @@ const StudyInhouseLocations = (ps) => {
         settingRecords
     });
 
-    var tabs = Object.keys(locations).map(type => ({
+    var enabledLocationIds = undefined;
+    if (subjectTypeKeys && subjectTypeKeys.length > 0) {
+        enabledLocationIds = getLocationIdsEnabledForSubjectTypes({
+            settingRecords, subjectTypeKeys
+        });
+
+        var filtered = {};
+        for (var [ type, ids ] of Object.entries(locations)) {
+            var enabledIds = ids.filter(id => enabledLocationIds.includes(id));
+            if (enabledIds.length > 0) {
+                filtered[type] = enabledIds;
+            }
+        }
+        locations = filtered;
+    }
+
+    var locationTypeKeys = Object.keys(locations);
+    if (locationTypeKeys.length < 1) {
+        return (
+            <div className='p-3 text-muted'>
+                <i>{ translate('No rooms are available for the subject types of this appointment.') }</i>
+            </div>
+        )
+    }
+
+    var tabs = locationTypeKeys.map(type => ({
         key: type,
         label: (
             settingRelated.relatedCustomRecordTypes.location[type]
@@ -94,8 +132,8 @@ const StudyInhouseLocations = (ps) => {
         )
     }))
 
-    if (!activeLocationType) {
-        activeLocationType = Object.keys(locations)[0];
+    if (!activeLocationType || !locations[activeLocationType]) {
+        activeLocationType = locationTypeKeys[0];
     }
 
     //console.log('L', locationCalendarListClassName);
@@ -116,6 +154,7 @@ const StudyInhouseLocations = (ps) => {
 
                 settingRecords,
                 settingRelated,
+                enabledLocationIds,
 
                 currentExperimentId,
                 currentExperimentType,

@@ -41,6 +41,7 @@ const LocationCalendarList = (ps) => {
         
         settingRecords,
         settingRelated,
+        enabledLocationIds,
 
         currentPageStart,
         currentPageEnd,
@@ -96,6 +97,12 @@ const LocationCalendarList = (ps) => {
         reservationRecords,
         experimentRecords
     } = fetched.data;
+
+    if (enabledLocationIds) {
+        locationRecords = locationRecords.filter(it => (
+            enabledLocationIds.includes(it._id)
+        ));
+    }
 
     return (
         <div className={ className }>

@@ -572,6 +572,10 @@ module.exports = [
         de: 'Nicht in Altersfenster'
     },
     {
+        en: 'No rooms are available for the subject types of this appointment.',
+        de: 'Für die Proband:innen-Typen dieses Termins sind keine Räume verfügbar.'
+    },
+    {
         en: 'Missing Testing Permission',
         de: 'Keine Testerlaubnis'
     },

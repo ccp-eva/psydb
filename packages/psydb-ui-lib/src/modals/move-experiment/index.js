@@ -1,6 +1,7 @@
 import React from 'react';
 
 import enums from '@mpieva/psydb-schema-enums';
+import { unique } from '@mpieva/psydb-core-utils';
 import { demuxed } from '@mpieva/psydb-ui-utils';
 import {
     useFetch,
@@ -112,6 +113,11 @@ const RescheduleExperimentModalBody = (ps) => {
             <StudyInhouseLocations { ...({
                 studyId,
                 studyRecordType,
+                subjectTypeKeys: unique(
+                    experimentData.record.state.subjectData.map(
+                        it => it.subjectType
+                    )
+                ),
 
                 __useNewCanSelect: true,
                 //activeLocationType={ 'instituteroom' }
