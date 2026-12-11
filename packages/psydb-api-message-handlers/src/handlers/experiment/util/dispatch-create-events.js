@@ -115,7 +115,7 @@ var dispatchCreateEvents = async ({
                 studyId,
                 experimentId,
                 timestamp: now,
-                status: autoConfirm ? 'confrmed' : 'scheduled',
+                status: autoConfirm ? 'confirmed' : 'scheduled',
             }
         }};
 
