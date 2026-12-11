@@ -131,17 +131,47 @@ const NotFoundError = ({
     )
 }
 
-// TODO: make this properly display whats going on
+// TODO: proper messages for known apiStatus values
 const BadRequestError = ({
     status,
     statusCode,
     apiStatus,
-    data
+    data = {}
 }) => {
     var [{ translate }] = useI18N();
+    var { message, stack, ajvErrors = [], ...details } = data;
+
+    // NOTE: apiStatus falls back to the http status on the server
+    var hasSpecificApiStatus = (
+        apiStatus && apiStatus !== String(status).replace(/\s+/g, '')
+    );
+
     return (
-        <div className='text-danger'>
-            { translate('The data sent contains invalid values.') }
+        <div>
+            <div className='text-danger'>
+                { translate('The data sent contains invalid values.') }
+            </div>
+            { hasSpecificApiStatus && (
+                <div className='mt-3'>
+                    <b>{ apiStatus }</b>
+                </div>
+            )}
+            { ajvErrors.length > 0 && (
+                <ul className='mt-2 mb-0'>
+                    { ajvErrors.map((it, ix) => (
+                        <li key={ ix }>
+                            <code>{ it.dataPath || '/' }</code>
+                            {' '}
+                            { it.message }
+                        </li>
+                    ))}
+                </ul>
+            )}
+            { Object.keys(details).length > 0 && (
+                <div className='mt-2'>
+                    <JsonRaw data={ details } />
+                </div>
+            )}
         </div>
     )
 }
