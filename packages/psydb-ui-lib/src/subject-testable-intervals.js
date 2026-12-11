@@ -1,5 +1,6 @@
 import React from 'react';
 import { NBSP } from '@mpieva/psydb-ui-layout';
+import { useI18N } from '@mpieva/psydb-ui-contexts';
 import intervalfns from '@mpieva/psydb-date-interval-fns';
 
 const SubjectTestableIntervals = (ps) => {
@@ -8,6 +9,8 @@ const SubjectTestableIntervals = (ps) => {
         desiredTestInterval,
         testableIntervals = []
     } = ps;
+
+    var [{ locale }] = useI18N();
 
     //console.log({ desiredTestInterval });
     var desired = intervalfns.dtoi(desiredTestInterval);
@@ -21,7 +24,7 @@ const SubjectTestableIntervals = (ps) => {
         var isSameStart = desired.start === testable.start;
         var isSameEnd = desired.end === testable.end;
 
-        var formatted = intervalfns.format(it, { offsetEnd: 0 });
+        var formatted = intervalfns.format(it, { offsetEnd: 0, locale });
         if (isSameStart && isSameEnd) {
             indicator += '';
         }
