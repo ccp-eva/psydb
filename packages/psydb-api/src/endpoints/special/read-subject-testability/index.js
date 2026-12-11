@@ -127,13 +127,23 @@ var readSubjectTestability = async (context, next) => {
             var dobFieldPointer = findCRTAgeFrameField(subjectCRTSettings);
             var dateOfBirth = jsonpointer.get(subject, dobFieldPointer);
 
-            var testableIntervalsForSubject = calculateTestableIntervals({
-                dateOfBirth,
-                ageFrameIntervals: ageFrameFilters.map(it => it.interval)
-            });
+            var testableIntervalsForSubject = undefined;
+            if (ageFrameFilters.length > 0) {
+                testableIntervalsForSubject = calculateTestableIntervals({
+                    dateOfBirth,
+                    ageFrameIntervals: ageFrameFilters.map(it => it.interval)
+                });
+            }
+            else {
+                // NOTE: study has no age frames => any age goes
+                testableIntervalsForSubject = [{
+                    start: new Date('1900-01-01T00:00:00.000Z'),
+                    end: new Date('9999-12-31T23:59:59.999Z'),
+                }];
+            }
 
             if (testableIntervals) {
-                intervalfns.intersect({
+                testableIntervals = intervalfns.intersect({
                     setA: testableIntervals,
                     setB: testableIntervalsForSubject,
                 })
