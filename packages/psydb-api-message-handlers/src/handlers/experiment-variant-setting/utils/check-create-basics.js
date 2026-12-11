@@ -66,7 +66,7 @@ var checkCreateBasics = async ({
             type,
             studyId,
             experimentVariantId,
-            subjectTypeKey
+            'state.subjectTypeKey': subjectTypeKey
         })
         .toArray()
     );
