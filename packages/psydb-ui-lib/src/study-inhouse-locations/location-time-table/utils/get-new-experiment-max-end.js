@@ -1,3 +1,13 @@
+// NOTE: reservationRecords and experimentRecords contain the records
+// of all locations (and studies) of the calendar page, so we need to
+// narrow them down to the selected location
+//
+// reservation ends are stored either exactly at the slot boundary
+// or 1ms before it; both are treated as continuous with a reservation
+// starting at that boundary
+
+const toTime = (datelike) => new Date(datelike).getTime();
+
 const getNewExperimentMaxEnd = ({
     start,
     selectedReservationRecord,
@@ -6,82 +16,81 @@ const getNewExperimentMaxEnd = ({
     experimentRecords,
     upperBoundary,
     slotDuration,
+
+    // experiment that is being moved, it does not block itself
+    currentExperimentId,
 }) => {
-    
-    // FIXME
-    if (selectedExperimentRecord) {
-        selectedReservationRecord = selectedExperimentRecord;
-    }
+    var selectedRecord = selectedExperimentRecord || selectedReservationRecord;
+    var { locationId, experimentOperatorTeamId } = selectedRecord.state;
 
-    var maxEnd = new Date(selectedReservationRecord.state.interval.end);
-    
-    for (var item of reservationRecords) {
-        var reservationStart = new Date(item.state.interval.start);
-        var reservationEnd = new Date(item.state.interval.end);
+    var startTime = toTime(start);
+    var upperBoundaryTime = toTime(upperBoundary);
 
-        var isBelowMax = maxEnd > reservationEnd;
-        var isOutOfBounds = reservationEnd > upperBoundary;
-        if (isBelowMax || isOutOfBounds) {
-            continue;
-        }
-        
-        var isOtherTeam = (
-            item.state.experimentOperatorTeamId
-            !== selectedReservationRecord.state.experimentOperatorTeamId
-        );
-        if (isOtherTeam) {
-            continue;
-        }
-
-        // check if continous
-        var hasNoGap = (
-            maxEnd.getTime() + 1 !== reservationStart.getTime()
-        );
-        if (hasNoGap) {
-            continue;
-        }
-
-        maxEnd = reservationEnd;
-    }
-
-    var orderedExperiments = (
-        experimentRecords
-        .filter(it => {
-            var expStart = (
-                new Date(it.state.interval.start).getTime()
-            );
-            var selectedStart = (
-                new Date(start).getTime()
-            );
-
-            return expStart >= selectedStart;
-        })
-        .sort((a,b) => {
-            var startA = new Date(a.state.interval.start).getTime();
-            var startB = new Date(b.state.interval.start).getTime();
-            return (
-                startA < startB ? -1 : 1
-            )
-        })
+    var teamReservations = (
+        reservationRecords
+        .filter(it => (
+            it.state.locationId === locationId
+            && it.state.experimentOperatorTeamId === experimentOperatorTeamId
+            && !it.state.isDeleted
+        ))
+        .sort((a, b) => (
+            toTime(a.state.interval.start) - toTime(b.state.interval.start)
+        ))
     );
-    
-    var nextExperiment = orderedExperiments[0];
-    if (nextExperiment) {
-        //console.log(nextExperiment.state.interval);
-        var nextExperimentStart = (
-            new Date(nextExperiment.state.interval.start)
-        );
-        if (nextExperimentStart.getTime() < maxEnd.getTime()) {
-            maxEnd = new Date(nextExperimentStart.getTime() - 1);
+
+    // follow the chain of continuous team reservations
+    // that covers the selected start
+    var maxEndTime = undefined;
+    for (var it of teamReservations) {
+        var resStart = toTime(it.state.interval.start);
+        var resEnd = toTime(it.state.interval.end);
+
+        if (maxEndTime === undefined) {
+            var coversStart = resStart <= startTime && startTime < resEnd;
+            if (coversStart) {
+                maxEndTime = resEnd;
+            }
+        }
+        else if (resStart <= maxEndTime + 1) {
+            maxEndTime = Math.max(maxEndTime, resEnd);
+        }
+        else {
+            break;
         }
     }
-    //console.log({ maxEnd: maxEnd.toISOString() });
 
+    if (maxEndTime === undefined) {
+        // NOTE: no team reservation covers the start (e.g. the selected
+        // experiment slot lost its reservation); allow only one slot
+        maxEndTime = startTime + slotDuration - 1;
+    }
 
+    maxEndTime = Math.min(maxEndTime, upperBoundaryTime);
 
-    var out = new Date(maxEnd.getTime() + slotDuration);
-    //console.log({ out: out.toISOString() });
-    return out;
+    var ignoredExperimentIds = [
+        currentExperimentId,
+        selectedExperimentRecord?._id
+    ].filter(Boolean);
+
+    var nextExperimentStartTime = (
+        experimentRecords
+        .filter(it => (
+            !ignoredExperimentIds.includes(it._id)
+            && it.state.locationId === locationId
+        ))
+        .map(it => toTime(it.state.interval.start))
+        .filter(it => it >= startTime)
+        .sort((a, b) => a - b)
+    )[0];
+
+    if (
+        nextExperimentStartTime !== undefined
+        && nextExperimentStartTime <= maxEndTime
+    ) {
+        maxEndTime = nextExperimentStartTime - 1;
+    }
+
+    return new Date(maxEndTime + slotDuration);
 }
 
 export default getNewExperimentMaxEnd;
