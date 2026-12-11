@@ -144,7 +144,8 @@ const InhouseConfirmModalBody = (ps) => {
 
     var minEnd = new Date(start.getTime() + slotDuration);
     var initialValues = {
-        end: minEnd.toISOString(),
+        // NOTE: SlotControl option values are slot boundaries - 1ms
+        end: new Date(minEnd.getTime() - 1).toISOString(),
         shouldRemoveOldReservation: false
     }
 
