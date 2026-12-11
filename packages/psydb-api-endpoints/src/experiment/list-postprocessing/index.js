@@ -65,7 +65,9 @@ var experimentPostprocessing = async (context, next) => {
         experimentRecords = filterBeforeNoon({ experimentRecords, now });
     }
     if (labMethod === 'inhouse') {
-        await augmentStudyConsentDocInfo({ db, experimentRecords });
+        await augmentStudyConsentDocInfo({
+            db, experimentRecords, subjectType
+        });
     }
     
     augmentEnableFollowUpExperiments({

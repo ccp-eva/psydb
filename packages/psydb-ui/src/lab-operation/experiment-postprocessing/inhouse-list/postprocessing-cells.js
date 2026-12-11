@@ -47,6 +47,10 @@ const StudyConsentDocCell = (ps) => {
     var modal = useModalReducer();
 
     if (!_studyConsentDocId) {
+        var { _studyHasActiveConsentForms } = experimentRecord;
+        if (_studyHasActiveConsentForms === false) {
+            return <Cell />
+        }
         return (
             <Cell><b className='text-danger'>
                 { translate('No Consent Doc!') }

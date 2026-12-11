@@ -17,7 +17,19 @@ var augmentEnableFollowUpExperiments = (bag) => {
 }
 
 var augmentStudyConsentDocInfo = async (bag) => {
-    var { db, experimentRecords } = bag;
+    var { db, experimentRecords, subjectType } = bag;
+
+    var activeStudyConsentForms = await aggregateToArray({ db, studyConsentForm: [
+        { $match: {
+            'studyId': { $in: experimentRecords.map(it => it.state.studyId) },
+            'subjectType': subjectType,
+            'state.isEnabled': true,
+        }},
+        { $project: { '_id': true, 'studyId': true }}
+    ]});
+    var studyIdsWithActiveConsentForms = new Set(
+        activeStudyConsentForms.map(it => String(it.studyId))
+    );
 
     var studyConsentDocs = await aggregateToArray({ db, studyConsentDoc: [
         { $match: {
@@ -35,7 +47,10 @@ var augmentStudyConsentDocInfo = async (bag) => {
     });
     
     for (var er of experimentRecords) {
-        var { _id: experimentId, state: { subjectData }} = er;
+        var { _id: experimentId, state: { studyId, subjectData }} = er;
+        er._studyHasActiveConsentForms = (
+            studyIdsWithActiveConsentForms.has(String(studyId))
+        );
         for (var sd of subjectData) {
             var { subjectId } = sd;
             var key = `${experimentId}_${subjectId}`;
