@@ -12,6 +12,7 @@ import { CalendarPostprocessingStatus } from '../../calendar-postprocessing-stat
 import {
     MoveExperimentModal,
     ChangeTeamModal,
+    ChangeInviteLocationModal,
 } from '../../modals';
 
 import {
@@ -37,6 +38,7 @@ const ExperimentSummarySmall = (ps) => {
 
     var moveExperimentModal = useModalReducer();
     var changeTeamModal = useModalReducer();
+    var changeLocationModal = useModalReducer();
 
     var { type: inviteType } = experimentRecord;
     var { state: {
@@ -92,6 +94,20 @@ const ExperimentSummarySmall = (ps) => {
                 experimentId: experimentRecord._id,
                 studyId: experimentRecord.state.studyId,
                 currentTeamId: experimentRecord.state.experimentOperatorTeamId,
+
+                onSuccessfulUpdate,
+            }) } />
+
+            <ChangeInviteLocationModal { ...({
+                show: changeLocationModal.show,
+                onHide: changeLocationModal.handleHide,
+                payloadData: changeLocationModal.data,
+
+                experimentId: experimentRecord._id,
+                experimentStart: experimentRecord.state.interval.start,
+                experimentEnd: experimentRecord.state.interval.end,
+                studyId: experimentRecord.state.studyId,
+                currentLocationId: experimentRecord.state.locationId,
 
                 onSuccessfulUpdate,
             }) } />
@@ -164,7 +180,8 @@ const ExperimentSummarySmall = (ps) => {
                     variant: 'calendar',
                     detailsLink: `/experiments/${inviteType}/${experimentRecord._id}`,
                     onClickMove: moveExperimentModal.handleShow,
-                    onClickChangeTeam: changeTeamModal.handleShow
+                    onClickChangeTeam: changeTeamModal.handleShow,
+                    onClickChangeLocation: changeLocationModal.handleShow,
                 })} />
             </div>
         </ColoredBox>
