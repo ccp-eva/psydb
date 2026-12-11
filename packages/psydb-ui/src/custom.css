@@ -146,6 +146,15 @@ a:hover {
     z-index: 1011;
 }
 
+/* NOTE: error responses can be shown on top of nested modals
+ * (e.g. team-modal + confirm modal); keep below popovers (1060) */
+.error-response-modal-backdrop {
+    z-index: 1055;
+}
+.error-response-modal {
+    z-index: 1056;
+}
+
 .team-time-slot.disabled {
     border: 1px solid;
     border-color: #f8f9fa;

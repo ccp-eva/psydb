@@ -42,7 +42,13 @@ const ErrorResponseModal = (ps) => {
         )
     }
     return (
-        <Modal show={show} onHide={ onHide } size='lg'>
+        <Modal
+            show={show}
+            onHide={ onHide }
+            size='lg'
+            className='error-response-modal'
+            backdropClassName='error-response-modal-backdrop'
+        >
             <Modal.Header closeButton>
                 <Modal.Title>
                     { renderedTitle }
