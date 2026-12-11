@@ -141,6 +141,9 @@ const RescheduleExperimentModalBody = (ps) => {
                 experimentData,
                 studyData,
                 testableIntervals: fetchedTestability.data.testableIntervals,
+                untestableSubjects: (
+                    fetchedTestability.data.untestableSubjects
+                ),
 
                 onSuccessfulUpdate: wrappedOnSuccessfulUpdate,
             }) } />

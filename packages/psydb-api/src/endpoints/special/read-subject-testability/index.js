@@ -24,6 +24,10 @@ var {
     HasAnyTestabilityStage,
 } = require('@mpieva/psydb-api-lib/src/fetch-record-helpers');
 
+var makeTestingPermissionSubConditions = require(
+    '@mpieva/psydb-api-lib/src/fetch-record-helpers/add-subject-testability-fields-stage/make-testing-permission-sub-conditions'
+);
+
 var {
     ExactObject,
     ForeignId,
@@ -154,13 +158,110 @@ var readSubjectTestability = async (context, next) => {
         }
     } 
 
+    var testableIds = testableSubjects.map(it => String(it._id));
+    var untestableSubjectIds = subjectIds.filter(it => (
+        !testableIds.includes(String(it))
+    ));
+
+    var untestableSubjects = [];
+    if (untestableSubjectIds.length > 0) {
+        untestableSubjects = await explainUntestableSubjects({
+            db,
+            subjectIds: untestableSubjectIds,
+            study,
+            subjectCRT,
+            labProcedureTypeKey,
+            desiredTestInterval,
+            ageFrameFilters,
+            ageFrameValueFilters,
+        });
+    }
+
     context.body = ResponseBody({
         data: {
-            testableIntervals
+            testableIntervals,
+            untestableSubjects,
         },
     });
 
     await next();
+}
+
+// NOTE: figures out why subjects were dropped by the testability check
+// by evaluating its parts separately; reasons are:
+// 'missingTestingPermission', 'excludedByParticipation', 'notInAgeRange'
+var explainUntestableSubjects = async (bag) => {
+    var {
+        db,
+        subjectIds,
+        study,
+        subjectCRT,
+        labProcedureTypeKey,
+        desiredTestInterval,
+        ageFrameFilters,
+        ageFrameValueFilters,
+    } = bag;
+
+    var { requiresTestingPermissions } = subjectCRT.state;
+    var crtWithoutPermissions = {
+        ...subjectCRT,
+        state: { ...subjectCRT.state, requiresTestingPermissions: false }
+    };
+
+    var extractCondition = (stageBag) => {
+        var stage = AddSubjectTestabilityFieldsStage({
+            experimentVariant: labProcedureTypeKey,
+            interval: desiredTestInterval,
+            subjectTypeKey: subjectCRT.type,
+            studyRecords: [ study ],
+            ...stageBag,
+        });
+        return stage.$addFields[`_testableIn_${study._id}`];
+    };
+
+    var projection = {
+        _hasTestingPermission: (
+            requiresTestingPermissions
+            ? { $or: makeTestingPermissionSubConditions({
+                researchGroupIds: study.state.researchGroupIds,
+                experimentVariant: labProcedureTypeKey,
+            })}
+            : true
+        ),
+        // participation and excluded studies only
+        _isParticipationOk: extractCondition({
+            subjectTypeRecord: crtWithoutPermissions,
+            ageFrameFilters: [],
+            ageFrameValueFilters: [],
+        }),
+        // participation and age frames
+        _isParticipationAndAgeOk: extractCondition({
+            subjectTypeRecord: crtWithoutPermissions,
+            ageFrameFilters,
+            ageFrameValueFilters,
+        }),
+    };
+
+    var records = await (
+        db.collection('subject').aggregate([
+            { $match: { _id: { $in: subjectIds }}},
+            { $project: projection },
+        ]).toArray()
+    );
+
+    return records.map(it => {
+        var reasons = [];
+        if (!it._hasTestingPermission) {
+            reasons.push('missingTestingPermission');
+        }
+        if (!it._isParticipationOk) {
+            reasons.push('excludedByParticipation');
+        }
+        else if (!it._isParticipationAndAgeOk) {
+            reasons.push('notInAgeRange');
+        }
+        return { subjectId: it._id, reasons };
+    });
 }
 
 var initAgeFrames = async ({

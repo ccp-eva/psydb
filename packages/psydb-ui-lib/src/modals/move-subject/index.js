@@ -90,6 +90,9 @@ const MoveSubjectModalBody = (ps) => {
                 subjectData: { record: subjectRecord },
 
                 testableIntervals: fetchedTestability.data.testableIntervals,
+                untestableSubjects: (
+                    fetchedTestability.data.untestableSubjects
+                ),
                 onSuccessfulUpdate: demuxed([
                     onHide, onSuccessfulUpdate
                 ]),

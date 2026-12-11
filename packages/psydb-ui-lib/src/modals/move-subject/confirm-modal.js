@@ -1,15 +1,13 @@
 import React from 'react';
-import intervalfns from '@mpieva/psydb-date-interval-fns';
 import { demuxed } from '@mpieva/psydb-ui-utils';
-import { useI18N } from '@mpieva/psydb-ui-contexts';
 import {
     WithDefaultModal,
     Button,
-    Alert
 } from '@mpieva/psydb-ui-layout';
 
 import ReservationFormContainer from './reservation-form-container';
 import ExperimentFormContainer from './experiment-form-container';
+import SubjectTestabilityWarnings from '../../subject-testability-warnings';
 
 const ConfirmModalBody = (ps) => {
     var {
@@ -21,11 +19,10 @@ const ConfirmModalBody = (ps) => {
         studyData,
         subjectData,
         testableIntervals,
+        untestableSubjects,
 
         onSuccessfulUpdate,
     } = ps;
-
-    var [{ translate }] = useI18N();
 
     var FormContainer = (
         modalPayloadData.experimentRecord
@@ -34,24 +31,15 @@ const ConfirmModalBody = (ps) => {
     );
 
     var { start, maxEnd } = modalPayloadData;
-    var isSubjectTestable = false;
-    //console.log({ testableIntervals });
-    if (testableIntervals) {
-        var intersections = intervalfns.intersect(
-            [{ start: start, end: maxEnd }],
-            testableIntervals
-        );
-        //console.log({ intersections });
-        isSubjectTestable = intersections.length > 0;
-    }
 
     return (
         <>
-            { !isSubjectTestable && (
-                <Alert variant='danger'>
-                    <b>{ translate('Not in Age Range') }</b>
-                </Alert>
-            )} 
+            <SubjectTestabilityWarnings { ...({
+                start,
+                end: maxEnd,
+                testableIntervals,
+                untestableSubjects,
+            }) } />
             <FormContainer { ...({
                 confirmData: modalPayloadData,
                 experimentData,

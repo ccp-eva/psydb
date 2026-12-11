@@ -572,6 +572,14 @@ module.exports = [
         de: 'Nicht in Altersfenster'
     },
     {
+        en: 'Missing Testing Permission',
+        de: 'Keine Testerlaubnis'
+    },
+    {
+        en: 'Excluded due to Prior Participation',
+        de: 'Ausgeschlossen wegen bisheriger Teilnahme'
+    },
+    {
         en: 'Not in Desired Test Interval!',
         de: 'Nicht im gewünschten Testzeitraum!'
     },

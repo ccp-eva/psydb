@@ -13,7 +13,6 @@ import {
     Pair,
     Split,
     Form,
-    Alert,
 
     WithDefaultModal
 } from '@mpieva/psydb-ui-layout';
@@ -22,6 +21,7 @@ import { DefaultForm, Fields } from '../../formik';
 import ExperimentIntervalSummary from '../../experiment-interval-summary';
 
 import datefns from '../../date-fns';
+import SubjectTestabilityWarnings from '../../subject-testability-warnings';
 
 var formatTime = (datelike, options = {}) => (
     datefns.format(new Date(datelike), 'p', options)
@@ -106,6 +106,7 @@ const InhouseConfirmModalBody = (ps) => {
         studyData,
         modalPayloadData,
         testableIntervals,
+        untestableSubjects,
 
         onSuccessfulUpdate,
     } = ps;
@@ -148,24 +149,15 @@ const InhouseConfirmModalBody = (ps) => {
     }
 
     var { start, maxEnd } = modalPayloadData;
-    var isSubjectTestable = false;
-    //console.log({ testableIntervals });
-    if (testableIntervals) {
-        var intersections = intervalfns.intersect(
-            [{ start: start, end: maxEnd }],
-            testableIntervals
-        );
-        //console.log({ intersections });
-        isSubjectTestable = intersections.length > 0;
-    }
 
     return (
         <>
-            { !isSubjectTestable && (
-                <Alert variant='danger'>
-                    <b>{ translate('Not in Age Frame') }</b>
-                </Alert>
-            )} 
+            <SubjectTestabilityWarnings { ...({
+                start,
+                end: maxEnd,
+                testableIntervals,
+                untestableSubjects,
+            }) } />
             <DefaultForm
                 initialValues={ initialValues }
                 onSubmit={ send.exec }
