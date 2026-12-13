@@ -3,5 +3,9 @@ var co = require('co');
 var createServer = require('../src/server/server');
 
 co(createServer).catch(error => {
-    console.log(error);
+    console.error(error);
+    // NOTE: exit explicitly; open handles (e.g. db connections)
+    // would otherwise keep the process alive without listening
+    // and systemd would not restart the service
+    process.exit(1);
 });

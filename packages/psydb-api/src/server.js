@@ -11,24 +11,38 @@ var Koa = require('koa');
 var KeyGrip = require('keygrip');
 var psydbConfig = require('@mpieva/psydb-api-config');
 var createApi = require('./middleware/api');
+var runStartupPipeline = require('./startup');
 
-var app = new Koa();
+var main = async () => {
+    // NOTE: see ./startup; checks the db, runs pending migrations
+    // (with dump/restore) and creates missing indexes
+    await runStartupPipeline({ config: psydbConfig });
 
-var { sessionSig = {} } = psydbConfig;
+    var app = new Koa();
 
-if (sessionSig.keys) {
-    app.keys = new KeyGrip(
-        sessionSig.keys,
-        sessionSig.digest || 'sha256'
+    var { sessionSig = {} } = psydbConfig;
+
+    if (sessionSig.keys) {
+        app.keys = new KeyGrip(
+            sessionSig.keys,
+            sessionSig.digest || 'sha256'
+        );
+    }
+
+    app.use(
+        createApi({
+            app,
+            config: psydbConfig,
+            prefix: '/'
+        })
     );
+
+    app.listen(3012);
 }
 
-app.use(
-    createApi({
-        app,
-        config: psydbConfig,
-        prefix: '/'
-    })
-);
-
-app.listen(3012);
+main().catch((error) => {
+    console.error(error);
+    // NOTE: exit explicitly; open handles (e.g. db connections)
+    // would otherwise keep the process alive without listening
+    process.exit(1);
+});
