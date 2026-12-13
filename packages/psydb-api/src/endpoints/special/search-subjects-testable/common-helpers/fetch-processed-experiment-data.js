@@ -9,13 +9,13 @@ var fetchProcessedExperimentData = async ({
     locationIds,
 }) => {
     
-    await db.collection('experiment').ensureIndex({
+    await db.collection('experiment').createIndex({
         'state.interval.start': 1,
-    });
-    await db.collection('experiment').ensureIndex({
+    }, { name: 'v4_state.interval.start_1' });
+    await db.collection('experiment').createIndex({
         'state.locationId': 1,
         'state.isPostprocessed': 1,
-    }, { name: 'pastStudyLocationMatchIndex' });
+    }, { name: 'v4_pastStudyLocationMatchIndex' });
 
     var processedExperiments = await (
         db.collection('experiment').aggregate([

@@ -4,11 +4,11 @@ var { convertPointerToPath } = require('@mpieva/psydb-core-utils');
 var ensureIndices = async (bag) => {
     var { db, subjectTypeKey, dobFieldPointer } = bag;
 
-    await db.collection('subject').ensureIndex({
-        [convertPointerToPath(dobFieldPointer)]: 1
+    var dobFieldPath = convertPointerToPath(dobFieldPointer);
+    await db.collection('subject').createIndex({
+        [dobFieldPath]: 1
     }, {
-        name: `ageFrameIndex`, // FIXME: mimimi
-        //name: `ageFrameIndex_${subjectTypeKey}`
+        name: `v4_ageFrameIndex_${dobFieldPath}`,
     });
 }
 

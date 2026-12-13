@@ -107,10 +107,10 @@ var searchGrouped = async (context, next) => {
     debug('end find excluded locations');
 
     var dobFieldPath = convertPointerToPath(dobFieldPointer);
-    await db.collection('subject').ensureIndex({
+    await db.collection('subject').createIndex({
         [dobFieldPath]: 1
     }, {
-        name: 'ageFrameIndex'
+        name: `v4_ageFrameIndex_${dobFieldPath}`
     });
 
     //console.log(groupByFieldPath);
@@ -207,7 +207,7 @@ var searchGrouped = async (context, next) => {
     var result = await withRetracedErrors(
         db.collection('subject')
         .aggregate(stages, {
-            hint: 'ageFrameIndex',
+            hint: `v4_ageFrameIndex_${dobFieldPath}`,
             allowDiskUse: true,
         })
         .toArray()

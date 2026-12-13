@@ -87,7 +87,7 @@ var beforeAll = async function () {
 
         for (var it of collections) {
             var { name } = it;
-            await db.collection(name).removeMany({});
+            await db.collection(name).deleteMany({});
         }
     }
     

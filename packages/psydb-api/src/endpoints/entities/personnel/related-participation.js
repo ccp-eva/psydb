@@ -52,9 +52,9 @@ var relatedParticipation = async (context, next) => {
     );
 
     var path = 'scientific.state.internals.participatedInStudies';
-    await db.collection('subject').ensureIndex({
+    await db.collection('subject').createIndex({
         [`${path}.experimentOperatorIds`]: 1,
-    });
+    }, { name: `v4_${path}.experimentOperatorIds_1` });
     var records = await db.collection('subject').aggregate([
         { $match: {
             [`${path}.experimentOperatorIds`]: personnelId,

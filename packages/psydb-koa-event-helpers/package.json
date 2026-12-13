@@ -17,8 +17,8 @@
   "devDependencies": {
     "mocha": "~10.2.0",
     "chai": "~4.3.7",
-    "@cdxoo/koa-mongo-mq": "~1.4.0",
-    "@cdxoo/mongo-rohrpost": "~3.4.0",
+    "@cdxoo/mongo-rohrpost": "~4.0.0",
+    "mongodb": "~4.17.2",
     "@mpieva/psydb-mongo-adapter": "workspace:*",
     "@mpieva/psydb-fixtures": "workspace:*",
     "@mpieva/psydb-mocha-baseline-deltas": "workspace:*",

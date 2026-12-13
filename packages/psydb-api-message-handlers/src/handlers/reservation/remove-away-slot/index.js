@@ -34,7 +34,7 @@ handler.triggerSystemEvents = async ({
     var { type: messageType, payload } = message;
     var { id } = payload.props;
 
-    await db.collection('reservation').removeMany({
+    await db.collection('reservation').deleteMany({
         _id: id
     });
 

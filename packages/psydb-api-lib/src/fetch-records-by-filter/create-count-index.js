@@ -33,8 +33,8 @@ var createCountIndex = async (bag) => {
         cindex[key] = 1;
     }
 
-    await db.collection(collection).ensureIndex(cindex, {
-        name: 'countIndex1'
+    await db.collection(collection).createIndex(cindex, {
+        name: 'v4_countIndex1'
     });
 }
 

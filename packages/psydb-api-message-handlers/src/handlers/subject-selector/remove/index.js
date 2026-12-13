@@ -34,10 +34,10 @@ handler.triggerSystemEvents = async ({
     var { payload } = message;
     var { id } = payload;
 
-    await db.collection('ageFrame').removeMany({
+    await db.collection('ageFrame').deleteMany({
         subjectSelectorId: id
     });
-    await db.collection('subjectSelector').removeOne({ _id: id });
+    await db.collection('subjectSelector').deleteOne({ _id: id });
 }
 
 module.exports = handler;

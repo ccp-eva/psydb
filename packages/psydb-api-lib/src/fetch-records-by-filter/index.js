@@ -216,8 +216,12 @@ var fetchRecordByFilter = async (bag) => {
             }
         )
     }
-    await db.collection(collectionName).ensureIndex(index, {
-        name: 'searchIndex'
+    await db.collection(collectionName).createIndex(index, {
+        name: (
+            recordType
+            ? 'v4_searchIndex_withType'
+            : 'v4_searchIndex'
+        )
     });
 
     await createCountIndex({
@@ -231,7 +235,7 @@ var fetchRecordByFilter = async (bag) => {
         .aggregate(
             [ ...preCountStages, { $count: 'COUNT' } ],
             {
-                hint: 'countIndex1',
+                hint: 'v4_countIndex1',
                 allowDiskUse: true,
             }
         )
@@ -290,11 +294,11 @@ var fetchRecordByFilter = async (bag) => {
             sortPath += '.street';
         }
 
-        await db.collection(collectionName).ensureIndex({
+        await db.collection(collectionName).createIndex({
             [sort.path]: 1
         }, {
-            ...defaultMongoExtraOptions
-            //name: 'manualSortIndex__' + sort.path.replace('.', '_'),
+            ...defaultMongoExtraOptions,
+            name: `v4_${sort.path}_1_collated`,
         });
 
         sortStage = { $sort: {
@@ -314,10 +318,11 @@ var fetchRecordByFilter = async (bag) => {
                 sortPath += '.street';
             }
 
-            await db.collection(collectionName).ensureIndex({
+            await db.collection(collectionName).createIndex({
                 [sortPath]: 1
             }, {
-                ...defaultMongoExtraOptions
+                ...defaultMongoExtraOptions,
+                name: `v4_${sortPath}_1_collated`,
             });
 
             sortStage = { $sort: {

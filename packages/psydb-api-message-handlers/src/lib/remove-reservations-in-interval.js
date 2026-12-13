@@ -91,7 +91,7 @@ var removeReservationsInInterval = async (options) => {
     } 
 
     if (toBeRemoved.length > 0) {
-        await db.collection('reservation').removeMany({
+        await db.collection('reservation').deleteMany({
             _id: { $in: toBeRemoved }
         });
     }

@@ -1,7 +1,7 @@
 'use strict';
 var debug = require('debug')('psydb:api:endpoints:searchSubjectsUngrouped');
 
-var { ejson } = require('@mpieva/psydb-core-utils');
+var { ejson, convertPointerToPath } = require('@mpieva/psydb-core-utils');
 var { withRetracedErrors } = require('@mpieva/psydb-api-lib');
 var ensureIndices = require('./ensure-indices');
 
@@ -14,8 +14,7 @@ var fetchSubjects = async (bag) => {
     var result = await withRetracedErrors(
         db.collection('subject')
         .aggregate(stages, {
-            hint: `ageFrameIndex`, // FIXME: mimimi
-            //hint: `ageFrameIndex_${subjectTypeKey}`,
+            hint: `v4_ageFrameIndex_${convertPointerToPath(dobFieldPointer)}`,
             allowDiskUse: true,
         })
         .toArray()

@@ -4,9 +4,9 @@ var { compareIds, keyBy } = require('@mpieva/psydb-core-utils');
 var matchOnlineParticipationCSV = async (bag) => {
     var { db, parsed, studyId } = bag;
     
-    await db.collection('subject').ensureIndex({
+    await db.collection('subject').createIndex({
         onlineId: 1,
-    });
+    }, { name: 'v4_onlineId_1' });
     var subjects = await db.collection('subject').aggregate([
         { $match: {
             onlineId: { $in: parsed.map(it => it.onlineId) }

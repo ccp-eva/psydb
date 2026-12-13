@@ -35,7 +35,7 @@ handler.triggerSystemEvents = async ({
     var { payload } = message;
     var { id } = payload;
 
-    await db.collection('experimentVariantSetting').removeOne({ _id: id });
+    await db.collection('experimentVariantSetting').deleteOne({ _id: id });
 }
 
 module.exports = handler;

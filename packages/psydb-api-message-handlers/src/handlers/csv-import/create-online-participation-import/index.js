@@ -68,7 +68,7 @@ handler.triggerSystemEvents = async (context) => {
 
     var now = new Date();
     var csvImportId = await createId();
-    await db.collection('csvImport').insert({
+    await db.collection('csvImport').insertOne({
         _id: csvImportId,
         type: 'onlne-participation',
         createdBy: personnelId,

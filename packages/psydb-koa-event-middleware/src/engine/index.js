@@ -1,7 +1,7 @@
 'use strict';
 var compose = require('koa-compose');
 
-var withMongoMQ = require('@cdxoo/koa-mongo-mq');
+var withMongoMQ = require('./with-mongo-mq');
 var MongoRohrpost = require('@cdxoo/mongo-rohrpost');
 
 var prepareContext = require('./prepare-context');

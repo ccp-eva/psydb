@@ -11,7 +11,7 @@
   "license": "ISC",
   "dependencies": {
     "debug": "~4.3.4",
-    "mongodb": "~3.6.12",
+    "mongodb": "~4.17.2",
     "@cdxoo/mongodb-utils": "~1.0.1"
   }
 }

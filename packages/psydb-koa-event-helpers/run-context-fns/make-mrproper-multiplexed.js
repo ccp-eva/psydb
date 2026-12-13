@@ -39,13 +39,13 @@ var makeMrproperMultiplexed = async (context, args) => {
     }
 
     await withRetracedErrors(
-        db.collection(collection).removeMany({
+        db.collection(collection).deleteMany({
             '_id': { $in: channelIds }
         })
     );
     
     await withRetracedErrors(
-        db.collection('rohrpostEvents').removeMany({
+        db.collection('rohrpostEvents').deleteMany({
             'collectionName': collection,
             'channelId': { $in: channelIds },
             '_id': { $nin: keepEventIds }

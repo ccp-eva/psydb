@@ -16,7 +16,7 @@
     "@cdxoo/tiny-ejson": "~1.0.0"
   },
   "dependencies": {
-    "mongodb": "~3.6.3",
+    "mongodb": "~4.17.2",
     "@mpieva/psydb-timezone-helpers": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-ajv-formats": "workspace:~0.1.0-alpha",
     "ajv-formats": "~0.6.1",

@@ -156,8 +156,8 @@ importers:
         specifier: ~1.3.8
         version: 1.3.8(date-fns@2.30.0)
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
     devDependencies:
       '@cdxoo/tiny-ejson':
         specifier: ~1.0.0
@@ -358,8 +358,8 @@ importers:
         specifier: ~3.0.1
         version: 3.0.2
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
       nanoid:
         specifier: ~3.3.6
         version: 3.3.18
@@ -377,11 +377,11 @@ importers:
         version: 0.0.2
     devDependencies:
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@cdxoo/mongodb-restore':
-        specifier: 2.0.0-alpha.2
-        version: 2.0.0-alpha.2
+        specifier: ~2.0.1
+        version: 2.0.1
       '@mpieva/psydb-api-mocha-test-tools':
         specifier: workspace:*
         version: link:../psydb-api-mocha-test-tools
@@ -407,8 +407,8 @@ importers:
   ../../packages/psydb-api-automation-scripts:
     dependencies:
       '@cdxoo/mongodb-restore':
-        specifier: 2.0.0-alpha.2
-        version: 2.0.0-alpha.2
+        specifier: ~2.0.1
+        version: 2.0.1
       '@mpieva/psydb-common-lib':
         specifier: workspace:*
         version: link:../psydb-common-lib
@@ -440,15 +440,15 @@ importers:
         specifier: ~4.3.4
         version: 4.3.7(supports-color@6.1.0)
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
       mysql:
         specifier: ~2.18.1
         version: 2.18.1
     devDependencies:
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@mpieva/psydb-api':
         specifier: workspace:*
         version: link:../psydb-api
@@ -565,8 +565,8 @@ importers:
         specifier: ~5.0.1
         version: 5.0.1
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
       sift:
         specifier: ~16.0.1
         version: 16.0.1
@@ -816,8 +816,8 @@ importers:
         specifier: ~6.4.9
         version: 6.4.15
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
       nanoid:
         specifier: ~3.3.6
         version: 3.3.18
@@ -1004,8 +1004,8 @@ importers:
         version: 16.0.1
     devDependencies:
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@cdxoo/mongodb-restore':
         specifier: ~2.0.1
         version: 2.0.1
@@ -1046,8 +1046,8 @@ importers:
         specifier: ~1.0.1
         version: 1.0.1
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@cdxoo/mongodb-restore':
         specifier: ~2.0.1
         version: 2.0.1
@@ -1488,11 +1488,11 @@ importers:
   ../../packages/psydb-driver-nodejs-tests:
     devDependencies:
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@cdxoo/mongodb-restore':
-        specifier: 2.0.0-alpha.2
-        version: 2.0.0-alpha.2
+        specifier: ~2.0.1
+        version: 2.0.1
       '@mpieva/psydb-api':
         specifier: workspace:*
         version: link:../psydb-api
@@ -1611,12 +1611,9 @@ importers:
         specifier: ~4.3.4
         version: 4.3.7(supports-color@6.1.0)
     devDependencies:
-      '@cdxoo/koa-mongo-mq':
-        specifier: ~1.4.0
-        version: 1.4.0
       '@cdxoo/mongo-rohrpost':
-        specifier: ~3.4.0
-        version: 3.4.0
+        specifier: ~4.0.0
+        version: 4.0.0(mongodb@4.17.2)
       '@mpieva/psydb-api-mocha-test-tools':
         specifier: workspace:*
         version: link:../psydb-api-mocha-test-tools
@@ -1635,18 +1632,21 @@ importers:
       mocha:
         specifier: ~10.2.0
         version: 10.2.0
+      mongodb:
+        specifier: ~4.17.2
+        version: 4.17.2
 
   ../../packages/psydb-koa-event-middleware:
     dependencies:
       '@cdxoo/inline-text':
         specifier: ~1.0.2
         version: 1.0.2
-      '@cdxoo/koa-mongo-mq':
-        specifier: ~1.4.0
-        version: 1.4.0
+      '@cdxoo/mongo-mq':
+        specifier: ~2.0.0
+        version: 2.0.0(mongodb@4.17.2)
       '@cdxoo/mongo-rohrpost':
-        specifier: ~3.4.0
-        version: 3.4.0
+        specifier: ~4.0.0
+        version: 4.0.0(mongodb@4.17.2)
       '@cdxoo/tiny-ejson':
         specifier: ~1.0.0
         version: 1.0.0
@@ -1675,8 +1675,8 @@ importers:
         specifier: ~4.3.0
         version: 4.3.0
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
     devDependencies:
       chai:
         specifier: ~4.3.7
@@ -1712,8 +1712,8 @@ importers:
         specifier: ~4.3.4
         version: 4.3.7(supports-color@6.1.0)
       mongodb:
-        specifier: ~3.6.12
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
 
   ../../packages/psydb-mongo-stages:
     dependencies:
@@ -1740,8 +1740,8 @@ importers:
         version: 3.3.18
     devDependencies:
       '@cdxoo/mongo-test-helpers':
-        specifier: ~0.7.1
-        version: 0.7.1
+        specifier: ~0.8.0
+        version: 0.8.0
       '@mpieva/psydb-fixtures':
         specifier: workspace:*
         version: link:../psydb-fixtures
@@ -1805,8 +1805,8 @@ importers:
         specifier: ~6.4.9
         version: 6.4.15
       mongodb:
-        specifier: ~3.6.3
-        version: 3.6.12
+        specifier: ~4.17.2
+        version: 4.17.2
 
   ../../packages/psydb-schema:
     dependencies:
@@ -4510,47 +4510,26 @@ packages:
     resolution: {integrity: sha512-ru7KIpd0nJ0O0SNmUp/3TuNquaJpeQcoARUpPoPlr9dRbdijBui9KJ+OaesDqg2EdQRqyvMP4Ew4XF6cwuHc+g==}
     dev: false
 
-  /@cdxoo/koa-mongo-mq@1.4.0:
-    resolution: {integrity: sha512-m3VP18YX+ILk/abLbrJ57RQONYTe9BX3DRKkNE9gnb2+jj7Ht2Sk7fGkydTovIAbk6GlOGuixB+mQLXCbpJ6HA==}
+  /@cdxoo/mongo-mq@2.0.0(mongodb@4.17.2):
+    resolution: {integrity: sha512-lNlO1396F1/dpjIxguMasQI0ma+COrlRlRuFCKFEczKH9KCvg9oAkx5dQF0/v2Zd2Y/BB9dd7JKzAK6bIq2xbQ==, tarball: https://registry.npmjs.org/@cdxoo/mongo-mq/-/mongo-mq-2.0.0.tgz}
+    peerDependencies:
+      mongodb: ^4.17.2
     dependencies:
-      '@cdxoo/mongo-mq': 1.4.0
-    transitivePeerDependencies:
-      - aws4
-      - bson-ext
-      - kerberos
-      - mongodb-client-encryption
-      - mongodb-extjson
-      - snappy
+      mongodb: 4.17.2
+    dev: false
 
-  /@cdxoo/mongo-mq@1.4.0:
-    resolution: {integrity: sha512-7FtVgsRQBCdz0WkMJfiDjrXNNOC4RFtgm5Ld/lTPO6myJraRxb1g8kX1vauE5B8gmNn0Kw1D+byDJi3Pa88U4g==}
+  /@cdxoo/mongo-rohrpost@4.0.0(mongodb@4.17.2):
+    resolution: {integrity: sha512-re2Ld9TtsmBtycpulwhj0w90ONJh0UlJR19vuRRDGNiD4TeapWzlh9jjR/XyAt4jnRyJcRYN7Ph48egV6zLT4A==, tarball: https://registry.npmjs.org/@cdxoo/mongo-rohrpost/-/mongo-rohrpost-4.0.0.tgz}
+    peerDependencies:
+      mongodb: ^4.17.0
     dependencies:
-      mongodb: 3.6.12
-    transitivePeerDependencies:
-      - aws4
-      - bson-ext
-      - kerberos
-      - mongodb-client-encryption
-      - mongodb-extjson
-      - snappy
+      mongodb: 4.17.2
 
-  /@cdxoo/mongo-rohrpost@3.4.0:
-    resolution: {integrity: sha512-p5pvqGdUOzSj8hNs9f5OLYqHL9KECg/4JMs79MVo5CPaLc9RFdgUwfNWL7iUbcCw2OfaY0GP0h0CaQN13j3iHw==}
+  /@cdxoo/mongo-test-helpers@0.8.0:
+    resolution: {integrity: sha512-o5B8mJX7jBRW9d8+XVfezJ+hVvNZrto/KA1MPdU0C8qE/wpQl7Kx7X5xEtMu2bXstC1ESpntVV83DmKlPfl+Iw==, tarball: https://registry.npmjs.org/@cdxoo/mongo-test-helpers/-/mongo-test-helpers-0.8.0.tgz}
     dependencies:
-      '@cdxoo/inline-text': 1.0.2
-      mongodb: 3.6.12
-    transitivePeerDependencies:
-      - aws4
-      - bson-ext
-      - kerberos
-      - mongodb-client-encryption
-      - mongodb-extjson
-      - snappy
-
-  /@cdxoo/mongo-test-helpers@0.7.1:
-    resolution: {integrity: sha512-NmGO82GszR2QPiF0/LxORr2yR4NxOFQ9M4PeumufaWt3lw2Jp1xystn60SMWG0JMqyboXrfZme9gU9XrXfBRyg==}
-    dependencies:
-      bson: 4.5.4
+      bson: 4.7.2
+      mongodb: 4.17.2
       mongodb-memory-server: 7.6.3
       nanoid: 3.3.18
     transitivePeerDependencies:
@@ -4609,27 +4588,12 @@ packages:
       '@cdxoo/traverse': 0.0.2
     dev: false
 
-  /@cdxoo/mongodb-restore@2.0.0-alpha.2:
-    resolution: {integrity: sha512-witUtbuAwgan2FpEc+n2u0hmcavB6d58TxMlM30cFk6hC86nM2ZhDHSPea82UUct0dTJwqaudh5oCVrPHRBpcg==}
-    engines: {node: '>=6.4.0'}
-    dependencies:
-      bson: 4.7.2
-      mongodb: 3.6.12
-    transitivePeerDependencies:
-      - aws4
-      - bson-ext
-      - kerberos
-      - mongodb-client-encryption
-      - mongodb-extjson
-      - snappy
-
   /@cdxoo/mongodb-restore@2.0.1:
-    resolution: {integrity: sha512-v8HhvU1JZF70hvcA3vfoylmUWJs6YOd1hqQ4YFErMSYRlPBVbwRs6gzWvUY/ySyc3CX+W6gTYKs9uK0YWleZfg==}
+    resolution: {integrity: sha512-v8HhvU1JZF70hvcA3vfoylmUWJs6YOd1hqQ4YFErMSYRlPBVbwRs6gzWvUY/ySyc3CX+W6gTYKs9uK0YWleZfg==, tarball: https://registry.npmjs.org/@cdxoo/mongodb-restore/-/mongodb-restore-2.0.1.tgz}
     engines: {node: '>=14'}
     dependencies:
       bson: 4.7.2
       mongodb: 4.17.2
-    dev: true
 
   /@cdxoo/mongodb-utils@1.0.1:
     resolution: {integrity: sha512-1JwdEYoYXgxX54ufLw5nRow3JETx+DDf4puWQATHogkTKJ4gRyt4bi7pi9y3KjAZXfoaIE4ftGop9CBfVvyHYQ==}
@@ -5298,10 +5262,10 @@ packages:
     dev: true
 
   /@types/bson@4.2.4:
-    resolution: {integrity: sha512-SG23E3JDH6y8qF20a4G9txLuUl+TCV16gxsKyntmGiJez2V9VBJr1Y8WxTBBD6OgBVcvspQ7sxgdNMkXFVcaEA==}
+    resolution: {integrity: sha512-SG23E3JDH6y8qF20a4G9txLuUl+TCV16gxsKyntmGiJez2V9VBJr1Y8WxTBBD6OgBVcvspQ7sxgdNMkXFVcaEA==, tarball: https://registry.npmjs.org/@types/bson/-/bson-4.2.4.tgz}
     deprecated: This is a stub types definition. bson provides its own type definitions, so you do not need this installed.
     dependencies:
-      bson: 4.5.4
+      bson: 4.7.2
     dev: true
 
   /@types/classnames@2.3.4:
@@ -5408,7 +5372,7 @@ packages:
     dev: true
 
   /@types/mongodb@3.6.20:
-    resolution: {integrity: sha512-WcdpPJCakFzcWWD9juKoZbRtQxKIMYF/JIAM4JrNHrMcnJL6/a2NWjXxW7fo9hxboxxkg+icff8d7+WIEvKgYQ==}
+    resolution: {integrity: sha512-WcdpPJCakFzcWWD9juKoZbRtQxKIMYF/JIAM4JrNHrMcnJL6/a2NWjXxW7fo9hxboxxkg+icff8d7+WIEvKgYQ==, tarball: https://registry.npmjs.org/@types/mongodb/-/mongodb-3.6.20.tgz}
     dependencies:
       '@types/bson': 4.2.4
       '@types/node': 26.2.0
@@ -5462,7 +5426,7 @@ packages:
     dev: true
 
   /@types/tmp@0.2.6:
-    resolution: {integrity: sha512-chhaNf2oKHlRkDGt+tiKE2Z5aJ6qalm7Z9rlLdBwmOiAAf09YQvvoLXjWK4HWPF1xU/fqvMgfNfpVoBscA/tKA==}
+    resolution: {integrity: sha512-chhaNf2oKHlRkDGt+tiKE2Z5aJ6qalm7Z9rlLdBwmOiAAf09YQvvoLXjWK4HWPF1xU/fqvMgfNfpVoBscA/tKA==, tarball: https://registry.npmjs.org/@types/tmp/-/tmp-0.2.6.tgz}
     dev: true
 
   /@types/tough-cookie@4.0.5:
@@ -5711,7 +5675,7 @@ packages:
     dev: true
 
   /agent-base@6.0.2:
-    resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
+    resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==, tarball: https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz}
     engines: {node: '>= 6.0.0'}
     dependencies:
       debug: 4.3.7(supports-color@6.1.0)
@@ -5724,7 +5688,7 @@ packages:
     dev: false
 
   /agent-base@9.0.0:
-    resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
+    resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==, tarball: https://registry.npmjs.org/agent-base/-/agent-base-9.0.0.tgz}
     engines: {node: '>= 20'}
     dev: false
 
@@ -5996,7 +5960,7 @@ packages:
     dev: true
 
   /async-mutex@0.3.2:
-    resolution: {integrity: sha512-HuTK7E7MT7jZEh1P9GtRW9+aTWiDWWi9InbZ5hjxrnRa39KS4BW04+xLBhYNS2aXhHUIKZSw3gj4Pn1pj+qGAA==}
+    resolution: {integrity: sha512-HuTK7E7MT7jZEh1P9GtRW9+aTWiDWWi9InbZ5hjxrnRa39KS4BW04+xLBhYNS2aXhHUIKZSw3gj4Pn1pj+qGAA==, tarball: https://registry.npmjs.org/async-mutex/-/async-mutex-0.3.2.tgz}
     dependencies:
       tslib: 2.8.1
     dev: true
@@ -6373,13 +6337,15 @@ packages:
     optional: true
 
   /bl@2.2.1:
-    resolution: {integrity: sha512-6Pesp1w0DEX1N550i/uGV/TqucVL4AM/pgThFSN/Qq9si1/DF9aIHs1BxD8V/QU0HoeHO6cQRTAuYnLPKq1e4g==}
+    resolution: {integrity: sha512-6Pesp1w0DEX1N550i/uGV/TqucVL4AM/pgThFSN/Qq9si1/DF9aIHs1BxD8V/QU0HoeHO6cQRTAuYnLPKq1e4g==, tarball: https://registry.npmjs.org/bl/-/bl-2.2.1.tgz}
+    requiresBuild: true
     dependencies:
       readable-stream: 2.3.8
       safe-buffer: 5.2.1
+    dev: true
 
   /bl@4.1.0:
-    resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==}
+    resolution: {integrity: sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==, tarball: https://registry.npmjs.org/bl/-/bl-4.1.0.tgz}
     dependencies:
       buffer: 5.7.1
       inherits: 2.0.4
@@ -6501,14 +6467,9 @@ packages:
     dev: true
 
   /bson@1.1.6:
-    resolution: {integrity: sha512-EvVNVeGo4tHxwi8L6bPj3y3itEvStdwvvlojVxxbyYfoaxJ6keLgrTuKdyfEAszFK+H3olzBuafE0yoh0D1gdg==}
+    resolution: {integrity: sha512-EvVNVeGo4tHxwi8L6bPj3y3itEvStdwvvlojVxxbyYfoaxJ6keLgrTuKdyfEAszFK+H3olzBuafE0yoh0D1gdg==, tarball: https://registry.npmjs.org/bson/-/bson-1.1.6.tgz}
     engines: {node: '>=0.6.19'}
-
-  /bson@4.5.4:
-    resolution: {integrity: sha512-wIt0bPACnx8Ju9r6IsS2wVtGDHBr9Dxb+U29A1YED2pu8XOhS8aKjOnLZ8sxyXkPwanoK7iWWVhS1+coxde6xA==}
-    engines: {node: '>=6.9.0'}
-    dependencies:
-      buffer: 5.7.1
+    requiresBuild: true
     dev: true
 
   /bson@4.7.2:
@@ -6518,7 +6479,7 @@ packages:
       buffer: 5.7.1
 
   /buffer-crc32@0.2.13:
-    resolution: {integrity: sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==}
+    resolution: {integrity: sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==, tarball: https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz}
     dev: true
 
   /buffer-from@1.1.2:
@@ -6598,7 +6559,7 @@ packages:
     dev: true
 
   /camelcase@5.3.1:
-    resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
+    resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==, tarball: https://registry.npmjs.org/camelcase/-/camelcase-5.3.1.tgz}
     engines: {node: '>=6'}
     dev: true
 
@@ -6908,7 +6869,7 @@ packages:
     engines: {node: '>=4.0.0'}
 
   /commondir@1.0.1:
-    resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==}
+    resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==, tarball: https://registry.npmjs.org/commondir/-/commondir-1.0.1.tgz}
     dev: true
 
   /component-emitter@1.3.1:
@@ -7249,7 +7210,7 @@ packages:
       '@babel/runtime': 7.29.7
 
   /debug@2.6.9:
-    resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==}
+    resolution: {integrity: sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA==, tarball: https://registry.npmjs.org/debug/-/debug-2.6.9.tgz}
     dependencies:
       ms: 2.0.0
     dev: true
@@ -7500,6 +7461,8 @@ packages:
   /denque@1.5.1:
     resolution: {integrity: sha512-XwE+iZ4D6ZUB7mfYRMb5wByE8L74HCn30FBN7sWnXksWc1LO1bPDl67pBR9o/kC4z/xSNAwkMYcGgqDV3BE3Hw==}
     engines: {node: '>=0.10'}
+    requiresBuild: true
+    dev: true
 
   /depd@1.1.2:
     resolution: {integrity: sha512-7emPTl6Dpo6JRXOXjLRxck+FlLRX5847cLKEn00PLAgc3g2hTZZgr+e4c2v6QpSmLeFP3n5yUo7ft6avBK/5jQ==}
@@ -7743,7 +7706,7 @@ packages:
     dev: false
 
   /end-of-stream@1.4.5:
-    resolution: {integrity: sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==}
+    resolution: {integrity: sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==, tarball: https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz}
     dependencies:
       once: 1.4.0
     dev: true
@@ -8182,7 +8145,7 @@ packages:
     dev: true
 
   /fd-slicer@1.1.0:
-    resolution: {integrity: sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==}
+    resolution: {integrity: sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==, tarball: https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz}
     dependencies:
       pend: 1.2.0
     dev: true
@@ -8244,7 +8207,7 @@ packages:
     dev: true
 
   /find-cache-dir@3.3.2:
-    resolution: {integrity: sha512-wXZV5emFEjrridIgED11OoUKLxiYjAcqot/NJdAkOhlJ+vGzwhOAfcG5OX1jP+S0PcjEn8bdMJv+g2jwQ3Onig==}
+    resolution: {integrity: sha512-wXZV5emFEjrridIgED11OoUKLxiYjAcqot/NJdAkOhlJ+vGzwhOAfcG5OX1jP+S0PcjEn8bdMJv+g2jwQ3Onig==, tarball: https://registry.npmjs.org/find-cache-dir/-/find-cache-dir-3.3.2.tgz}
     engines: {node: '>=8'}
     dependencies:
       commondir: 1.0.1
@@ -8261,14 +8224,14 @@ packages:
     dev: true
 
   /find-up@3.0.0:
-    resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==}
+    resolution: {integrity: sha512-1yD6RmLI1XBfxugvORwlck6f75tYL+iR0jqwsOrOxMZyGYqUuDhJ0l4AXdO1iX/FTs9cBAMEk1gWSEx1kSbylg==, tarball: https://registry.npmjs.org/find-up/-/find-up-3.0.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       locate-path: 3.0.0
     dev: true
 
   /find-up@4.1.0:
-    resolution: {integrity: sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==}
+    resolution: {integrity: sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==, tarball: https://registry.npmjs.org/find-up/-/find-up-4.1.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       locate-path: 5.0.0
@@ -8405,7 +8368,7 @@ packages:
     engines: {node: '>= 0.6'}
 
   /fs-constants@1.0.0:
-    resolution: {integrity: sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==}
+    resolution: {integrity: sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==, tarball: https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz}
     dev: true
 
   /fs-readdir-recursive@1.1.0:
@@ -8480,7 +8443,7 @@ packages:
     dev: true
 
   /get-port@5.1.1:
-    resolution: {integrity: sha512-g/Q1aTSDOxFpchXC4i8ZWvxA1lnPqx/JHqcpIw0/LX9T8x/GBbi6YnlN5nhaKIFkT8oFsscUKgDJYxfwfS6QsQ==}
+    resolution: {integrity: sha512-g/Q1aTSDOxFpchXC4i8ZWvxA1lnPqx/JHqcpIw0/LX9T8x/GBbi6YnlN5nhaKIFkT8oFsscUKgDJYxfwfS6QsQ==, tarball: https://registry.npmjs.org/get-port/-/get-port-5.1.1.tgz}
     engines: {node: '>=8'}
     dev: true
 
@@ -8924,7 +8887,7 @@ packages:
     dev: true
 
   /https-proxy-agent@5.0.1:
-    resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
+    resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==, tarball: https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz}
     engines: {node: '>= 6'}
     dependencies:
       agent-base: 6.0.2
@@ -9026,7 +8989,7 @@ packages:
       wrappy: 1.0.2
 
   /inherits@2.0.4:
-    resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
+    resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==, tarball: https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz}
 
   /inline-style-parser@0.1.1:
     resolution: {integrity: sha512-7NXolsK4CAS5+xvdj5OMMbI962hU/wvwoxk+LWR9Ek9bVtyuuYScDN6eS0rUm6TxApFpw7CX1o4uJzcd4AyD3Q==}
@@ -10393,7 +10356,7 @@ packages:
     dev: true
 
   /locate-path@5.0.0:
-    resolution: {integrity: sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==}
+    resolution: {integrity: sha512-t7hw9pI+WvuwNJXwk5zVHpyhIqzg2qTlklJOf0mVxGSbe3Fp2VieZcduNYjaLDoy6p9uGpQEGWG87WpMKlNq8g==, tarball: https://registry.npmjs.org/locate-path/-/locate-path-5.0.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       p-locate: 4.1.0
@@ -10501,7 +10464,7 @@ packages:
     dev: true
 
   /make-dir@4.0.0:
-    resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==}
+    resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==, tarball: https://registry.npmjs.org/make-dir/-/make-dir-4.0.0.tgz}
     engines: {node: '>=10'}
     dependencies:
       semver: 7.8.5
@@ -10535,7 +10498,7 @@ packages:
     engines: {node: '>= 0.4'}
 
   /md5-file@5.0.0:
-    resolution: {integrity: sha512-xbEFXCYVWrSx/gEKS1VPlg84h/4L20znVIulKw6kMfmBUAZNAnF00eczz9ICMl+/hjQGo5KSXRxbL/47X3rmMw==}
+    resolution: {integrity: sha512-xbEFXCYVWrSx/gEKS1VPlg84h/4L20znVIulKw6kMfmBUAZNAnF00eczz9ICMl+/hjQGo5KSXRxbL/47X3rmMw==, tarball: https://registry.npmjs.org/md5-file/-/md5-file-5.0.0.tgz}
     engines: {node: '>=10.13.0'}
     hasBin: true
     dev: true
@@ -10992,14 +10955,14 @@ packages:
     dev: true
 
   /mkdirp@0.5.6:
-    resolution: {integrity: sha512-FP+p8RB8OWpF3YZBCrP5gtADmtXApB5AMLn+vdyA+PyxCjrCs00mjyUozssO33cwDeT3wNGdLxJ5M//YqtHAJw==}
+    resolution: {integrity: sha512-FP+p8RB8OWpF3YZBCrP5gtADmtXApB5AMLn+vdyA+PyxCjrCs00mjyUozssO33cwDeT3wNGdLxJ5M//YqtHAJw==, tarball: https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.6.tgz}
     hasBin: true
     dependencies:
       minimist: 1.2.8
     dev: true
 
   /mkdirp@1.0.4:
-    resolution: {integrity: sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==}
+    resolution: {integrity: sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==, tarball: https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz}
     engines: {node: '>=10'}
     hasBin: true
     dev: true
@@ -11116,7 +11079,7 @@ packages:
       uuid: 8.3.2
       yauzl: 2.10.0
     optionalDependencies:
-      mongodb: 3.6.12
+      mongodb: 3.7.4
     transitivePeerDependencies:
       - aws4
       - bson-ext
@@ -11128,7 +11091,7 @@ packages:
     dev: true
 
   /mongodb-memory-server-core@7.6.3:
-    resolution: {integrity: sha512-5rv79YlPoPvguRfFv1fvR78z69/QohGD+65f9UYWDfD70ykXpf6tAXPpWJ4ww/ues7FIVepkFCr3aiUvu6lA+A==}
+    resolution: {integrity: sha512-5rv79YlPoPvguRfFv1fvR78z69/QohGD+65f9UYWDfD70ykXpf6tAXPpWJ4ww/ues7FIVepkFCr3aiUvu6lA+A==, tarball: https://registry.npmjs.org/mongodb-memory-server-core/-/mongodb-memory-server-core-7.6.3.tgz}
     engines: {node: '>=12.22.0'}
     dependencies:
       '@types/mongodb': 3.6.20
@@ -11175,7 +11138,7 @@ packages:
     dev: true
 
   /mongodb-memory-server@7.6.3:
-    resolution: {integrity: sha512-yHDE9FGxOpSRUzitF9Qx3JjEgayCSJI3JOW2wgeBH/5PAsUdisy2nRxRiNwwLDooQ7tohllWCRTXlWqyarUEMQ==}
+    resolution: {integrity: sha512-yHDE9FGxOpSRUzitF9Qx3JjEgayCSJI3JOW2wgeBH/5PAsUdisy2nRxRiNwwLDooQ7tohllWCRTXlWqyarUEMQ==, tarball: https://registry.npmjs.org/mongodb-memory-server/-/mongodb-memory-server-7.6.3.tgz}
     engines: {node: '>=12.22.0'}
     requiresBuild: true
     dependencies:
@@ -11191,40 +11154,8 @@ packages:
       - supports-color
     dev: true
 
-  /mongodb@3.6.12:
-    resolution: {integrity: sha512-ErHpF4P4disEIQB8Nns2twIMVXcvmlwjpKqfVnyB/hhd/L5We48LfoBYjBjuUSiSqL6ffmcygPTgjvpy2LETRQ==}
-    engines: {node: '>=4'}
-    peerDependencies:
-      aws4: '*'
-      bson-ext: '*'
-      kerberos: '*'
-      mongodb-client-encryption: '*'
-      mongodb-extjson: '*'
-      snappy: '*'
-    peerDependenciesMeta:
-      aws4:
-        optional: true
-      bson-ext:
-        optional: true
-      kerberos:
-        optional: true
-      mongodb-client-encryption:
-        optional: true
-      mongodb-extjson:
-        optional: true
-      snappy:
-        optional: true
-    dependencies:
-      bl: 2.2.1
-      bson: 1.1.6
-      denque: 1.5.1
-      optional-require: 1.1.10
-      safe-buffer: 5.2.1
-    optionalDependencies:
-      saslprep: 1.0.3
-
   /mongodb@3.7.4:
-    resolution: {integrity: sha512-K5q8aBqEXMwWdVNh94UQTwZ6BejVbFhh1uB6c5FKtPE9eUMZPUO3sRZdgIEcHSrAWmxzpG/FeODDKL388sqRmw==}
+    resolution: {integrity: sha512-K5q8aBqEXMwWdVNh94UQTwZ6BejVbFhh1uB6c5FKtPE9eUMZPUO3sRZdgIEcHSrAWmxzpG/FeODDKL388sqRmw==, tarball: https://registry.npmjs.org/mongodb/-/mongodb-3.7.4.tgz}
     engines: {node: '>=4'}
     peerDependencies:
       aws4: '*'
@@ -11370,7 +11301,7 @@ packages:
     dev: true
 
   /new-find-package-json@1.2.0:
-    resolution: {integrity: sha512-Z4v/wBxApGh1cCGEhNmq4p8wjDvM6R6vEuYzlAhzOlXBKLJfjyMvwd+ZHR9fyYKVvXfEn4Z3YX6MD470PxpVbQ==}
+    resolution: {integrity: sha512-Z4v/wBxApGh1cCGEhNmq4p8wjDvM6R6vEuYzlAhzOlXBKLJfjyMvwd+ZHR9fyYKVvXfEn4Z3YX6MD470PxpVbQ==, tarball: https://registry.npmjs.org/new-find-package-json/-/new-find-package-json-1.2.0.tgz}
     engines: {node: '>=12.22.0'}
     dependencies:
       debug: 4.3.7(supports-color@6.1.0)
@@ -11563,8 +11494,10 @@ packages:
   /optional-require@1.1.10:
     resolution: {integrity: sha512-0r3OB9EIQsP+a5HVATHq2ExIy2q/Vaffoo4IAikW1spCYswhLxqWQS0i3GwS3AdY/OIP4SWZHLGz8CMU558PGw==}
     engines: {node: '>=4'}
+    requiresBuild: true
     dependencies:
       require-at: 1.0.6
+    dev: true
 
   /optionator@0.8.3:
     resolution: {integrity: sha512-+IW9pACdk3XWmmTXG8m3upGUJst5XRGzxMRjXzAuJ1XnIFNvfhjjIuYkDvysnPQ7qzqVzLt78BCruntqRhWQbA==}
@@ -11584,7 +11517,7 @@ packages:
     dev: true
 
   /p-limit@2.3.0:
-    resolution: {integrity: sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==}
+    resolution: {integrity: sha512-//88mFWSJx8lxCzwdAABTJL2MyWB12+eIY7MDL2SqLmAkeKU9qxRvWuSyTjm3FUmpBEMuFfckAIqEaVGUDxb6w==, tarball: https://registry.npmjs.org/p-limit/-/p-limit-2.3.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       p-try: 2.2.0
@@ -11598,21 +11531,21 @@ packages:
     dev: true
 
   /p-locate@3.0.0:
-    resolution: {integrity: sha512-x+12w/To+4GFfgJhBEpiDcLozRJGegY+Ei7/z0tSLkMmxGZNybVMSfWj9aJn8Z5Fc7dBUNJOOVgPv2H7IwulSQ==}
+    resolution: {integrity: sha512-x+12w/To+4GFfgJhBEpiDcLozRJGegY+Ei7/z0tSLkMmxGZNybVMSfWj9aJn8Z5Fc7dBUNJOOVgPv2H7IwulSQ==, tarball: https://registry.npmjs.org/p-locate/-/p-locate-3.0.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       p-limit: 2.3.0
     dev: true
 
   /p-locate@4.1.0:
-    resolution: {integrity: sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A==}
+    resolution: {integrity: sha512-R79ZZ/0wAxKGu3oYMlz8jy/kbhsNrS7SKZ7PxEHBgJ5+F2mtFW2fK2cOtBh1cHYkQsbzFV7I+EoRKe6Yt0oK7A==, tarball: https://registry.npmjs.org/p-locate/-/p-locate-4.1.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       p-limit: 2.3.0
     dev: true
 
   /p-locate@5.0.0:
-    resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==}
+    resolution: {integrity: sha512-LaNjtRWUBY++zB5nE/NwcaoMylSPk+S+ZHNB1TzdbMJMny6dynpAGt7X/tl/QYq3TIeE6nxHppbo2LGymrG5Pw==, tarball: https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz}
     engines: {node: '>=10'}
     dependencies:
       p-limit: 3.1.0
@@ -11631,7 +11564,7 @@ packages:
     dev: true
 
   /p-try@2.2.0:
-    resolution: {integrity: sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ==}
+    resolution: {integrity: sha512-R4nPAVTAU0B9D35/Gk3uJf/7XYbQcyohSKdvAxIRSNghFl4e71hVoGnBNQz9cWaXxO2I10KTC+3jMdvvoKw6dQ==, tarball: https://registry.npmjs.org/p-try/-/p-try-2.2.0.tgz}
     engines: {node: '>=6'}
     dev: true
 
@@ -11709,12 +11642,12 @@ packages:
     dev: true
 
   /path-exists@3.0.0:
-    resolution: {integrity: sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==}
+    resolution: {integrity: sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==, tarball: https://registry.npmjs.org/path-exists/-/path-exists-3.0.0.tgz}
     engines: {node: '>=4'}
     dev: true
 
   /path-exists@4.0.0:
-    resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==}
+    resolution: {integrity: sha512-ak9Qy5Q7jYb2Wwcey5Fpvg2KoAc/ZIhLSLOSBmRmygPsGwkVVt0fZa0qrtMz+m6tJTAHfZQ8FnmB4MG4LWy7/w==, tarball: https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz}
     engines: {node: '>=8'}
     dev: true
 
@@ -11776,7 +11709,7 @@ packages:
     dev: false
 
   /pend@1.2.0:
-    resolution: {integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==}
+    resolution: {integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==, tarball: https://registry.npmjs.org/pend/-/pend-1.2.0.tgz}
     dev: true
 
   /performance-now@2.1.0:
@@ -11856,14 +11789,14 @@ packages:
     dev: true
 
   /pkg-dir@3.0.0:
-    resolution: {integrity: sha512-/E57AYkoeQ25qkxMj5PBOVgF8Kiu/h7cYS30Z5+R7WaiCCBfLq58ZI/dSeaEKb9WVJV5n/03QwrN3IeWIFllvw==}
+    resolution: {integrity: sha512-/E57AYkoeQ25qkxMj5PBOVgF8Kiu/h7cYS30Z5+R7WaiCCBfLq58ZI/dSeaEKb9WVJV5n/03QwrN3IeWIFllvw==, tarball: https://registry.npmjs.org/pkg-dir/-/pkg-dir-3.0.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       find-up: 3.0.0
     dev: true
 
   /pkg-dir@4.2.0:
-    resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
+    resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==, tarball: https://registry.npmjs.org/pkg-dir/-/pkg-dir-4.2.0.tgz}
     engines: {node: '>=8'}
     dependencies:
       find-up: 4.1.0
@@ -12433,7 +12366,7 @@ packages:
     dev: false
 
   /readable-stream@2.3.8:
-    resolution: {integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==}
+    resolution: {integrity: sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==, tarball: https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz}
     dependencies:
       core-util-is: 1.0.3
       inherits: 2.0.4
@@ -12444,7 +12377,7 @@ packages:
       util-deprecate: 1.0.2
 
   /readable-stream@3.6.2:
-    resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
+    resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==, tarball: https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz}
     engines: {node: '>= 6'}
     dependencies:
       inherits: 2.0.4
@@ -12651,6 +12584,8 @@ packages:
   /require-at@1.0.6:
     resolution: {integrity: sha512-7i1auJbMUrXEAZCOQ0VNJgmcT2VOKPRl2YGJwgpHpC9CE91Mv4/4UYIUm4chGJaI381ZDq1JUicFii64Hapd8g==}
     engines: {node: '>=4'}
+    requiresBuild: true
+    dev: true
 
   /require-directory@2.1.1:
     resolution: {integrity: sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q==}
@@ -12788,6 +12723,7 @@ packages:
     requiresBuild: true
     dependencies:
       sparse-bitfield: 3.0.3
+    dev: true
     optional: true
 
   /sax@1.6.1:
@@ -12863,7 +12799,7 @@ packages:
     dev: true
 
   /semver@5.7.2:
-    resolution: {integrity: sha512-cBznnQ9KjJqU67B52RMC65CMarK2600WFnbkcaiwWq3xy/5haFJlshgnpjovMVJ+Hff49d8GEn0b87C5pDQ10g==}
+    resolution: {integrity: sha512-cBznnQ9KjJqU67B52RMC65CMarK2600WFnbkcaiwWq3xy/5haFJlshgnpjovMVJ+Hff49d8GEn0b87C5pDQ10g==, tarball: https://registry.npmjs.org/semver/-/semver-5.7.2.tgz}
     hasBin: true
     dev: true
 
@@ -12873,7 +12809,7 @@ packages:
     dev: true
 
   /semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==, tarball: https://registry.npmjs.org/semver/-/semver-7.8.5.tgz}
     engines: {node: '>=10'}
     hasBin: true
     dev: true
@@ -13396,7 +13332,7 @@ packages:
       safe-buffer: 5.1.2
 
   /string_decoder@1.3.0:
-    resolution: {integrity: sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA==}
+    resolution: {integrity: sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA==, tarball: https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz}
     dependencies:
       safe-buffer: 5.2.1
 
@@ -13557,7 +13493,7 @@ packages:
     dev: true
 
   /tar-stream@2.2.0:
-    resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
+    resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==, tarball: https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz}
     engines: {node: '>=6'}
     dependencies:
       bl: 4.1.0
@@ -13630,7 +13566,7 @@ packages:
     dev: false
 
   /tmp@0.2.7:
-    resolution: {integrity: sha512-e0votIpp4Uo2AJYSzVHV6xCcawuiez3DzqDAbrTc3YxBkplN6e+dM13ZeIcZnDg/QpSuU2zfZ3rzwY8ukEnaXw==}
+    resolution: {integrity: sha512-e0votIpp4Uo2AJYSzVHV6xCcawuiez3DzqDAbrTc3YxBkplN6e+dM13ZeIcZnDg/QpSuU2zfZ3rzwY8ukEnaXw==, tarball: https://registry.npmjs.org/tmp/-/tmp-0.2.7.tgz}
     engines: {node: '>=14.14'}
     dev: true
 
@@ -13719,7 +13655,7 @@ packages:
     dev: true
 
   /tslib@2.8.1:
-    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
+    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==, tarball: https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz}
 
   /tsscmp@1.0.6:
     resolution: {integrity: sha512-LxhtAkPDTkVCMQjt2h6eBVY28KCjikZqZfMcC15YBeNjkgUpdCfBu5HoiOTDu86v6smE8yOjyEktJ8hlbANHQA==}
@@ -13936,7 +13872,7 @@ packages:
     dev: true
 
   /util-deprecate@1.0.2:
-    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==, tarball: https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz}
 
   /utila@0.4.0:
     resolution: {integrity: sha512-Z0DbgELS9/L/75wZbro8xAnT50pBVFQZ+hUEueGDU5FN51YSCYM+jdxsfCiHjwNP/4LCDD0i/graKpeBnOXKRA==}
@@ -13953,7 +13889,7 @@ packages:
     hasBin: true
 
   /uuid@8.3.2:
-    resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
+    resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==, tarball: https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz}
     deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
@@ -14524,7 +14460,7 @@ packages:
     dev: true
 
   /yauzl@2.10.0:
-    resolution: {integrity: sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==}
+    resolution: {integrity: sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==, tarball: https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz}
     dependencies:
       buffer-crc32: 0.2.13
       fd-slicer: 1.1.0

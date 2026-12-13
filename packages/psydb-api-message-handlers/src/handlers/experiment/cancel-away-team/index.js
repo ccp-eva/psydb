@@ -95,7 +95,7 @@ var removeExperiment = async (context) => {
     var { db, cache } = context;
     var { experimentId } = cache;
 
-    await db.collection('experiment').removeOne({
+    await db.collection('experiment').deleteOne({
         _id: experimentId
     });
 }

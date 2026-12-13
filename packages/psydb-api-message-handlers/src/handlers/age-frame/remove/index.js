@@ -35,7 +35,7 @@ handler.triggerSystemEvents = async ({
     var { payload } = message;
     var { id } = payload;
 
-    await db.collection('ageFrame').removeOne({ _id: id });
+    await db.collection('ageFrame').deleteOne({ _id: id });
 }
 
 module.exports = handler;

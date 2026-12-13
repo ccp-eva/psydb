@@ -18,7 +18,7 @@ var fetchUpcomingExperimentData = async ({
         );
     }
     
-    //await db.collection('experiment').ensureIndex({
+    //await db.collection('experiment').createIndex({
     //    'type': 1,
     //    'state.locationId': 1,
     //    //'state.subjectData.subjectId': 1,
@@ -31,10 +31,10 @@ var fetchUpcomingExperimentData = async ({
 
     // XXX mongodb indexing is the most stupid shit
     // ... this is actually the fastest way of doing that
-    await db.collection('experiment').ensureIndex({
+    await db.collection('experiment').createIndex({
         'state.isPostprocessed': 1,
     }, {
-        name: 'upcomingPPIndex'
+        name: 'v4_upcomingPPIndex'
     });
 
     // XXX mongodb indexing is the most stupid shit
@@ -93,7 +93,7 @@ var fetchUpcomingExperimentData = async ({
                 'upcoming.state.subjectData': false,
                 'upcoming.state.locationId': false,
             }},
-        ], { hint: 'upcomingPPIndex' }).toArray()
+        ], { hint: 'v4_upcomingPPIndex' }).toArray()
     );
     
     var experimentRelated = await fetchRelatedLabelsForMany({

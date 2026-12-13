@@ -40,7 +40,7 @@
     "@cdxoo/inline-string": "~1.0.0",
     "date-fns": "~2.30.0",
     "nanoid": "~3.3.6",
-    "mongodb": "~3.6.3",
+    "mongodb": "~4.17.2",
     "@mpieva/json-schema-lazy-resolve-oneof": "workspace:~0.1.0-alpha",
     "@mpieva/json-schema-convert-pointer": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-ajv-formats": "workspace:~0.1.0-alpha",
