@@ -1,9 +1,7 @@
 'use strict';
-var fs = require('fs');
 var fspath = require('path');
 var os = require('os');
-var { once } = require('events');
-var { BSON } = require('mongodb');
+var dump = require('@cdxoo/mongodb-dump');
 
 var log = require('./log');
 var listUserCollections = require('./list-user-collections');
@@ -14,61 +12,41 @@ var listUserCollections = require('./list-user-collections');
 // so it can also be restored manually via
 //   mongorestore --drop --nsInclude='<dbName>.*' <dumpPath>
 var dumpDB = async (context) => {
-    var { db, config } = context;
+    var { client, db, config } = context;
 
     var timestamp = new Date().toISOString().replace(/[:.]/g, '-');
     var baseDir = (config.startup && config.startup.dumpDir) || os.tmpdir();
     var dumpPath = fspath.join(baseDir, `psydb-migration__${timestamp}`);
     var dbPath = fspath.join(dumpPath, db.databaseName);
-    fs.mkdirSync(dbPath, { recursive: true });
 
-    log.info('dumping database to', dumpPath, '...');
+    // NOTE: only user collections; views and system.* would otherwise
+    // be dumped as well and could not be restored by restore-db
+    var collections = (await listUserCollections(db)).map(it => it.name);
 
-    var collections = await listUserCollections(db);
-    for (var { name, options, info } of collections) {
-        var collection = db.collection(name);
+    log.info(
+        `dumping ${collections.length} collections to`, dumpPath, '...'
+    );
 
-        var count = await writeBsonFile({
-            path: fspath.join(dbPath, `${name}.bson`),
-            cursor: collection.find({}, { promoteBuffers: false }),
-        });
+    var counts = {};
+    await dump.database({
+        con: client,
+        database: db.databaseName,
+        collections,
+        output: 'fs-dir',
+        to: dumpPath,
+        transform: ({ collection, doc }) => {
+            counts[collection] = (counts[collection] || 0) + 1;
+            return doc;
+        },
+    });
 
-        var metadata = {
-            collectionName: name,
-            type: 'collection',
-            options: options || {},
-            indexes: await collection.indexes(),
-            ...(info && info.uuid && { uuid: info.uuid.toString('hex') }),
-        };
-        fs.writeFileSync(
-            fspath.join(dbPath, `${name}.metadata.json`),
-            BSON.EJSON.stringify(metadata, null, 2, { relaxed: false })
-        );
-
-        log.info(`  ${name}: ${count} documents`);
+    for (var name of collections) {
+        log.info(`  ${name}: ${counts[name] || 0} documents`);
     }
 
     context.dumpPath = dumpPath;
     context.dumpDbPath = dbPath;
     log.info('... dump done');
-}
-
-var writeBsonFile = async ({ path, cursor }) => {
-    var stream = fs.createWriteStream(path);
-    var count = 0;
-    try {
-        for await (var doc of cursor) {
-            if (!stream.write(BSON.serialize(doc))) {
-                await once(stream, 'drain');
-            }
-            count += 1;
-        }
-    }
-    finally {
-        stream.end();
-        await once(stream, 'finish');
-    }
-    return count;
 }
 
 module.exports = dumpDB;
