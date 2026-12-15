@@ -15,10 +15,16 @@ var createMissingIndexes = require('./create-missing-indexes');
 // since the adapter has a global connector that the api uses later on
 // and closing it here would close that one as well
 var runStartupPipeline = async (bag) => {
-    var {
-        config,
-        migrations = require('./migrations'),
-    } = bag;
+    // NOTE: migrations come from @mpieva/psydb-api-startup-migrations
+    // (passed in by the api) so this package stays generic and can be
+    // tested with other registries
+    var { config, migrations } = bag;
+    if (!config || !config.db) {
+        throw new Error('missing "config.db"');
+    }
+    if (!migrations || typeof migrations !== 'object') {
+        throw new Error('missing "migrations" registry');
+    }
 
     var { url, dbName, ...extraOptions } = config.db;
     var client = await MongoClient.connect(url, extraOptions);

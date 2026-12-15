@@ -242,6 +242,16 @@
        "reviewCategory": "production"
     },
     {
+       "packageName": "@mpieva/psydb-api-startup-pipeline",
+       "projectFolder": "packages/psydb-api-startup-pipeline",
+       "reviewCategory": "production"
+    },
+    {
+       "packageName": "@mpieva/psydb-api-startup-migrations",
+       "projectFolder": "packages/psydb-api-startup-migrations",
+       "reviewCategory": "production"
+    },
+    {
        "packageName": "@mpieva/psydb-api-lib-errors",
        "projectFolder": "packages/psydb-api-lib-errors",
        "reviewCategory": "production"

@@ -1,0 +1,26 @@
+{
+  "name": "@mpieva/psydb-api-startup-pipeline",
+  "version": "0.1.0-alpha",
+  "description": "checks the db, runs pending migrations (with dump/restore) and creates missing indexes on api startup",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdxOo/psydb.git"
+  },
+  "author": "Jan Schwalbe",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cdxOo/psydb/issues"
+  },
+  "homepage": "https://github.com/cdxOo/psydb#readme",
+  "dependencies": {
+    "mongodb": "~4.17.2",
+    "semver": "~7.8.5",
+    "@cdxoo/mongodb-dump": "0.1.0-alpha.7",
+    "@cdxoo/mongodb-restore": "3.0.0-alpha.0"
+  }
+}

@@ -186,15 +186,9 @@ importers:
       '@cdxoo/inline-text':
         specifier: ~1.0.2
         version: 1.0.2
-      '@cdxoo/mongodb-dump':
-        specifier: 0.1.0-alpha.7
-        version: 0.1.0-alpha.7(mongodb@4.17.2)
       '@cdxoo/mongodb-escape-keys':
         specifier: ~0.2.0-beta.0
         version: 0.2.0-beta.0
-      '@cdxoo/mongodb-restore':
-        specifier: 3.0.0-alpha.0
-        version: 3.0.0-alpha.0(mongodb@4.17.2)
       '@cdxoo/omit':
         specifier: ~1.0.1
         version: 1.0.1
@@ -231,6 +225,12 @@ importers:
       '@mpieva/psydb-api-self-auth':
         specifier: workspace:*
         version: link:../psydb-api-self-auth
+      '@mpieva/psydb-api-startup-migrations':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-api-startup-migrations
+      '@mpieva/psydb-api-startup-pipeline':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-api-startup-pipeline
       '@mpieva/psydb-common-compat':
         specifier: workspace:*
         version: link:../psydb-common-compat
@@ -372,9 +372,6 @@ importers:
       performant-array-to-tree:
         specifier: ~1.9.1
         version: 1.9.2
-      semver:
-        specifier: ~7.8.5
-        version: 7.8.5
       sift:
         specifier: ~16.0.1
         version: 16.0.1
@@ -1115,6 +1112,23 @@ importers:
       mocha:
         specifier: ~10.2.0
         version: 10.2.0
+
+  ../../packages/psydb-api-startup-migrations: {}
+
+  ../../packages/psydb-api-startup-pipeline:
+    dependencies:
+      '@cdxoo/mongodb-dump':
+        specifier: 0.1.0-alpha.7
+        version: 0.1.0-alpha.7(mongodb@4.17.2)
+      '@cdxoo/mongodb-restore':
+        specifier: 3.0.0-alpha.0
+        version: 3.0.0-alpha.0(mongodb@4.17.2)
+      mongodb:
+        specifier: ~4.17.2
+        version: 4.17.2
+      semver:
+        specifier: ~7.8.5
+        version: 7.8.5
 
   ../../packages/psydb-axios-test-wrapper:
     dependencies:
@@ -6254,10 +6268,10 @@ packages:
     dev: true
 
   /balanced-match@1.0.2:
-    resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
+    resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==, tarball: https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz}
 
   /balanced-match@4.0.4:
-    resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
+    resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==, tarball: https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz}
     engines: {node: 18 || 20 || >=22}
     dev: true
 
@@ -6438,14 +6452,14 @@ packages:
     optional: true
 
   /brace-expansion@1.1.18:
-    resolution: {integrity: sha512-Edep/X9fGqVNmzKBVsDYIOtD+z1tuezV70LBjdCst9Tqu76lsnvRiZ6oTic1n+/BIwX6QDGAO94PN4N2SADvtw==}
+    resolution: {integrity: sha512-Edep/X9fGqVNmzKBVsDYIOtD+z1tuezV70LBjdCst9Tqu76lsnvRiZ6oTic1n+/BIwX6QDGAO94PN4N2SADvtw==, tarball: https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.18.tgz}
     dependencies:
       balanced-match: 1.0.2
       concat-map: 0.0.1
     dev: true
 
   /brace-expansion@2.1.4:
-    resolution: {integrity: sha512-hGfVzPxthbf3+2yjg/RBs60cB0FhqBS/zvdV/4wn4/BmN0bNMMHPc4V/BbFieqf1TKAGGAHnY4eSjajCl0f2Xg==}
+    resolution: {integrity: sha512-hGfVzPxthbf3+2yjg/RBs60cB0FhqBS/zvdV/4wn4/BmN0bNMMHPc4V/BbFieqf1TKAGGAHnY4eSjajCl0f2Xg==, tarball: https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.4.tgz}
     dependencies:
       balanced-match: 1.0.2
 

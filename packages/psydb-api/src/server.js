@@ -11,12 +11,17 @@ var Koa = require('koa');
 var KeyGrip = require('keygrip');
 var psydbConfig = require('@mpieva/psydb-api-config');
 var createApi = require('./middleware/api');
-var runStartupPipeline = require('./startup');
+var runStartupPipeline = require('@mpieva/psydb-api-startup-pipeline');
+var startupMigrations = require('@mpieva/psydb-api-startup-migrations');
 
 var main = async () => {
-    // NOTE: see ./startup; checks the db, runs pending migrations
-    // (with dump/restore) and creates missing indexes
-    await runStartupPipeline({ config: psydbConfig });
+    // NOTE: see @mpieva/psydb-api-startup-pipeline; checks the db,
+    // runs pending migrations (with dump/restore) and creates
+    // missing indexes
+    await runStartupPipeline({
+        config: psydbConfig,
+        migrations: startupMigrations,
+    });
 
     var app = new Koa();
 
