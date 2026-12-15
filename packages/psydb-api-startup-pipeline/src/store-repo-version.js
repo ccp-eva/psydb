@@ -1,12 +1,14 @@
 'use strict';
+var semver = require('semver');
 var log = require('./log');
 var { VERSION_COLLECTION } = require('./compare-psydb-version');
 
-// sets the stored version to the version of the running code after
-// all migrations succeeded (also when there was nothing to migrate)
+// production mode only: sets the stored version to the version of the
+// running code after all migrations succeeded (also when there was
+// nothing to migrate)
 var storeRepoVersion = async (context) => {
-    var { db, maybeNeedsMigration, storedVersion, repoVersion, versionDocId } = context;
-    if (!maybeNeedsMigration || storedVersion === repoVersion) {
+    var { db, storedVersion, repoVersion, versionDocId } = context;
+    if (!semver.gt(repoVersion, storedVersion)) {
         return;
     }
 

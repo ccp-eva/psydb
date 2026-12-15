@@ -6,7 +6,8 @@
   "scripts": {
     "build": "",
     "test": "npx mocha --config mocha.config.json test/",
-    "dev": "node src/server.js"
+    "dev": "PSYDB_STARTUP_MODE=development node src/server.js",
+    "migrate": "node src/migrate.js"
   },
   "repository": {
     "type": "git",
