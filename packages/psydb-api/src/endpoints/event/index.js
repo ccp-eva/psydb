@@ -14,6 +14,7 @@ var {
 } = require('@mpieva/psydb-koa-event-middleware');
 
 var availableMessageHandlers = require('@mpieva/psydb-api-message-handlers');
+var { createMissingIndexes } = require('@mpieva/psydb-api-mongo-indexes');
 
 var createMessageHandling = ({
     enableMessageChecks = true,
@@ -79,8 +80,29 @@ var createMessageHandling = ({
             enableMessageChecks,
         }),
 
+        maybeCreateMissingIndexes,
+
         withDefaultResponseBody,
     ]);
 };
+
+// NOTE: sort and age frame indexes depend on the custom record types
+// (display fields, age frame field), so they are (re)created after every
+// successful custom-record-types/* message; this only runs when the
+// event engine didnt throw
+var maybeCreateMissingIndexes = async (context, next) => {
+    var { type } = context.request.body || {};
+    if (/^custom-record-types\//.test(type)) {
+        try {
+            await createMissingIndexes({ db: context.db });
+        }
+        catch (error) {
+            // NOTE: the message itself succeeded; missing indexes are
+            // created again on the next api startup at the latest
+            console.error('creating missing indexes failed', error);
+        }
+    }
+    await next();
+}
 
 module.exports = createMessageHandling;

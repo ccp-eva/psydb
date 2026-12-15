@@ -15,4 +15,9 @@
 //       '0.103.0': [ require('./0.103.0/foo'), require('./0.103.0/bar') ],
 //   };
 module.exports = {
+    // NOTE: "0.103.0-0" is the lowest 0.103.0 prerelease, so this runs
+    // on every 0.103.0-alpha/rc build and on 0.103.0 itself
+    '0.103.0-0': [
+        require('./0.103.0-0/drop-all-indexes'),
+    ],
 };

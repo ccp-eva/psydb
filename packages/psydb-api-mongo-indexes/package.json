@@ -1,0 +1,25 @@
+{
+  "name": "@mpieva/psydb-api-mongo-indexes",
+  "version": "0.1.0-alpha",
+  "description": "definitions of all mongodb indexes psydb uses and createMissingIndexes() to create them",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdxOo/psydb.git"
+  },
+  "author": "Jan Schwalbe",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cdxOo/psydb/issues"
+  },
+  "homepage": "https://github.com/cdxOo/psydb#readme",
+  "dependencies": {
+    "@mpieva/psydb-core-utils": "workspace:~0.1.0-alpha",
+    "@mpieva/psydb-common-lib": "workspace:~0.1.0-alpha",
+    "@mpieva/psydb-schema-creators": "workspace:~0.1.0-alpha"
+  }
+}

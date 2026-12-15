@@ -30,17 +30,18 @@ var {
     createPermissionCheckStages,
 } = require('./precount-stages');
 
-var createCountIndex = require('./create-count-index');
+var {
+    indexNames,
+    sortCollation,
+} = require('@mpieva/psydb-api-mongo-indexes');
 
 var collectionHasSubChannels = (collection) => (
     allSchemaCreators[collection].hasSubChannels
 );
 
+// NOTE: same collation as the sort indexes, otherwise they arent used
 var defaultMongoExtraOptions = {
-    collation: {
-        locale: 'de@collation=phonebook',
-        numericOrdering: true,
-    }
+    collation: sortCollation,
 }
 
 var fetchRecordByFilter = async (bag) => {
@@ -198,36 +199,8 @@ var fetchRecordByFilter = async (bag) => {
     //console.dir(ejson(preCountStages), { depth: null });
     //showHidden = showHidden || (queryFields && queryFields.length > 0);
 
-    var index = {
-        sequenceNumber: 1,
-        isDummy: 1,
-        ...(recordType && {
-            type: 1
-        }),
-        ...(
-            hasSubChannels
-            ? {
-                'scientific.state.internals.isRemoved': 1,
-                'scientific.state.systemPermissions.isHidden': 1,
-            }
-            : {
-                'state.internals.isRemoved': 1,
-                'state.systemPermissions.isHidden': 1,
-            }
-        )
-    }
-    await db.collection(collectionName).createIndex(index, {
-        name: (
-            recordType
-            ? 'v4_searchIndex_withType'
-            : 'v4_searchIndex'
-        )
-    });
-
-    await createCountIndex({
-        db,
-        collection: collectionName
-    });
+    // NOTE: search, count and sort indexes are created by
+    // @mpieva/psydb-api-mongo-indexes (createMissingIndexes)
 
     debug('counting records');
     var countResult = await (
@@ -235,7 +208,10 @@ var fetchRecordByFilter = async (bag) => {
         .aggregate(
             [ ...preCountStages, { $count: 'COUNT' } ],
             {
-                hint: 'v4_countIndex1',
+                // FIXME: hint disabled; with a hint the query fails when the index
+                // doesnt exist (e.g. fixtures restored without indexes); not sure
+                // what to do about it, if anything (see @mpieva/psydb-api-mongo-indexes)
+                //hint: indexNames.count(),
                 allowDiskUse: true,
             }
         )
@@ -294,13 +270,6 @@ var fetchRecordByFilter = async (bag) => {
             sortPath += '.street';
         }
 
-        await db.collection(collectionName).createIndex({
-            [sort.path]: 1
-        }, {
-            ...defaultMongoExtraOptions,
-            name: `v4_${sort.path}_1_collated`,
-        });
-
         sortStage = { $sort: {
             ...(target === 'optionlist' && dev_showDummyRecordsAsTopOptions && {
                 isDummy: -1,
@@ -317,13 +286,6 @@ var fetchRecordByFilter = async (bag) => {
             if (systemType === 'Address') {
                 sortPath += '.street';
             }
-
-            await db.collection(collectionName).createIndex({
-                [sortPath]: 1
-            }, {
-                ...defaultMongoExtraOptions,
-                name: `v4_${sortPath}_1_collated`,
-            });
 
             sortStage = { $sort: {
                 ...(target === 'optionlist' && dev_showDummyRecordsAsTopOptions && {

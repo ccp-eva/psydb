@@ -222,6 +222,9 @@ importers:
       '@mpieva/psydb-api-message-handlers':
         specifier: workspace:*
         version: link:../psydb-api-message-handlers
+      '@mpieva/psydb-api-mongo-indexes':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-api-mongo-indexes
       '@mpieva/psydb-api-self-auth':
         specifier: workspace:*
         version: link:../psydb-api-self-auth
@@ -722,6 +725,9 @@ importers:
       '@mpieva/psydb-api-lib-errors':
         specifier: workspace:~0.1.0-alpha
         version: link:../psydb-api-lib-errors
+      '@mpieva/psydb-api-mongo-indexes':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-api-mongo-indexes
       '@mpieva/psydb-common-compat':
         specifier: workspace:~0.1.0-alpha
         version: link:../psydb-common-compat
@@ -1087,6 +1093,18 @@ importers:
       mocha-chai-jest-snapshot:
         specifier: ~1.1.4
         version: 1.1.7
+
+  ../../packages/psydb-api-mongo-indexes:
+    dependencies:
+      '@mpieva/psydb-common-lib':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-common-lib
+      '@mpieva/psydb-core-utils':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-core-utils
+      '@mpieva/psydb-schema-creators':
+        specifier: workspace:~0.1.0-alpha
+        version: link:../psydb-schema-creators
 
   ../../packages/psydb-api-self-auth:
     dependencies:

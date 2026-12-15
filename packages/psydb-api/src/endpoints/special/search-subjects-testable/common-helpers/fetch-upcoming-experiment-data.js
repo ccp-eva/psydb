@@ -2,6 +2,7 @@
 var {
     fetchRelatedLabelsForMany
 } = require('@mpieva/psydb-api-lib');
+var { indexNames } = require('@mpieva/psydb-api-mongo-indexes');
 
 
 // FIXME: this needs renaming as it includes
@@ -28,14 +29,6 @@ var fetchUpcomingExperimentData = async ({
     //}, {
     //    name: 'upcomingExpIndex'
     //});
-
-    // XXX mongodb indexing is the most stupid shit
-    // ... this is actually the fastest way of doing that
-    await db.collection('experiment').createIndex({
-        'state.isPostprocessed': 1,
-    }, {
-        name: 'v4_upcomingPPIndex'
-    });
 
     // XXX mongodb indexing is the most stupid shit
     // ... this is actually the fastest way of doing that
@@ -93,7 +86,15 @@ var fetchUpcomingExperimentData = async ({
                 'upcoming.state.subjectData': false,
                 'upcoming.state.locationId': false,
             }},
-        ], { hint: 'v4_upcomingPPIndex' }).toArray()
+        ], {
+            // NOTE: index on state.isPostprocessed (see
+            // @mpieva/psydb-api-mongo-indexes); mongodb indexing is the
+            // most stupid shit ... this is actually the fastest way
+            // FIXME: hint disabled; with a hint the query fails when the index
+            // doesnt exist (e.g. fixtures restored without indexes); not sure
+            // what to do about it, if anything (see @mpieva/psydb-api-mongo-indexes)
+            //hint: indexNames.upcomingPP()
+        }).toArray()
     );
     
     var experimentRelated = await fetchRelatedLabelsForMany({

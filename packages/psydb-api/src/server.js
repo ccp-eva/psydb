@@ -13,6 +13,7 @@ var psydbConfig = require('@mpieva/psydb-api-config');
 var createApi = require('./middleware/api');
 var runStartupPipeline = require('@mpieva/psydb-api-startup-pipeline');
 var startupMigrations = require('@mpieva/psydb-api-startup-migrations');
+var { createMissingIndexes } = require('@mpieva/psydb-api-mongo-indexes');
 
 var main = async () => {
     // NOTE: see @mpieva/psydb-api-startup-pipeline; checks the db,
@@ -21,6 +22,7 @@ var main = async () => {
     await runStartupPipeline({
         config: psydbConfig,
         migrations: startupMigrations,
+        createMissingIndexes,
     });
 
     var app = new Koa();

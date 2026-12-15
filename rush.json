@@ -252,6 +252,11 @@
        "reviewCategory": "production"
     },
     {
+       "packageName": "@mpieva/psydb-api-mongo-indexes",
+       "projectFolder": "packages/psydb-api-mongo-indexes",
+       "reviewCategory": "production"
+    },
+    {
        "packageName": "@mpieva/psydb-api-lib-errors",
        "projectFolder": "packages/psydb-api-lib-errors",
        "reviewCategory": "production"

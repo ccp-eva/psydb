@@ -43,6 +43,8 @@ var {
     fetchProcessedExperimentData,
 } = require('../common-helpers');
 
+var { indexNames } = require('@mpieva/psydb-api-mongo-indexes');
+
 var prepareGroupByField = require('./prepare-group-by-field');
 var fetchExcludedLocationIds = require('./fetch-excluded-location-ids');
 var {
@@ -107,11 +109,6 @@ var searchGrouped = async (context, next) => {
     debug('end find excluded locations');
 
     var dobFieldPath = convertPointerToPath(dobFieldPointer);
-    await db.collection('subject').createIndex({
-        [dobFieldPath]: 1
-    }, {
-        name: `v4_ageFrameIndex_${dobFieldPath}`
-    });
 
     //console.log(groupByFieldPath);
     var stages = [
@@ -207,7 +204,10 @@ var searchGrouped = async (context, next) => {
     var result = await withRetracedErrors(
         db.collection('subject')
         .aggregate(stages, {
-            hint: `v4_ageFrameIndex_${dobFieldPath}`,
+            // FIXME: hint disabled; with a hint the query fails when the index
+            // doesnt exist (e.g. fixtures restored without indexes); not sure
+            // what to do about it, if anything (see @mpieva/psydb-api-mongo-indexes)
+            //hint: indexNames.ageFrame(dobFieldPath),
             allowDiskUse: true,
         })
         .toArray()

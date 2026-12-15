@@ -18,19 +18,26 @@ var runStartupPipeline = async (bag) => {
     // NOTE: migrations come from @mpieva/psydb-api-startup-migrations
     // (passed in by the api) so this package stays generic and can be
     // tested with other registries
-    var { config, migrations } = bag;
+    var { config, migrations, createMissingIndexes: create } = bag;
     if (!config || !config.db) {
         throw new Error('missing "config.db"');
     }
     if (!migrations || typeof migrations !== 'object') {
         throw new Error('missing "migrations" registry');
     }
+    // NOTE: from @mpieva/psydb-api-mongo-indexes, called with ({ db, log })
+    if (typeof create !== 'function') {
+        throw new Error('missing "createMissingIndexes" function');
+    }
 
     var { url, dbName, ...extraOptions } = config.db;
     var client = await MongoClient.connect(url, extraOptions);
     var db = client.db(dbName);
 
-    var context = { config, client, db, migrations };
+    var context = {
+        config, client, db, migrations,
+        createMissingIndexes: create,
+    };
 
     try {
         await checkEmptyDB(context);

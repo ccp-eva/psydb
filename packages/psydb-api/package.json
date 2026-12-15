@@ -29,6 +29,7 @@
     "mongodb": "~4.17.2",
     "@mpieva/psydb-api-startup-pipeline": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-api-startup-migrations": "workspace:~0.1.0-alpha",
+    "@mpieva/psydb-api-mongo-indexes": "workspace:~0.1.0-alpha",
     "@cdxoo/inline-string": "~1.0.0",
     "ajv-keywords": "~3.5.2",
     "@mpieva/psydb-ajv-formats": "workspace:~0.1.0-alpha",

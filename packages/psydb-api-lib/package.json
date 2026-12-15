@@ -30,6 +30,7 @@
     "@mpieva/psydb-common-verify-helpers": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-common-compat": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-common-lib": "workspace:~0.1.0-alpha",
+    "@mpieva/psydb-api-mongo-indexes": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-api-config": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-mongo-adapter": "workspace:~0.1.0-alpha",
     "@mpieva/psydb-db-utils": "workspace:~0.1.0-alpha",

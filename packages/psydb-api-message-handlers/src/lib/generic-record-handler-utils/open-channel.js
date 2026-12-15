@@ -21,17 +21,8 @@ var openChannel = async (options) => {
         });
     }
 
-    await db.collection(collection).createIndex({
-        ...( recordType && { type: 1 }),
-        sequenceNumber: 1
-    }, {
-        unique: true,
-        name: (
-            recordType
-            ? 'v4_type_1_sequenceNumber_1'
-            : 'v4_sequenceNumber_1'
-        )
-    })
+    // NOTE: the unique sequenceNumber index is created by
+    // @mpieva/psydb-api-mongo-indexes (createMissingIndexes)
 
     // FIXME: dispatch silently ignores messages when id is set
     // but record doesnt exist
