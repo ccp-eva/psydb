@@ -1,6 +1,6 @@
 import React from 'react';
 import { only } from '@mpieva/psydb-core-utils';
-import { useI18N } from '@mpieva/psydb-ui-contexts';
+import { useI18N, useSelf } from '@mpieva/psydb-ui-contexts';
 import { usePermissions, useSendPatch } from '@mpieva/psydb-ui-hooks';
 import { Button } from '@mpieva/psydb-ui-layout';
 
@@ -23,6 +23,7 @@ export const EditorMainForm = (ps) => {
     
     var [{ translate }] = useI18N();
     var permissions = usePermissions();
+    var self = useSelf();
 
     var send = useSendPatch({
         collection,
@@ -60,6 +61,7 @@ export const EditorMainForm = (ps) => {
             related={ related }
             permissions={ permissions }
             isAnonymized={ isAnonymized }
+            isSelf={ String(self.record._id) === String(record._id) }
             { ...send.passthrough }
         />
     );

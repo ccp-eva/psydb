@@ -5,6 +5,7 @@ var config = require('@mpieva/psydb-api-config');
 var allSchemaCreators = require('@mpieva/psydb-schema-creators');
 
 var {
+    ApiError,
     createInitialChannelState,
     pathifyProps,
     validateOrThrow,
@@ -17,6 +18,28 @@ var {
     createRecordPropMessages,
     dispatchRecordPropMessages,
 } = require('../../lib/generic-record-handler-utils');
+
+// NOTE: access ends immediately when log-in gets disabled, so users would lock
+// themselves out; when its the only root user nobody could undo that
+var verifyOwnLoginStaysEnabled = async (context) => {
+    var { db, message, personnelId } = context;
+    var { id, props } = message.payload;
+
+    if (
+        props.scientific?.canLogIn !== false
+        || String(id) !== String(personnelId)
+    ) {
+        return;
+    }
+
+    var record = await db.collection('personnel').findOne(
+        { _id: personnelId },
+        { projection: { 'scientific.state.canLogIn': true }}
+    );
+    if (record?.scientific.state.canLogIn) {
+        throw new ApiError(400, 'CannotDisableOwnLogin');
+    }
+}
 
 module.exports = GenericRecordHandler({
     collection: 'personnel',
@@ -38,6 +61,8 @@ module.exports = GenericRecordHandler({
             schema,
             payload: message
         });
+
+        await verifyOwnLoginStaysEnabled(context);
     },
     triggerSystemEvents: async (options) => {
         var {

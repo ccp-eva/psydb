@@ -51,6 +51,14 @@ var performSelfAuth = async (bag) => {
         throw new ApiError(401); // TODO: 401
     }
 
+    // NOTE: sessions are stored in the cookie and cant be revoked, so this is
+    // checked on every request; api keys are excluded since they may belong
+    // to accounts that are not supposed to log in
+    if (!verifiedApiKey && !record.scientific.state.canLogIn) {
+        debug('user is not allowed to log in');
+        throw new ApiError(401);
+    }
+
     // NOTE: api keys are not subject to 2fa; only skip it when the key was
     // actually verified, not when there just is one in the query
     if (!verifiedApiKey && !hasFinishedTwoFactorAuth) {

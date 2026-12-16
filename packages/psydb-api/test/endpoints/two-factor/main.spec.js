@@ -314,6 +314,93 @@ describe('endpoints/two-factor', function () {
         });
     });
 
+    describe('disabled log-in', function () {
+        var setCanLogIn = (value) => db.collection('personnel').updateOne(
+            { 'gdpr.state.emails.email': credentials.email },
+            { $set: { 'scientific.state.canLogIn': value }}
+        );
+
+        it('ends running sessions but not api keys', async function () {
+            setup(this, undefined);
+            var { apiKey } = await db.collection('apiKey').findOne();
+            var a = createSession();
+            expect(await signIn(a)).to.eql(200);
+            expect(await access(a)).to.eql(200);
+
+            await setCanLogIn(false);
+            expect(await access(a)).to.eql(401);
+            expect(await signIn(createSession())).to.eql(401);
+            expect(
+                await access(createSession(), `?apiKey=${apiKey}`)
+            ).to.eql(200);
+        });
+
+        it('stops half finished sign-in', async function () {
+            setup(this, EMAIL);
+            var a = createSession();
+            await signIn(a);
+            await setCanLogIn(false);
+            expect(await match(a, await getMailCode())).to.eql(401);
+            expect(await access(a)).to.eql(401);
+        });
+
+        it('cannot be disabled for own account', async function () {
+            setup(this, undefined);
+            var a = createSession();
+            await signIn(a);
+
+            var { _id: id, gdpr, scientific } = await (
+                db.collection('personnel').findOne({
+                    'gdpr.state.emails.email': credentials.email
+                })
+            );
+            // NOTE: patching requires at least one entry
+            var { ObjectId } = require('mongodb');
+            scientific.state.systemPermissions.accessRightsByResearchGroup = [
+                { researchGroupId: new ObjectId(), permission: 'write' }
+            ];
+            var patch = async (id, canLogIn) => {
+                try {
+                    var { internals: _g, ...gdprProps } = gdpr.state;
+                    var { internals: _s, ...sciProps } = scientific.state;
+                    var r = await a.post('/', {
+                        type: 'personnel/patch', timezone: 'Europe/Berlin',
+                        payload: { id, props: {
+                            gdpr: gdprProps,
+                            scientific: { ...sciProps, canLogIn }
+                        }}
+                    });
+                    return r.status;
+                }
+                catch (e) {
+                    if (!e.response) { throw e; }
+                    return e.response.data.apiStatus;
+                }
+            }
+            expect(await patch(id, true)).to.eql(200);
+            expect(await patch(id, false)).to.eql('CannotDisableOwnLogin');
+            expect(await access(a)).to.eql(200);
+
+            // other accounts still can be disabled
+            var { _id, ...rest } = await (
+                db.collection('personnel').findOne({ _id: id })
+            );
+            var otherId = new ObjectId();
+            await db.collection('personnel').insertOne({
+                ...rest, _id: otherId
+            });
+            gdpr = { state: {
+                ...gdpr.state,
+                emails: [{ email: 'other@example.com', isPrimary: true }]
+            }};
+            expect(await patch(otherId, false)).to.eql(200);
+            var other = await (
+                db.collection('personnel').findOne({ _id: otherId })
+            );
+            expect(other.scientific.state.canLogIn).to.eql(false);
+        });
+    });
+
     describe('status for staff', function () {
         it('shows if an authenticator is registered', async function () {
             setup(this, AUTHENTICATOR);

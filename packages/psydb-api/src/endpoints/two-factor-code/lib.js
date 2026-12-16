@@ -24,6 +24,10 @@ var fetchSelfFromSession = async (context) => {
         debug('user has no researchgroup and is not root user');
         throw new ApiError(401);
     }
+    if (!record.scientific.state.canLogIn) {
+        debug('user is not allowed to log in');
+        throw new ApiError(401);
+    }
 
     return self;
 }

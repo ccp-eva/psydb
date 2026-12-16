@@ -12,7 +12,8 @@ export const Component = (ps) => {
 
         related,
         permissions,
-        isAnonymized
+        isAnonymized,
+        isSelf = false,
     } = ps;
 
     var [{ translate }] = useI18N();
@@ -31,6 +32,7 @@ export const Component = (ps) => {
                         related={ related }
                         permissions={ permissions }
                         isAnonymized={ isAnonymized }
+                        isSelf={ isSelf }
                     />
                     <AsyncButton
                         type='submit'
@@ -46,7 +48,7 @@ export const Component = (ps) => {
 }
 
 const FormFields = (ps) => {
-    var { related, permissions, isAnonymized } = ps;
+    var { related, permissions, isAnonymized, isSelf } = ps;
     var [{ translate }] = useI18N();
 
     return (
@@ -114,8 +116,13 @@ const FormFields = (ps) => {
                         label={ translate('Allow Log-In') }
                         dataXPath='$.scientific.canLogIn'
                         required
-                        disabled={ isAnonymized }
+                        disabled={ isAnonymized || isSelf }
                     />
+                    { isSelf && (
+                        <p className='text-muted'>
+                            { translate('Log-in can not be disabled for your own account.') }
+                        </p>
+                    )}
                 </>
             )}
             { permissions.isRoot() && (

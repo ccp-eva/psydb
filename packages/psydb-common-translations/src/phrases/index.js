@@ -847,6 +847,10 @@ module.exports = [
         de: 'Beschreibung'
     },
     {
+        en: 'Log-in can not be disabled for your own account.',
+        de: 'Für den eigenen Account kann das Log-In nicht deaktiviert werden.'
+    },
+    {
         en: 'Log-In Allowed',
         de: 'Log-In erlaubt'
     },
