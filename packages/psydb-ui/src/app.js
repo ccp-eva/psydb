@@ -59,8 +59,8 @@ const App = () => {
         renderedView = (
             <CommonContexts { ...contextBag } agent={ agent }>
                 <BrandingWrapper enableDevPanel={ false }>
-                    <ErrorResponseModalSetup />
                     <SelfContext.Provider value={{ ...self, setSelf }}>
+                        <ErrorResponseModalSetup />
                         <Main onSignedOut={ onSuccessfulUpdate } />
                     </SelfContext.Provider>
                 </BrandingWrapper>

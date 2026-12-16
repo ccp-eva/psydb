@@ -22,6 +22,7 @@ import {
 
 const TwoFactorCodeInput = (ps) => {
     var {
+        Layout = PublicLayout,
         method,
         authResponseStatus,
         onSuccessfulUpdate, onFailedUpdate,
@@ -79,7 +80,7 @@ const TwoFactorCodeInput = (ps) => {
     );
 
     return (
-        <PublicLayout>
+        <Layout>
             <DefaultForm
                 useAjvAsync
                 ajvErrorInstancePathPrefix = ''
@@ -100,7 +101,7 @@ const TwoFactorCodeInput = (ps) => {
                     </>
                 )}
             </DefaultForm>
-        </PublicLayout>
+        </Layout>
     )
 }
 
@@ -183,6 +184,9 @@ const TwoFactorCodeResenderModalBody = (ps) => {
 
 const TwoFactorCodeResenderModal = WithDefaultModal({
     title: 'New Code Sent',
+    // NOTE: needs to be above the sign-in-again modal
+    className: 'new-code-sent-modal',
+    backdropClassName: 'new-code-sent-modal-backdrop',
     Body: TwoFactorCodeResenderModalBody,
 })
 

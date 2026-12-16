@@ -14,6 +14,7 @@ const WithDefaultModal = (options) => (ps) => {
 
         title: optionsTitle,
         forceShow,
+        backdrop, keyboard,
     } = options;
 
     var {
@@ -63,7 +64,9 @@ const WithDefaultModal = (options) => (ps) => {
             onHide,
             size: propsModalSize || size,
             className,
-            backdropClassName
+            backdropClassName,
+            ...(backdrop !== undefined && { backdrop }),
+            ...(keyboard !== undefined && { keyboard }),
         }) }>
             <Modal.Header>
                 <Modal.Title>{ title }</Modal.Title>

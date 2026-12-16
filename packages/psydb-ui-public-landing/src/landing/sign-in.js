@@ -8,6 +8,8 @@ import PublicLayout from './public-layout';
 
 const SignIn = (ps) => {
     var {
+        Layout = PublicLayout,
+        initialEmail = '',
         authResponseStatus,
         onSuccessfulUpdate,
         onFailedUpdate
@@ -24,11 +26,11 @@ const SignIn = (ps) => {
 
     var hasError = ([400, 401].includes(authResponseStatus));
     var initialValues = {
-        email: '',
+        email: initialEmail,
         password: '',
     }
     return (
-        <PublicLayout>
+        <Layout>
             <DefaultForm
                 useAjvAsync
                 ajvErrorInstancePathPrefix = ''
@@ -43,7 +45,7 @@ const SignIn = (ps) => {
                     />
                 )}
             </DefaultForm>
-        </PublicLayout>
+        </Layout>
     )
 }
 

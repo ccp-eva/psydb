@@ -155,6 +155,28 @@ a:hover {
     z-index: 1056;
 }
 
+/* NOTE: above everything else including popovers (1060) and tooltips (1070) */
+.sign-in-again-modal-backdrop {
+    z-index: 1080;
+}
+/* hides the page (and other open modals) while not signed in
+ * NOTE: backdrop-filter would be simpler but did not work in firefox */
+body:has(> .sign-in-again-modal-backdrop) > *:not(
+    .sign-in-again-modal-backdrop, .sign-in-again-modal,
+    .new-code-sent-modal-backdrop, .new-code-sent-modal
+) {
+    filter: blur(6px);
+}
+.sign-in-again-modal {
+    z-index: 1081;
+}
+.new-code-sent-modal-backdrop {
+    z-index: 1082;
+}
+.new-code-sent-modal {
+    z-index: 1083;
+}
+
 .team-time-slot.disabled {
     border: 1px solid;
     border-color: #f8f9fa;

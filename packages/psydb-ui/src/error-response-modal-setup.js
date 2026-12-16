@@ -2,13 +2,16 @@ import React, { useContext } from 'react';
 import { AgentContext } from '@mpieva/psydb-ui-contexts';
 import { useModalReducer } from '@mpieva/psydb-ui-hooks';
 import { ErrorResponseModal } from '@mpieva/psydb-ui-lib';
+import { useSignInAgain, SignInAgainModal } from './sign-in-again';
 
 const ErrorResponseModalSetup = (ps) => {
     var agent = useContext(AgentContext);
     var errorResponseModal = useModalReducer();
+    var signInAgain = useSignInAgain();
 
     if (agent.getAxios().interceptors.response.handlers.length === 0) {
-        agent.getAxios().interceptors.response.use(
+        var axios = agent.getAxios();
+        axios.interceptors.response.use(
             (response) => {
                 var { status, data } = response;
                 //var { disableErrorModal } = config; // XXX
@@ -26,6 +29,15 @@ const ErrorResponseModalSetup = (ps) => {
                 var { disableErrorModal } = config;
 
                 console.log('axios error', status);
+
+                // NOTE: not signed in (anymore) or 2fa is missing; in both
+                // cases the request was not processed, so its safe to repeat
+                if ([ 401, 801 ].includes(status) && !config.isRepeated) {
+                    return signInAgain.waitForSignIn({ status }).then(
+                        () => axios.request({ ...config, isRepeated: true }),
+                        () => { throw error; }
+                    );
+                }
                 
                 if (response && !disableErrorModal) {
                     errorResponseModal.handleShow(response);
@@ -55,9 +67,12 @@ const ErrorResponseModalSetup = (ps) => {
     }
 
     return (
-        <WrappedErrorResponseModal
-            { ...errorResponseModal.passthrough }
-        />
+        <>
+            <WrappedErrorResponseModal
+                { ...errorResponseModal.passthrough }
+            />
+            <SignInAgainModal { ...signInAgain.passthrough } />
+        </>
     )
 }
 

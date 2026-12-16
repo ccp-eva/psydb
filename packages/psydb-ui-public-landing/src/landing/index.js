@@ -14,6 +14,10 @@ const PublicLanding = (ps) => {
         'authResponseStatus',
         'onSuccessfulUpdate',
         'onFailedUpdate',
+
+        // NOTE: for signing in again without leaving the page
+        'Layout',
+        'initialEmail',
     ]});
 
     return (

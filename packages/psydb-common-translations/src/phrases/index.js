@@ -2005,6 +2005,18 @@ module.exports = [
         de: 'Authenticator einrichten'
     },
     {
+        en: 'Please Sign In Again',
+        de: 'Bitte erneut anmelden'
+    },
+    {
+        en: 'Your session has ended. After signing in you can continue where you left off.',
+        de: 'Die Sitzung ist beendet. Nach der Anmeldung kann an derselben Stelle weitergearbeitet werden.'
+    },
+    {
+        en: 'Not Now',
+        de: 'Jetzt nicht'
+    },
+    {
         en: 'Replace Authenticator',
         de: 'Authenticator ersetzen'
     },

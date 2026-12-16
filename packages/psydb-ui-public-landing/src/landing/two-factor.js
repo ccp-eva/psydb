@@ -9,7 +9,7 @@ import PublicLayout from './public-layout';
 import TwoFactorCodeInput from './two-factor-code-input';
 
 const TwoFactor = (ps) => {
-    var { onSuccessfulUpdate, onFailedUpdate } = ps;
+    var { Layout = PublicLayout, onSuccessfulUpdate, onFailedUpdate } = ps;
     var [ method, setMethod ] = useState();
 
     var refreshAuth = () => (
@@ -29,7 +29,7 @@ const TwoFactor = (ps) => {
     }, []);
 
     if (!method) {
-        return <PublicLayout />;
+        return <Layout />;
     }
     if (method === 'authenticator-setup') {
         return <SetupDuringSignIn { ...ps } onFinished={ refreshAuth } />;
@@ -38,7 +38,10 @@ const TwoFactor = (ps) => {
 }
 
 const SetupDuringSignIn = (ps) => {
-    var { onFinished, onSuccessfulUpdate, onFailedUpdate } = ps;
+    var {
+        Layout = PublicLayout,
+        onFinished, onSuccessfulUpdate, onFailedUpdate
+    } = ps;
     var [{ translate }] = useI18N();
 
     var back = useWriteRequest((agent) => (
@@ -46,7 +49,7 @@ const SetupDuringSignIn = (ps) => {
     ), { onSuccessfulUpdate, onFailedUpdate });
 
     return (
-        <PublicLayout>
+        <Layout>
             <header><b>
                 { translate('Two-Factor-Authentication Required') }
             </b></header>
@@ -60,7 +63,7 @@ const SetupDuringSignIn = (ps) => {
                     </AsyncButton>
                 )}
             />
-        </PublicLayout>
+        </Layout>
     );
 }
 
