@@ -24,6 +24,7 @@ export const EditorMainForm = (ps) => {
     var [{ translate }] = useI18N();
     var permissions = usePermissions();
     var self = useSelf();
+    var isSelf = String(self.record._id) === String(record._id);
 
     var send = useSendPatch({
         collection,
@@ -61,7 +62,11 @@ export const EditorMainForm = (ps) => {
             related={ related }
             permissions={ permissions }
             isAnonymized={ isAnonymized }
-            isSelf={ String(self.record._id) === String(record._id) }
+            isSelf={ isSelf }
+            canEditCredentials={(
+                isSelf || permissions.isRoot()
+                || !record.scientific.state.hasRootAccess
+            )}
             { ...send.passthrough }
         />
     );

@@ -8,6 +8,7 @@ module.exports = {
     PutMaker: require('./put-maker'),
     RemoveMaker: require('./remove-maker'),
 
+    isProtectedRootAccount: require('./is-protected-root-account'),
     checkForeignIdsExist: require('./check-foreign-ids-exist'),
     checkCRTFieldPointers: require('./check-crt-field-pointers'),
     createEventMessagesFromProps: (

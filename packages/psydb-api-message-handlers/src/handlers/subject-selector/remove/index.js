@@ -18,6 +18,10 @@ handler.checkAllowedAndPlausible = async ({
     message,
     cache
 }) => {
+    if (!permissions.hasCollectionFlag('study', 'write')) {
+        throw new ApiError(403);
+    }
+
     var { id } = message.payload;
 
     await checkForeignIdsExist(db, {

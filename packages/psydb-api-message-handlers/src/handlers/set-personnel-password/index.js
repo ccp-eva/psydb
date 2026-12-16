@@ -5,7 +5,7 @@ var bcrypt = require('bcryptjs');
 var config = require('@mpieva/psydb-api-config');
 var { ApiError, sessions } = require('@mpieva/psydb-api-lib');
 
-var { SimpleHandler } = require('../../lib');
+var { SimpleHandler, isProtectedRootAccount } = require('../../lib');
 
 var messageType = require('./message-type');
 var createSchema = require('./create-schema');
@@ -30,6 +30,10 @@ handler.checkAllowedAndPlausible = async ({
     }
 
     if (!permissions.hasFlag('canSetPersonnelPassword')) {
+        throw new ApiError(403);
+    }
+
+    if (isProtectedRootAccount({ record: personnelRecord, permissions })) {
         throw new ApiError(403);
     }
 };

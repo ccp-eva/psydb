@@ -16,6 +16,15 @@ const EditForm = (ps) => {
     
     var isAnonymized = record.gdpr?.state === '[[REDACTED]]';
     var isHidden = record.scientific.state.systemPermissions.isHidden;
+    // NOTE: api rejects these for root accounts as well
+    var canEditCredentials = (
+        !isAnonymized
+        && permissions.hasFlag('canSetPersonnelPassword')
+        && (
+            permissions.isRoot()
+            || !record.scientific.state.hasRootAccess
+        )
+    );
     return (
         <>
             <FormBox
@@ -24,22 +33,14 @@ const EditForm = (ps) => {
             >
                 <EditorMainForm { ...ps } isAnonymized={ isAnonymized } />
             </FormBox>
-            {(
-                !isAnonymized
-                && permissions.hasFlag('canSetPersonnelPassword')
-            ) && (
+            { canEditCredentials && (
                 <div className='mt-3'>
                     <PasswordForm { ...ps } />
                 </div>
             )}
             {(
-                !isAnonymized
+                canEditCredentials
                 && config.twoFactorAuth?.authenticator?.isEnabled
-                && permissions.hasFlag('canSetPersonnelPassword')
-                && (
-                    permissions.isRoot()
-                    || !record.scientific.state.hasRootAccess
-                )
             ) && (
                 <div className='mt-3'>
                     <ResetAuthenticatorForm { ...ps } />

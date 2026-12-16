@@ -256,8 +256,9 @@ twoFactorAuth: {
   recovery codes stop working as well, and users who lost access to their
   authenticator have to get it reset by other staff.
 
-> Only root users can reset the authenticator of a root user. Have at least two
-> root users when disabling recovery codes.
+> Only root users can reset the authenticator, set the password, or change the
+> e-mails of a root user. Have at least two root users when disabling recovery
+> codes.
 
 > Keep a backup of `encryptionKey`, separate from the database dumps. When it is
 > lost or changed, codes from existing authenticators stop working. Users can

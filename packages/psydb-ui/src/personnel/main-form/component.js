@@ -14,6 +14,7 @@ export const Component = (ps) => {
         permissions,
         isAnonymized,
         isSelf = false,
+        canEditCredentials = true,
     } = ps;
 
     var [{ translate }] = useI18N();
@@ -33,6 +34,7 @@ export const Component = (ps) => {
                         permissions={ permissions }
                         isAnonymized={ isAnonymized }
                         isSelf={ isSelf }
+                        canEditCredentials={ canEditCredentials }
                     />
                     <AsyncButton
                         type='submit'
@@ -48,7 +50,9 @@ export const Component = (ps) => {
 }
 
 const FormFields = (ps) => {
-    var { related, permissions, isAnonymized, isSelf } = ps;
+    var {
+        related, permissions, isAnonymized, isSelf, canEditCredentials
+    } = ps;
     var [{ translate }] = useI18N();
 
     return (
@@ -80,6 +84,7 @@ const FormFields = (ps) => {
                         label={ translate('E-Mails') }
                         dataXPath='$.gdpr.emails'
                         required
+                        disabled={ !canEditCredentials }
                     />
                     <Fields.PhoneWithTypeList
                         label={ translate('Phone') }
@@ -116,7 +121,9 @@ const FormFields = (ps) => {
                         label={ translate('Allow Log-In') }
                         dataXPath='$.scientific.canLogIn'
                         required
-                        disabled={ isAnonymized || isSelf }
+                        disabled={(
+                            isAnonymized || isSelf || !canEditCredentials
+                        )}
                     />
                     { isSelf && (
                         <p className='text-muted'>

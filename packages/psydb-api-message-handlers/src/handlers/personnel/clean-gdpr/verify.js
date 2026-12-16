@@ -1,6 +1,7 @@
 'use strict';
 var { ApiError, compose } = require('@mpieva/psydb-api-lib');
 var { verifyOneRecord } = require('@mpieva/psydb-api-message-handler-lib');
+var isProtectedRootAccount = require('../../../lib/is-protected-root-account');
 
 
 var compose_verifyAllowedAndPlausible = () => compose([
@@ -34,7 +35,7 @@ var verifyRecordAccess = async (context, next) => {
         record, collection: 'personnel', level: 'write' // XXX
     });
 
-    if (!ok) {
+    if (!ok || isProtectedRootAccount({ record, permissions })) {
         throw new ApiError(403)
     }
     

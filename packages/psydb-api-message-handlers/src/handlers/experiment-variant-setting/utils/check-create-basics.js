@@ -9,11 +9,9 @@ var checkCreateBasics = async ({
     message,
     type
 }) => {
-
-    // TODO permissions
-    /*if (!permissions.hasRootAccess) {
-        //throw new ApiError(403);
-    }*/
+    if (!permissions.hasCollectionFlag('study', 'write')) {
+        throw new ApiError(403);
+    }
 
     var {
         studyId,

@@ -64,9 +64,8 @@ handler.checkAllowedAndPlausible = async ({
 
     dispatch
 }) => {
-    // TODO
-    if (!permissions.hasRootAccess) {
-        //throw new ApiError(403);
+    if (!permissions.hasCollectionFlag('study', 'write')) {
+        throw new ApiError(403);
     }
 
     var {

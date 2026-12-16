@@ -12,6 +12,7 @@ var {
 } = require('@mpieva/psydb-api-lib');
 
 var GenericRecordHandler = require('../../lib/generic-record-handler');
+var isProtectedRootAccount = require('../../lib/is-protected-root-account');
 var {
     destructureMessage,
     openChannel,
@@ -41,6 +42,47 @@ var verifyOwnLoginStaysEnabled = async (context) => {
     }
 }
 
+// NOTE: root users can still change their own emails
+// while they are restricted to a research group
+var verifyRootCredentialsUnchanged = async (context) => {
+    var { db, message, permissions, personnelId } = context;
+    var { id, props } = message.payload;
+
+    if (String(id) === String(personnelId)) {
+        return;
+    }
+
+    var record = await db.collection('personnel').findOne(
+        { _id: id },
+        { projection: {
+            'scientific.state.hasRootAccess': true,
+            'scientific.state.canLogIn': true,
+            'gdpr.state.emails': true,
+        }}
+    );
+    if (!record || !isProtectedRootAccount({ record, permissions })) {
+        return;
+    }
+
+    var { emails } = props.gdpr || {};
+    var { canLogIn } = props.scientific || {};
+
+    var normalize = (emails = []) => JSON.stringify(
+        emails.map(it => [ it.email, !!it.isPrimary ]).sort()
+    );
+    var isEmailChanged = (
+        emails !== undefined
+        && normalize(emails) !== normalize(record.gdpr.state.emails)
+    );
+    var isCanLogInChanged = (
+        canLogIn !== undefined
+        && canLogIn !== !!record.scientific.state.canLogIn
+    );
+    if (isEmailChanged || isCanLogInChanged) {
+        throw new ApiError(403);
+    }
+}
+
 module.exports = GenericRecordHandler({
     collection: 'personnel',
     op: 'patch',
@@ -61,8 +103,11 @@ module.exports = GenericRecordHandler({
             schema,
             payload: message
         });
-
+    },
+    checkAllowedAndPlausible: async (context) => {
+        await GenericRecordHandler.checkAllowedAndPlausible(context);
         await verifyOwnLoginStaysEnabled(context);
+        await verifyRootCredentialsUnchanged(context);
     },
     triggerSystemEvents: async (options) => {
         var {

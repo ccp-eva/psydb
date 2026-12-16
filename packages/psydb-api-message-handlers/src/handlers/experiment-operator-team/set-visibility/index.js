@@ -1,7 +1,7 @@
 'use strict';
 var debug = require('debug')('psydb:api:message-handlers');
 
-var { ApiError } = require('@mpieva/psydb-api-lib/src/api-error');
+var { ApiError } = require('@mpieva/psydb-api-lib');
 var { SimpleHandler } = require('../../../lib');
 
 var createSchema = require('./schema');

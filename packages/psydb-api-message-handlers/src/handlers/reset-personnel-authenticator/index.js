@@ -1,6 +1,6 @@
 'use strict';
 var { ApiError, twoFactorAuth, sessions } = require('@mpieva/psydb-api-lib');
-var { SimpleHandler } = require('../../lib');
+var { SimpleHandler, isProtectedRootAccount } = require('../../lib');
 
 // for staff members who lost their authenticator and recovery codes;
 // also ends all of their sessions in case it was stolen
@@ -23,9 +23,7 @@ handler.checkAllowedAndPlausible = async (context) => {
         throw new ApiError(400);
     }
 
-    // NOTE: together with setting the password this would
-    // otherwise allow to take over root accounts
-    if (record.scientific.state.hasRootAccess && !permissions.isRoot()) {
+    if (isProtectedRootAccount({ record, permissions })) {
         throw new ApiError(403);
     }
 }
