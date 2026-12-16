@@ -22,6 +22,8 @@ const labels = {
 
     '/scientific/state/manualImportId': 'Manual ID for Imports',
     '/scientific/state/researchGroupSettings': 'Research Groups',
+    '/scientific/state/canLogIn': 'Log-In Allowed',
+    '/scientific/state/hasRootAccess': 'Has Admin Access',
 }
 
 const [ Personnel, PersonnelContext ] = createBase();
@@ -66,7 +68,7 @@ addComponents(Personnel, PersonnelContext, labels, [
         Component: withPair(DefaultBool)
     },
     {
-        cname: 'HasRootAcccess',
+        cname: 'HasRootAccess',
         path: '/scientific/state/hasRootAccess',
         Component: withPair(DefaultBool)
     },

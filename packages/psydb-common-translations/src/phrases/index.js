@@ -847,6 +847,10 @@ module.exports = [
         de: 'Beschreibung'
     },
     {
+        en: 'Log-In Allowed',
+        de: 'Log-In erlaubt'
+    },
+    {
         en: 'Allow Log-In',
         de: 'Log-In Erlauben'
     },
@@ -2011,6 +2015,18 @@ module.exports = [
     {
         en: 'After removing the authenticator you have to set up a new one on your next sign-in.',
         de: 'Nach dem Entfernen des Authenticators muss bei der nächsten Anmeldung ein neuer eingerichtet werden.'
+    },
+    {
+        en: 'Registered',
+        de: 'Registriert'
+    },
+    {
+        en: 'Not registered',
+        de: 'Nicht registriert'
+    },
+    {
+        en: 'No authenticator is registered for this staff member.',
+        de: 'Für dieses Konto ist kein Authenticator registriert.'
     },
     {
         en: 'Reset Authenticator',

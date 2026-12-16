@@ -105,6 +105,9 @@ const FormFields = (ps) => {
                 required
                 disabled={ isAnonymized }
             />
+            { (permissions.hasFlag('canAllowLogin') || permissions.isRoot()) && (
+                <hr />
+            )}
             { permissions.hasFlag('canAllowLogin') && (
                 <>
                     <Fields.DefaultBool

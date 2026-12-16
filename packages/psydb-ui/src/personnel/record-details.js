@@ -3,13 +3,14 @@ import { useRouteMatch, useParams } from 'react-router-dom';
 
 import { urlUp as up } from '@mpieva/psydb-ui-utils';
 import { useI18N } from '@mpieva/psydb-ui-contexts';
-import { DetailsBox, LinkButton } from '@mpieva/psydb-ui-layout';
+import { DetailsBox, LinkButton, Pair } from '@mpieva/psydb-ui-layout';
 
 import { withRecordDetails } from '@mpieva/psydb-ui-lib';
 import { Personnel } from '@mpieva/psydb-ui-lib/data-viewers';
 import * as Themes from '@mpieva/psydb-ui-lib/data-viewer-themes';
 
 import { PersonnelParticipationList } from './personnel-participation-list';
+import { useAuthenticatorStatus } from './use-authenticator-status';
 
 const DetailsBody = (ps) => {
     var {
@@ -21,9 +22,11 @@ const DetailsBody = (ps) => {
     
     var [{ translate }] = useI18N();
     var { url } = useRouteMatch();
+    var authenticator = useAuthenticatorStatus({ id: record._id });
     
     var isRoot = permissions.isRoot();
     var canEdit = permissions.hasCollectionFlag('personnel', 'write');
+    var canViewLogin = permissions.hasFlag('canAllowLogin');
     var canReadParticipation = permissions.hasFlag('canReadParticipation');
 
     var personnelBag = {
@@ -53,7 +56,21 @@ const DetailsBody = (ps) => {
                     <Personnel.Description />
                     <Personnel.ResearchGroupSettings />
                     <Personnel.SystemPermissions />
+                    { (canViewLogin || isRoot || authenticator.canView) && (
+                        <hr />
+                    )}
+                    { canViewLogin && <Personnel.CanLogIn /> }
+                    { isRoot && <Personnel.HasRootAccess /> }
                 </Personnel>
+                { authenticator.canView && (
+                    <Pair label={ translate('Authenticator App') }>
+                        { authenticator.isEnrolled === undefined ? '-' : (
+                            authenticator.isEnrolled
+                            ? translate('Registered')
+                            : translate('Not registered')
+                        )}
+                    </Pair>
+                )}
             </DetailsBox>
 
             { canReadParticipation && (

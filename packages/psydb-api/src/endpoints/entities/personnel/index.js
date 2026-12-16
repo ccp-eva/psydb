@@ -1,3 +1,4 @@
 module.exports = {
-    relatedParticipation: require('./related-participation')
+    relatedParticipation: require('./related-participation'),
+    authenticatorStatus: require('./authenticator-status'),
 }

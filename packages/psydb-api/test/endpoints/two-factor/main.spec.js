@@ -314,6 +314,50 @@ describe('endpoints/two-factor', function () {
         });
     });
 
+    describe('status for staff', function () {
+        it('shows if an authenticator is registered', async function () {
+            setup(this, AUTHENTICATOR);
+            var a = createSession();
+            await signIn(a);
+            var { _id: id } = await db.collection('personnel').findOne({
+                'gdpr.state.emails.email': credentials.email
+            });
+            var url = `/personnel/${id}/authenticator-status`;
+            expect(await statusOf(a.get(url))).to.eql(801);
+
+            await enroll(a);
+            var getData = async () => (await a.get(url)).data.data;
+            expect(await getData()).to.eql({ isEnrolled: true });
+
+            // started but unconfirmed setup does not count
+            await a.post('/two-factor-authenticator/remove', { password });
+            await a.post('/two-factor-authenticator/setup', { password });
+            expect(await getData()).to.eql({ isEnrolled: false });
+
+            expect(await statusOf(
+                a.get('/personnel/foo/authenticator-status')
+            )).to.eql(400);
+            expect(await statusOf(
+                a.get(`/personnel/${'0'.repeat(24)}/authenticator-status`)
+            )).to.eql(404);
+        });
+
+        it('requires permission to set passwords', async function () {
+            var endpoint = require(
+                '../../../src/endpoints/entities/personnel/authenticator-status'
+            );
+            var error;
+            try {
+                await endpoint({
+                    db, params: { id: '0'.repeat(24) },
+                    permissions: { hasFlag: () => false },
+                });
+            }
+            catch (e) { error = e; }
+            expect(error?.getInfo().statusCode).to.eql(403);
+        });
+    });
+
     describe('email and authenticator', function () {
         it('opt-in, removal and reset by staff', async function () {
             setup(this, { ...EMAIL, ...AUTHENTICATOR });

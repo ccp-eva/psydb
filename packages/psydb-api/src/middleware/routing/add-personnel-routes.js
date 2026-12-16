@@ -10,6 +10,10 @@ var addPersonnelRoutes = (bag) => {
         endpoint: endpoints.personnel.relatedParticipation
     }));
     
+    router.get('/personnel/:id/authenticator-status', ...withGetStages({
+        endpoint: endpoints.personnel.authenticatorStatus
+    }));
+
     router.post('/personnel/list', ...withPostStages({
         endpoint: endpoints_SPLIT.personnel.list,
     }));
