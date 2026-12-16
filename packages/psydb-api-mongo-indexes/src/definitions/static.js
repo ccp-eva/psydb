@@ -34,6 +34,18 @@ var getStaticIndexes = () => [
         },
         options: { name: names.participatedExperimentOperatorIds() },
     },
+    // psydb-api/src/middleware/session-store
+    {
+        collection: 'personnelSession',
+        key: { expiresAt: 1 },
+        options: { name: names.expiresAt(), expireAfterSeconds: 0 },
+    },
+    // psydb-api-lib/src/sessions
+    {
+        collection: 'personnelSession',
+        key: { personnelId: 1 },
+        options: { name: names.personnelId() },
+    },
 ];
 
 module.exports = getStaticIndexes;

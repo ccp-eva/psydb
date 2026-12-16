@@ -24,7 +24,7 @@ db: {
 > See [MongoDB connection docs](https://www.mongodb.com/docs/drivers/node/v3.6/fundamentals/connection/connect/) form more options.
 > Currently using Node.js MongoDB driver version **3.6**.
 
-### Session Configuration (`session`, `sessionSecret`, `sessionSig`)
+### Session Configuration (`session`, `sessionSig`)
 
 ```js
 session: {
@@ -37,11 +37,9 @@ session: {
 > See [koa-session](https://www.npmjs.com/package/koa-session) for more options.
 > The value of `signed` will be determined automatically by default and uses `sessionSig.keys`
 
-```js
-sessionSecret: `...`
-```
-
-- **sessionSecret**: A strong secret string for encrypting session cookies.
+Sessions are stored in the database (`personnelSession`), the cookie only
+contains a random key. Changing a password ends all other sessions of that user,
+or all of them when it was set by other staff.
 
 ```js
 sessionSig: {

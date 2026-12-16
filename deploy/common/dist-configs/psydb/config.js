@@ -17,12 +17,6 @@ module.exports = {
     session: {
         key: 'koa:sess-dist',
     },
-    // secret for session encryption; should be a secure string
-    sessionSecret: `
-        ------------------------------------------
-        GENERATE YOUR OWN AND MAKE IT REALLY LONG
-        ------------------------------------------
-    `,
     // configuration for session signature, uses keygrip under the hood
     // see https://koajs.com and https://www.npmjs.com/package/keygrip
     sessionSig: { keys: [

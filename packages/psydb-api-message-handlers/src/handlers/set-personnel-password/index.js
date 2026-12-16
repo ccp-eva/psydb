@@ -3,7 +3,7 @@ var nodemailer = require('nodemailer');
 var nanoid = require('nanoid');
 var bcrypt = require('bcryptjs');
 var config = require('@mpieva/psydb-api-config');
-var { ApiError } = require('@mpieva/psydb-api-lib');
+var { ApiError, sessions } = require('@mpieva/psydb-api-lib');
 
 var { SimpleHandler } = require('../../lib');
 
@@ -72,6 +72,8 @@ handler.triggerSystemEvents = async (context) => {
         }},
         { upsert: true }
     );
+
+    await sessions.revokeSessions({ db, personnelId: targetRecordId });
 
     await dispatch({
         collection: 'personnel',

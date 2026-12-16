@@ -9,10 +9,6 @@ module.exports = {
     reserveAttempt: require('./attempts').reserveAttempt,
     clearAttempts: require('./attempts').clearAttempts,
 
-    getSessionEpoch: require('./session-revocation').getSessionEpoch,
-    isSessionRevoked: require('./session-revocation').isSessionRevoked,
-    revokeSessions: require('./session-revocation').revokeSessions,
-
     generateAndSendCode: require('./generate-and-send-code'),
     consumeCode: require('./consume-code'),
     removeCode: require('./remove-code'),

@@ -58,7 +58,7 @@ var doGatherLabeledIds = async function (options = {}) {
         var collections = await db.listCollections().map(it => it.name);
         for await (var cname of collections) {
             if ([
-                'sequenceNumbers', 'csvImport', 'personnelShadow',
+                'sequenceNumbers', 'csvImport', 'personnelShadow', 'personnelSession',
                 'mqMessageQueue', 'mqMessageHistory', 'rohrpostEvents',
                 
                 'file', 'subjectContactHistory',

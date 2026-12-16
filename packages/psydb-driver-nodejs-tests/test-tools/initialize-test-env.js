@@ -71,7 +71,6 @@ var beforeAll = async function () {
                 allowedIps: [ '::/0' ]
             },
             session: { key: 'koa:sess-test' },
-            sessionSecret: 'SECRET|SECRET|SECRET|SECRET|SECRET|SECRET|SECRET',
             sessionSig: { keys: [ 'SUPER_SECRET' ] }
         }}));
 

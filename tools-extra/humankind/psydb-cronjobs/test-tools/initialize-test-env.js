@@ -52,11 +52,6 @@ var beforeAll = async function () {
                 useUnifiedTopology: true,
             },
             apiKeyAuth: { isEnabled: true, allowedIps: [ '::/0' ] },
-            sessionSecret: [
-                '------------------------------------------',
-                'DO NOT USE IN PRODUCTION GENERATE YOUR OWN',
-                '------------------------------------------',
-            ].join(''),
         }}));
         
         var agent = createAgent(app.callback(), { enableCookies: true });

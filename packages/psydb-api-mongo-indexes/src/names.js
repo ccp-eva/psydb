@@ -22,6 +22,10 @@ var names = {
     pastStudyLocationMatch: () => 'pastStudyLocationMatch',
     intervalStart: () => 'intervalStart',
 
+    // sessions
+    expiresAt: () => 'expiresAt',
+    personnelId: () => 'personnelId',
+
     // misc
     onlineId: () => 'onlineId',
     participatedExperimentOperatorIds: () => (

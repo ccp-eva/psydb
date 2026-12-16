@@ -2,7 +2,7 @@
 var debug = require('debug')('psydb:api:message-handlers');
 
 var bcrypt = require('bcryptjs');
-var { ApiError } = require('@mpieva/psydb-api-lib');
+var { ApiError, sessions } = require('@mpieva/psydb-api-lib');
 var { SimpleHandler, PutMaker } = require('../../../lib/');
 
 var createSchema = require('./schema');
@@ -46,6 +46,7 @@ handler.triggerSystemEvents = async (context) => {
         rohrpost,
         message,
         personnelId,
+        sessionId,
         dispatch,
     } = context;
     
@@ -61,6 +62,11 @@ handler.triggerSystemEvents = async (context) => {
         }},
         { upsert: true }
     );
+
+    // NOTE: ends all sessions except for the current one
+    await sessions.revokeSessions({
+        db, personnelId, keepSessionId: sessionId
+    });
 
     await dispatch({
         collection: 'personnel',

@@ -47,11 +47,6 @@ var beforeAll = async function () {
         });
         app.use(withApi({ app, config: {
             ...apiConfig,
-            sessionSecret: [
-                '------------------------------------------',
-                'DO NOT USE IN PRODUCTION GENERATE YOUR OWN',
-                '------------------------------------------',
-            ].join(''),
             db: {
                 url: mongo.uri,
                 dbName: mongo.dbName,

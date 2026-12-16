@@ -8,4 +8,4 @@ if [ ! -z $SUFFIX ]; then
     OUTPUT=$OUTPUT"_"$SUFFIX
 fi
 
-mongodump --host 127.222.0.1:47017 -d psydb -o $OUTPUT
+mongodump --host 127.222.0.1:47017 -d psydb --excludeCollection=personnelSession -o $OUTPUT

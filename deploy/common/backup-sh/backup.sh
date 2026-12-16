@@ -28,5 +28,5 @@ for i in $(ls -r $BAK_DIR); do
     fi
 done
 
-mongodump --gzip --host $MONGODB_HOST -d psydb -o \
+mongodump --gzip --host $MONGODB_HOST -d psydb --excludeCollection=personnelSession -o \
     $SCRIPT_DIR/mongodb-dumps/$(date +%Y-%m-%d__%H%M)

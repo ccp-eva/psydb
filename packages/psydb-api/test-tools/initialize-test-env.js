@@ -34,6 +34,9 @@ var beforeAll = async function () {
             await next();
             context.mongoConnector.close();
         });
+        if (apiConfig?.sessionSig) {
+            app.keys = apiConfig.sessionSig.keys;
+        }
         app.use(withApi({ app, config: {
             ...apiConfig,
             db: {
@@ -41,11 +44,6 @@ var beforeAll = async function () {
                 dbName: mongo.dbName,
                 useUnifiedTopology: true,
             },
-            sessionSecret: [
-                '------------------------------------------',
-                'DO NOT USE IN PRODUCTION GENERATE YOUR OWN',
-                '------------------------------------------',
-            ].join(''),
         }}));
         
         var agent = createAgent(app.callback(), { enableCookies: true });

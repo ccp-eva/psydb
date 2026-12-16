@@ -1,6 +1,6 @@
 'use strict';
 var {
-    ApiError, ResponseBody, validateOrThrow, twoFactorAuth
+    ApiError, ResponseBody, validateOrThrow, twoFactorAuth, sessions
 } = require('@mpieva/psydb-api-lib');
 
 var { reserveAttemptOrThrow } = require('../two-factor-code/lib');
@@ -32,13 +32,16 @@ var confirm = async (context, next) => {
 
     // NOTE: the old authenticator might be in the wrong hands
     if (isReplacement) {
-        await twoFactorAuth.revokeSessions({
-            db, personnelId, keepSession: session
+        await sessions.revokeSessions({
+            db, personnelId, keepSessionId: context.sessionId
         });
     }
 
     await twoFactorAuth.clearAttempts({ db, personnelId });
-    session.hasFinishedTwoFactorAuth = true;
+    if (isDuringSignIn) {
+        session.hasFinishedTwoFactorAuth = true;
+        context.regenerateSession();
+    }
 
     context.body = ResponseBody({ data: { recoveryCodes }});
     await next();

@@ -19,11 +19,6 @@ else {
         session: {
             key: 'koa:sess-dev'
         },
-        sessionSecret: [
-            '------------------------------------------',
-            'DO NOT USE IN PRODUCTION GENERATE YOUR OWN',
-            '------------------------------------------',
-        ].join(''),
         sessionSig: {
             keys: [
                 'ONLY FOR DEVELOPMENT',

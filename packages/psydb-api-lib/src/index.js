@@ -111,5 +111,6 @@ module.exports = {
     SmartArray: require('./smart-array'),
 
     twoFactorAuth: require('./two-factor-auth'),
+    sessions: require('./sessions'),
     findAndUpdateSequenceNumber: require('./find-and-update-sequence-number'),
 }

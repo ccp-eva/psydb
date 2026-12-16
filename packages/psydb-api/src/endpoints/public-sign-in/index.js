@@ -63,9 +63,7 @@ var signIn = async (context, next) => {
         debug('passwords match, setting session personnelId');
         session.personnelId = record._id;
         session.hasFinishedTwoFactorAuth = false;
-        session.sessionEpoch = await twoFactorAuth.getSessionEpoch({
-            db, personnelId: record._id
-        });
+        context.regenerateSession();
     }
     else {
         debug('passwords dont match');

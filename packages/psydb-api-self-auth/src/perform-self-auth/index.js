@@ -51,20 +51,10 @@ var performSelfAuth = async (bag) => {
         throw new ApiError(401); // TODO: 401
     }
 
-    // NOTE: sessions are stored in the cookie and cant be revoked, so this is
-    // checked on every request; api keys are excluded since they may belong
+    // NOTE: api keys are excluded since they may belong
     // to accounts that are not supposed to log in
     if (!verifiedApiKey && !record.scientific.state.canLogIn) {
         debug('user is not allowed to log in');
-        throw new ApiError(401);
-    }
-
-    // NOTE: happens when the authenticator was reset, removed or replaced
-    if (
-        !verifiedApiKey
-        && await twoFactorAuth.isSessionRevoked({ db, session })
-    ) {
-        debug('session was revoked');
         throw new ApiError(401);
     }
 

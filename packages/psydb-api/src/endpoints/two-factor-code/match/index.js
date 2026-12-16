@@ -47,6 +47,7 @@ var match = async (context, next) => {
 
         await twoFactorAuth.clearAttempts({ db, personnelId });
         session.hasFinishedTwoFactorAuth = true;
+        context.regenerateSession();
     }
 
     // TODO: we need to store passwords in another collection

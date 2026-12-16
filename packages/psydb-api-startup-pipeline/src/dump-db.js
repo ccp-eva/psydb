@@ -21,7 +21,13 @@ var dumpDB = async (context) => {
 
     // NOTE: only user collections; views and system.* would otherwise
     // be dumped as well and could not be restored by restore-db
-    var collections = (await listUserCollections(db)).map(it => it.name);
+    // NOTE: sessions are excluded, since restoring
+    // them would bring back ones that were ended in the meantime
+    var collections = (
+        (await listUserCollections(db))
+        .map(it => it.name)
+        .filter(it => it !== 'personnelSession')
+    );
 
     log.info(
         `dumping ${collections.length} collections to`, dumpPath, '...'

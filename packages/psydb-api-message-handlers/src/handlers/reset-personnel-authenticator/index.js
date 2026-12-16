@@ -1,5 +1,5 @@
 'use strict';
-var { ApiError, twoFactorAuth } = require('@mpieva/psydb-api-lib');
+var { ApiError, twoFactorAuth, sessions } = require('@mpieva/psydb-api-lib');
 var { SimpleHandler } = require('../../lib');
 
 // for staff members who lost their authenticator and recovery codes;
@@ -37,7 +37,7 @@ handler.triggerSystemEvents = async (context) => {
     await twoFactorAuth.authenticator.remove({ db, personnelId });
     // NOTE: must happen afterwards, so that nobody can sign in
     // with the old authenticator in between
-    await twoFactorAuth.revokeSessions({ db, personnelId });
+    await sessions.revokeSessions({ db, personnelId });
 }
 
 module.exports = handler;

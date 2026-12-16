@@ -1,29 +1,31 @@
 'use strict';
-var compose = require('koa-compose');
-var { ObjectId } = require('mongodb');
-//var withVanillaSession = require('koa-session');
-var withEncryptedSession = require('koa-encrypted-session');
+var withKoaSession = require('koa-session');
+var { SessionStore, createSessionKey } = require('./session-store');
 
-var withSession = (app, config) => {
-    var composition = compose([
-        withEncryptedSession({
-            signed: app.keys ? true : false, // config.keygrip
-            //rolling: true, // reset cookie/ttl every request
-            renew: true, // renew session when close to ttl end
-            ...(config.session || {}),
-            secret: config.sessionSecret,
-        }, app),
-        async (context, next) => {
-            var { session } = context;
-            var str = session.personnelId;
-            if (str && /^[0-9a-fA-F]{24}$/.test(str)) {
-                session.personnelId = ObjectId(str)
-            }
-            await next();
-        }
-    ]);
+// NOTE: sessions are stored in the db, the cookie only contains the key;
+// to end them see psydb-api-lib/src/sessions
+var withSession = (app, config) => withKoaSession({
+    signed: app.keys ? true : false, // config.keygrip
+    //rolling: true, // reset cookie/ttl every request
+    renew: true, // renew session when close to ttl end
+    ...(config.session || {}),
 
-    return composition;
-}
+    ContextStore: SessionStore,
+    genid: createSessionKey,
+    externalKey: {
+        get: (context) => {
+            var { sessionOptions } = context;
+            return context.cookies.get(sessionOptions.key, sessionOptions);
+        },
+        // NOTE: the store might have changed the key
+        // thats why the one that is passed in is not used
+        set: (context) => {
+            var { sessionOptions, sessionKey } = context;
+            context.cookies.set(
+                sessionOptions.key, sessionKey, sessionOptions
+            );
+        },
+    },
+}, app);
 
 module.exports = withSession;

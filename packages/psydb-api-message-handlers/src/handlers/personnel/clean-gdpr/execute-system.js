@@ -1,5 +1,5 @@
 'use strict';
-var { withRetracedErrors, twoFactorAuth } = require('@mpieva/psydb-api-lib');
+var { withRetracedErrors, twoFactorAuth, sessions } = require('@mpieva/psydb-api-lib');
 
 var executeSystemEvents = async (context) => {
     var { db, dispatch, message, personnelId, now } = context;
@@ -14,6 +14,7 @@ var executeSystemEvents = async (context) => {
     );
 
     await twoFactorAuth.authenticator.remove({ db, personnelId: _id });
+    await sessions.revokeSessions({ db, personnelId: _id });
 
     await dispatch.makeClean({
         collection: 'personnel',
