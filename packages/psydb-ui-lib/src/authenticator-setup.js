@@ -33,7 +33,12 @@ export const AuthenticatorSetup = (ps) => {
     );
     var confirm = ({ code }) => post(
         '/api/two-factor-authenticator/confirm', { code },
-        (data) => setRecoveryCodes(data.recoveryCodes)
+        ({ recoveryCodes }) => (
+            // NOTE: empty when recovery codes are disabled in the config
+            recoveryCodes.length > 0
+            ? setRecoveryCodes(recoveryCodes)
+            : onFinished()
+        )
     );
 
     useEffect(() => {

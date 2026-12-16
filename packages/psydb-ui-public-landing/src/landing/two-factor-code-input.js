@@ -106,6 +106,9 @@ const TwoFactorCodeInput = (ps) => {
 
 const InfoText = ({ method }) => {
     var [{ translate }] = useI18N(); 
+    var config = useUIConfig();
+    var { enableRecoveryCodes } = config.twoFactorAuth.authenticator;
+
     return (
         <>
             <header><b>
@@ -113,10 +116,18 @@ const InfoText = ({ method }) => {
             </b></header>
             <p>{ translate(
                 method === 'authenticator'
-                ? inlineText`
-                    Please enter the code from your authenticator app
-                    or one of your recovery codes.
-                `
+                ? (
+                    enableRecoveryCodes
+                    ? inlineText`
+                        Please enter the code from your authenticator app
+                        or one of your recovery codes.
+                    `
+                    : inlineText`
+                        Please enter the code from your authenticator app.
+                        If you lost access to it, please contact
+                        an administrator.
+                    `
+                )
                 : inlineText`
                     You should have received an e-mail containing a code,
                     please enter it here.

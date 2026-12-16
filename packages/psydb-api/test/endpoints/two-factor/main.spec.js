@@ -258,6 +258,30 @@ describe('endpoints/two-factor', function () {
             expect(await match(b, recoveryCodes[0])).to.eql(200);
         });
 
+        it('recovery codes can be disabled', async function () {
+            setup(this, AUTHENTICATOR);
+            var a = createSession();
+            await signIn(a);
+            var { secret, recoveryCodes } = await enroll(a);
+
+            setup(this, { authenticator: {
+                ...AUTHENTICATOR.authenticator, enableRecoveryCodes: false
+            }});
+            // existing ones stop working, app codes dont
+            var b = createSession();
+            await signIn(b);
+            expect(await match(b, recoveryCodes[0])).to.eql(803);
+            expect(await match(b, nextCode(secret, 1))).to.eql(200);
+
+            // new setup does not create any
+            var { recoveryCodes: none } = await enroll(b, { password });
+            expect(none).to.eql([]);
+            var { active } = await (
+                db.collection('twoFactorAuthenticators').findOne()
+            );
+            expect(active.recoveryCodeHashes).to.eql([]);
+        });
+
         it('recovery codes work once', async function () {
             setup(this, AUTHENTICATOR);
             var a = createSession();

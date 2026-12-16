@@ -66,6 +66,9 @@ module.exports = {
             // the database; generate with: openssl rand -base64 48
             // keep a backup, but not together with the database dumps
             encryptionKey: '',
+            // one-time codes for users who lost access to their app; when
+            // disabled the authenticator has to be reset by other staff
+            enableRecoveryCodes: true,
         },
     },
 

@@ -2,6 +2,7 @@
 var crypto = require('crypto');
 var withRetracedErrors = require('../with-retraced-errors');
 var totp = require('./totp');
+var areRecoveryCodesEnabled = require('./are-recovery-codes-enabled');
 var { encryptSecret, decryptSecret } = require('./secret-encryption');
 
 // {
@@ -49,8 +50,8 @@ var startSetup = async (bag) => {
     return { secret, url: totp.createURL({ secret, issuer, account }) };
 }
 
-// returns recovery codes in plain text (only time they are available)
-// or undefined when the code is wrong
+// returns recovery codes in plain text (only time they are available),
+// an empty array when they are disabled, or undefined when the code is wrong
 var confirmSetup = async (bag) => {
     var {
         db, apiConfig, personnelId, inputCode,
@@ -71,7 +72,9 @@ var confirmSetup = async (bag) => {
         return undefined;
     }
 
-    var recoveryCodes = generateRecoveryCodes();
+    var recoveryCodes = (
+        areRecoveryCodesEnabled(apiConfig) ? generateRecoveryCodes() : []
+    );
     var { matchedCount } = await withRetracedErrors(
         db.collection(COLLECTION).updateOne(
             {
@@ -124,6 +127,10 @@ var consumeCode = async (bag) => {
         return matchedCount === 1;
     }
     else {
+        // NOTE: codes might exist from before they were disabled
+        if (!areRecoveryCodesEnabled(apiConfig)) {
+            return false;
+        }
         var hash = hashRecoveryCode(code);
         var { modifiedCount } = await withRetracedErrors(
             db.collection(COLLECTION).updateOne(

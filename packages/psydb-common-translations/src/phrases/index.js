@@ -1953,6 +1953,10 @@ module.exports = [
         de: 'Bitte den Code aus der Authenticator-App oder einen Wiederherstellungscode eingeben.'
     },
     {
+        en: 'Please enter the code from your authenticator app. If you lost access to it, please contact an administrator.',
+        de: 'Bitte den Code aus der Authenticator-App eingeben. Bei Verlust des Zugriffs bitte an die Administration wenden.'
+    },
+    {
         en: 'You need to set up an authenticator app to sign in.',
         de: 'Bitte Authenticator-App einrichten um fortzufahren'
     },
@@ -2017,8 +2021,8 @@ module.exports = [
         de: 'Authenticator wirklich zurücksetzen?'
     },
     {
-        en: 'Use this if the staff member lost access to their authenticator app and recovery codes.',
-        de: 'Für den Fall, dass der Zugriff auf Authenticator-App und Wiederherstellungscodes verloren wurde.'
+        en: 'Use this if the staff member can no longer sign in with their authenticator.',
+        de: 'Für den Fall, dass die Anmeldung mit dem Authenticator nicht mehr möglich ist.'
     },
     {
         en: 'Authenticator was reset!',

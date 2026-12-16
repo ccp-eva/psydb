@@ -243,6 +243,7 @@ twoFactorAuth: {
     authenticator: {
         isEnabled: true,
         encryptionKey: '...',
+        enableRecoveryCodes: true,
     },
 }
 ```
@@ -252,10 +253,17 @@ twoFactorAuth: {
 - **authenticator.encryptionKey**: Encrypts the authenticator secrets in the
   database. Required when the authenticator is enabled (at least 32 characters),
   the API does not start without it. Generate one with `openssl rand -base64 48`.
+- **authenticator.enableRecoveryCodes**: Users get one-time recovery codes when
+  setting up an authenticator (default: `true`). When disabled, existing
+  recovery codes stop working as well, and users who lost access to their
+  authenticator have to get it reset by other staff.
+
+> Only root users can reset the authenticator of a root user. Have at least two
+> root users when disabling recovery codes.
 
 > Keep a backup of `encryptionKey`, separate from the database dumps. When it is
 > lost or changed, codes from existing authenticators stop working. Users can
-> then only sign in with a recovery code, or after their authenticator was reset.
+> then only sign in with a recovery code (if enabled), or after their authenticator was reset.
 
 Both methods can be enabled independently:
 
@@ -266,9 +274,10 @@ Both methods can be enabled independently:
 | off | on | Everyone needs an authenticator; users without one have to set it up on their next sign-in. |
 | on | on | Users can set up an authenticator in the account functions and then use it instead of e-mail; everyone else gets a code via e-mail. |
 
-Users get one-time recovery codes when setting up an authenticator. When those
-are lost too, the authenticator can be reset by staff who are allowed to set
-passwords of other staff members.
+The authenticator of a user can be reset by staff who are allowed to set
+passwords of other staff members. Verify who is asking before doing so: when the
+authenticator is the only method, whoever signs in next with the password can
+set up a new one.
 
 > The older form `twoFactorAuth: { isEnabled: true }` still works and means
 > `email: { isEnabled: true }`.

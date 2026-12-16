@@ -1,6 +1,7 @@
 'use strict';
 module.exports = {
     getEnabledMethods: require('./get-enabled-methods'),
+    areRecoveryCodesEnabled: require('./are-recovery-codes-enabled'),
     getRequiredMethod: require('./get-required-method'),
     verifyEncryptionKey: (
         require('./secret-encryption').verifyEncryptionKey

@@ -24,7 +24,7 @@ export const ResetAuthenticatorForm = (ps) => {
 
     return (
         <FormBox title={ translate('Reset Authenticator') }>
-            <p>{ translate('Use this if the staff member lost access to their authenticator app and recovery codes.') }</p>
+            <p>{ translate('Use this if the staff member can no longer sign in with their authenticator.') }</p>
             { wasSuccessful && (
                 <Alert variant='success'>
                     { translate('Authenticator was reset!') }

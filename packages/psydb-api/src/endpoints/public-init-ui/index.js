@@ -64,7 +64,12 @@ var publicInitUI = async (context, next) => {
     var enabledMethods = twoFactorAuth.getEnabledMethods(apiConfig);
     config.twoFactorAuth = {
         email: { isEnabled: enabledMethods.email },
-        authenticator: { isEnabled: enabledMethods.authenticator },
+        authenticator: {
+            isEnabled: enabledMethods.authenticator,
+            enableRecoveryCodes: (
+                twoFactorAuth.areRecoveryCodesEnabled(apiConfig)
+            ),
+        },
     };
 
     config.serverZimezone = getSystemTimezone();

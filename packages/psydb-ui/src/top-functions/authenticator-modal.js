@@ -15,6 +15,7 @@ const AuthenticatorModalBody = (ps) => {
 
     var [{ translate }] = useI18N();
     var config = useUIConfig();
+    var { enableRecoveryCodes } = config.twoFactorAuth.authenticator;
     var axios = useContext(AgentContext).getAxios();
     var [ view, setView ] = useState('status');
     var [ error, setError ] = useState();
@@ -39,8 +40,21 @@ const AuthenticatorModalBody = (ps) => {
             <AuthenticatorSetup
                 axios={ axios }
                 requirePassword
-                onFinished={ onHide }
+                onFinished={ () => (
+                    enableRecoveryCodes ? onHide() : setView('done')
+                )}
             />
+        );
+    }
+
+    if (view === 'done') {
+        return (
+            <>
+                <Alert variant='success'>
+                    { translate('Authenticator is set up!') }
+                </Alert>
+                <Button onClick={ onHide }>{ translate('Close') }</Button>
+            </>
         );
     }
 
@@ -89,11 +103,13 @@ const AuthenticatorModalBody = (ps) => {
             <Alert variant='success'>
                 { translate('Authenticator is set up!') }
             </Alert>
-            <p>
-                { translate('Remaining recovery codes') }:
-                {' '}
-                <b>{ remainingRecoveryCodes }</b>
-            </p>
+            { enableRecoveryCodes && (
+                <p>
+                    { translate('Remaining recovery codes') }:
+                    {' '}
+                    <b>{ remainingRecoveryCodes }</b>
+                </p>
+            )}
             <div className='d-flex'>
                 <Button onClick={ () => setView('setup') }>
                     { translate('Replace Authenticator') }
