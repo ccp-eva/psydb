@@ -22,6 +22,7 @@ var style = {
 export const AccountFunctionDropdown = ({
     onClickForceResearchGroup,
     onClickChangePassword,
+    onClickAuthenticator,
     onClickI18N,
     
     disabled,
@@ -81,6 +82,16 @@ export const AccountFunctionDropdown = ({
                 >
                     { translate('Change Password') }
                 </Dropdown.Item>
+
+                { config.twoFactorAuth?.authenticator?.isEnabled && (
+                    <Dropdown.Item
+                        as='button'
+                        disabled={ !onClickAuthenticator }
+                        onClick={ onClickAuthenticator }
+                    >
+                        { translate('Authenticator App') }
+                    </Dropdown.Item>
+                )}
             </Dropdown.Menu>
         </Dropdown>
     );

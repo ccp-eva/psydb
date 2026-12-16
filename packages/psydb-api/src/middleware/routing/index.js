@@ -46,11 +46,27 @@ var createRouting = (bag = {}) => {
     router.post('/sign-out', endpoints.publicSignOut);
     
 
+    router.get('/two-factor-code/status', endpoints.twoFactorCode.status);
     router.post('/two-factor-code/match',
         withKoaBody(), endpoints.twoFactorCode.match
     );
     router.post('/two-factor-code/resend',
         withKoaBody(), endpoints.twoFactorCode.resend
+    );
+
+    // NOTE: session is checked in the endpoints, since setup/confirm
+    // are also used while signing in
+    router.get('/two-factor-authenticator/status',
+        endpoints.twoFactorAuthenticator.status
+    );
+    router.post('/two-factor-authenticator/setup',
+        withKoaBody(), endpoints.twoFactorAuthenticator.setup
+    );
+    router.post('/two-factor-authenticator/confirm',
+        withKoaBody(), endpoints.twoFactorAuthenticator.confirm
+    );
+    router.post('/two-factor-authenticator/remove',
+        withKoaBody(), endpoints.twoFactorAuthenticator.remove
     );
 
     router.get('/init', init);

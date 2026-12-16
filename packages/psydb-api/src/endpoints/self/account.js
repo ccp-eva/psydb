@@ -10,11 +10,6 @@ var self = async (context, next) => {
         throw new ApiError(401); // TODO
     }
 
-    if (self.requires2FACode) {
-        debug('self requires 2FA code');
-        throw new ApiError(803); // TODO
-    }
-
     context.body = {
         data: {
             record: self.record,

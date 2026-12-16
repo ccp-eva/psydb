@@ -2,7 +2,6 @@
 var debug = require('debug')('psydb:api:lib:self');
 var { ejson } = require('@mpieva/psydb-core-utils');
 var { aggregateToArray } = require('@mpieva/psydb-mongo-adapter');
-var twoFactorAuth = require('../two-factor-auth')
 var setup = require('./setup');
 
 var Self = async (bag) => {
@@ -11,8 +10,6 @@ var Self = async (bag) => {
         query,
         //projection, // see FIXME
         apiKey,
-        enableTwoFactorAuth = false,
-        twoFactorCode = undefined,
     } = bag;
 
     var self = {
@@ -34,17 +31,6 @@ var Self = async (bag) => {
 
     self.personnelId = self.record._id;
     self.apiKey = apiKey;
-
-    if (enableTwoFactorAuth && !apiKey) {
-        debug('checking 2FA');
-        var status = await twoFactorAuth.matchExistingCode({
-            db,
-            personnelId: self.personnelId,
-            inputCode: twoFactorCode
-        });
-        debug('2FA status:', status);
-        self.twoFactorCodeStatus = status;
-    }
 
     await setup({ db, self });
 

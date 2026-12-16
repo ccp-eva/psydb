@@ -38,6 +38,13 @@ else {
             dbName: 'psydb',
             useUnifiedTopology: true,
         },
+        twoFactorAuth: {
+            ...common.twoFactorAuth,
+            authenticator: {
+                ...common.twoFactorAuth.authenticator,
+                encryptionKey: 'DO NOT USE IN PRODUCTION GENERATE YOUR OWN',
+            },
+        },
         smtp: {
             senderEmail: 'psydb-noreply@example.com',
             host: '127.222.0.1',

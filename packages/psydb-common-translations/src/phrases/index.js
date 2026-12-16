@@ -1935,4 +1935,93 @@ module.exports = [
         en: 'Participations of canceled appointments cannot be edited manually.',
         de: 'Teilnahmen von abgesagten Terminen können nicht manuell bearbeitet werden.'
     },
+
+    {
+        en: 'Authenticator App',
+        de: 'Authenticator-App'
+    },
+    {
+        en: 'Scan this QR code with your authenticator app, then enter the code shown in the app.',
+        de: 'Scannen Sie diesen QR-Code mit Ihrer Authenticator-App und geben Sie dann den in der App angezeigten Code ein.'
+    },
+    {
+        en: 'Or enter this key manually:',
+        de: 'Oder geben Sie diesen Schlüssel manuell ein:'
+    },
+    {
+        en: 'Please enter the code from your authenticator app or one of your recovery codes.',
+        de: 'Bitte geben Sie den Code aus Ihrer Authenticator-App oder einen Ihrer Wiederherstellungscodes ein.'
+    },
+    {
+        en: 'You need to set up an authenticator app to sign in.',
+        de: 'Sie müssen eine Authenticator-App einrichten, um sich anzumelden.'
+    },
+    {
+        en: 'Too many attempts! Please try again in 15 minutes.',
+        de: 'Zu viele Versuche! Bitte versuchen Sie es in 15 Minuten erneut.'
+    },
+    {
+        en: 'Something went wrong. Please try again.',
+        de: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
+    },
+    {
+        en: 'Authenticator is set up!',
+        de: 'Authenticator ist eingerichtet!'
+    },
+    {
+        en: 'Recovery Codes',
+        de: 'Wiederherstellungscodes'
+    },
+    {
+        en: 'Remaining recovery codes',
+        de: 'Verbleibende Wiederherstellungscodes'
+    },
+    {
+        en: 'Keep these codes in a safe place. Each of them works once if you lose access to your authenticator. They are not shown again.',
+        de: 'Bewahren Sie diese Codes sicher auf. Jeder davon funktioniert einmal, falls Sie den Zugriff auf Ihren Authenticator verlieren. Sie werden nicht erneut angezeigt.'
+    },
+    {
+        en: 'I have saved the codes',
+        de: 'Ich habe die Codes gespeichert'
+    },
+    {
+        en: 'You have not set up an authenticator app yet. Once set up, you use its codes to sign in.',
+        de: 'Sie haben noch keine Authenticator-App eingerichtet. Nach der Einrichtung melden Sie sich mit deren Codes an.'
+    },
+    {
+        en: 'Set Up Authenticator',
+        de: 'Authenticator einrichten'
+    },
+    {
+        en: 'Replace Authenticator',
+        de: 'Authenticator ersetzen'
+    },
+    {
+        en: 'Remove Authenticator',
+        de: 'Authenticator entfernen'
+    },
+    {
+        en: 'After removing the authenticator you will receive codes via e-mail again.',
+        de: 'Nach dem Entfernen des Authenticators erhalten Sie wieder Codes per E-Mail.'
+    },
+    {
+        en: 'After removing the authenticator you have to set up a new one on your next sign-in.',
+        de: 'Nach dem Entfernen des Authenticators müssen Sie bei der nächsten Anmeldung einen neuen einrichten.'
+    },
+    {
+        en: 'Reset Authenticator',
+        de: 'Authenticator zurücksetzen'
+    },
+    {
+        en: 'Really reset the authenticator?',
+        de: 'Authenticator wirklich zurücksetzen?'
+    },
+    {
+        en: 'Use this if the staff member lost access to their authenticator app and recovery codes.',
+        de: 'Für den Fall, dass der Zugriff auf Authenticator-App und Wiederherstellungscodes verloren wurde.'
+    },
+    {
+        en: 'Authenticator was reset!',
+        de: 'Authenticator wurde zurückgesetzt!'
+    },
 ]

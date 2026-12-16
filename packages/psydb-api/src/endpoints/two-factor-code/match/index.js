@@ -3,71 +3,50 @@ var debug = require('debug')('psydb:api:endpoints:two-factor-code:match');
 
 var {
     ApiError,
-    Self,
     validateOrThrow,
     twoFactorAuth,
 } = require('@mpieva/psydb-api-lib');
 
+var { fetchSelfFromSession, reserveAttemptOrThrow } = require('../lib');
 var Schema = require('./schema');
 
 var match = async (context, next) => {
-    var { db, session, request } = context;
+    var { db, session, request, apiConfig } = context;
     var { personnelId } = session;
-    
-    if (!personnelId) {
-        debug('cant get personnelId from session or apiKey');
-        throw new ApiError(401); // TODO
-    }
-    
+
+    var self = await fetchSelfFromSession(context);
+
     validateOrThrow({
         schema: Schema(),
         payload: request.body
     });
-    
-    var { twoFactorCode } = request.body;
-    twoFactorCode = twoFactorCode.trim();
 
-    var self = await Self({
-        db,
-        query: { _id: personnelId },
-        enableTwoFactorAuth: true,
-        twoFactorCode
+    var inputCode = request.body.twoFactorCode.trim();
+
+    var method = await twoFactorAuth.getRequiredMethod({
+        db, apiConfig, personnelId
     });
-    
-    var {
-        record,
-        researchGroupIds,
-        hasRootAccess,
-        twoFactorCodeStatus,
-    } = self;
+    debug('required method:', method);
 
-    if (!record) {
-        debug('personnel record not found');
-        throw new ApiError(401); // TODO: 401
-    }
-
-    if (!hasRootAccess && researchGroupIds.length < 1) {
-        debug('user has no researchgroup and is not root user');
-        throw new ApiError(401); // TODO: 401
-    }
-
-    if (twoFactorCodeStatus) {
-        var { exists, matches } = twoFactorCodeStatus;
-        if (exists) {
-            if (matches === true) {
-                session.hasFinishedTwoFactorAuth = true;
-                await twoFactorAuth.removeCode({ db, personnelId });
-            }
-            else if (matches === false) {
-                debug('2FA code mismatch');
-                throw new ApiError(803); // TODO
-            }
-            else {
-                debug('2FA code input required');
-                throw new ApiError(801); // TODO
-            }
+    if (method && !session.hasFinishedTwoFactorAuth) {
+        if (method === 'authenticator-setup') {
+            throw new ApiError(801);
         }
 
+        await reserveAttemptOrThrow({ db, personnelId });
+
+        var consume = (
+            method === 'authenticator'
+            ? twoFactorAuth.authenticator.consumeCode
+            : twoFactorAuth.consumeCode
+        );
+        if (!await consume({ db, apiConfig, personnelId, inputCode })) {
+            debug('2FA code mismatch');
+            throw new ApiError(803);
+        }
+
+        await twoFactorAuth.clearAttempts({ db, personnelId });
+        session.hasFinishedTwoFactorAuth = true;
     }
 
     // TODO: we need to store passwords in another collection

@@ -5,8 +5,9 @@ var common = {
         defaultLanguage: 'en',
         defaultLocaleCode: 'en-US',
     },
-    twoFactorAuth: { // FIXME: rename twoFactorAuth
-        isEnabled: false,
+    twoFactorAuth: {
+        email: { isEnabled: false },
+        authenticator: { isEnabled: false },
     },
     apiKeyAuth: {
         isEnabled: true,

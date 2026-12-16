@@ -91,3 +91,4 @@ export {
 } from './experiments/postprocess-subject-form';
 
 export * from './default-record-remover-success-info';
+export * from './authenticator-setup';

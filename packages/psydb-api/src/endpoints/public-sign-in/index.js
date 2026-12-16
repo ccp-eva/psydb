@@ -11,6 +11,7 @@ var {
     twoFactorAuth,
 } = require('@mpieva/psydb-api-lib');
 
+var { getPrimaryEmail } = require('../two-factor-code/lib');
 var Schema = require('./schema');
 
 var signIn = async (context, next) => {
@@ -61,18 +62,24 @@ var signIn = async (context, next) => {
     if (bcrypt.compareSync(password, storedHash)) {
         debug('passwords match, setting session personnelId');
         session.personnelId = record._id;
+        session.hasFinishedTwoFactorAuth = false;
     }
     else {
         debug('passwords dont match');
         throw new ApiError(401); // TODO: 401
     }
 
-    if (apiConfig.twoFactorAuth?.isEnabled) {
-        debug('2FA Enabled');
-        var recipientEmail = getRecipientMail(record.gdpr.state.emails);
-        await twoFactorAuth.generateAndSendCode({
-            db, personnelId: record._id, recipientEmail
-        });
+    var method = await twoFactorAuth.getRequiredMethod({
+        db, apiConfig, personnelId: record._id
+    });
+    if (method) {
+        debug('2FA required:', method);
+        if (method === 'email') {
+            await twoFactorAuth.generateAndSendCode({
+                db, personnelId: record._id,
+                recipientEmail: getPrimaryEmail(record)
+            });
+        }
         throw new ApiError(801);
     }
 
@@ -88,21 +95,6 @@ var signIn = async (context, next) => {
     };
 
     await next();
-}
-
-// TODO: redundant
-var getRecipientMail = (emails) => {
-    if (!Array.isArray(emails)) {
-        return;
-    }
-
-    var filtered = emails.filter(it => it.isPrimary);
-    if (filtered.length < 1) {
-        return;
-    }
-    else {
-        return filtered[0].email;
-    }
 }
 
 module.exports = signIn;

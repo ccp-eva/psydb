@@ -7,6 +7,7 @@ import { AccountFunctionDropdown } from '@mpieva/psydb-ui-lib';
 
 import { SwitchResearchGroupModal } from './switch-research-group-modal';
 import { ChangePasswordModal } from './change-password-modal';
+import { AuthenticatorModal } from './authenticator-modal';
 import { I18NModal } from './i18n-modal';
 
 
@@ -19,6 +20,7 @@ const TopFunctions = (ps) => {
     var [{ translate }] = useI18N();
     var switchRGModal = useModalReducer();
     var changePasswordModal = useModalReducer();
+    var authenticatorModal = useModalReducer();
     var i18nModal = useModalReducer();
 
     var className = classnames([
@@ -39,11 +41,13 @@ const TopFunctions = (ps) => {
         >
             <SwitchResearchGroupModal { ...switchRGModal.passthrough } />
             <ChangePasswordModal { ...changePasswordModal.passthrough } />
+            <AuthenticatorModal { ...authenticatorModal.passthrough } />
             <I18NModal { ...i18nModal.passthrough } />
 
             <AccountFunctionDropdown { ...({
                 onClickForceResearchGroup: switchRGModal.handleShow,
                 onClickChangePassword: changePasswordModal.handleShow,
+                onClickAuthenticator: authenticatorModal.handleShow,
                 onClickI18N: i18nModal.handleShow
             })} />
 

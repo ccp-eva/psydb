@@ -239,11 +239,39 @@ apiKeyAuth: {
 
 ```js
 twoFactorAuth: {
-    isEnabled: true
+    email: { isEnabled: true },
+    authenticator: {
+        isEnabled: true,
+        encryptionKey: '...',
+    },
 }
 ```
 
-- **isEnabled**: Enables two-factor authentication (2FA).
+- **email**: Sends a code via e-mail on sign-in (requires `smtp`).
+- **authenticator**: Codes from an authenticator app (TOTP).
+- **authenticator.encryptionKey**: Encrypts the authenticator secrets in the
+  database. Required when the authenticator is enabled (at least 32 characters),
+  the API does not start without it. Generate one with `openssl rand -base64 48`.
+
+> Keep a backup of `encryptionKey`, separate from the database dumps. When it is
+> lost or changed, codes from existing authenticators stop working. Users can
+> then only sign in with a recovery code, or after their authenticator was reset.
+
+Both methods can be enabled independently:
+
+| `email` | `authenticator` | Sign-in |
+| --- | --- | --- |
+| off | off | Password only. |
+| on | off | Everyone gets a code via e-mail. |
+| off | on | Everyone needs an authenticator; users without one have to set it up on their next sign-in. |
+| on | on | Users can set up an authenticator in the account functions and then use it instead of e-mail; everyone else gets a code via e-mail. |
+
+Users get one-time recovery codes when setting up an authenticator. When those
+are lost too, the authenticator can be reset by staff who are allowed to set
+passwords of other staff members.
+
+> The older form `twoFactorAuth: { isEnabled: true }` still works and means
+> `email: { isEnabled: true }`.
 
 ### Internationalization (`i18n`)
 

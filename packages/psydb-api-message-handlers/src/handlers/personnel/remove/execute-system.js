@@ -1,5 +1,5 @@
 'use strict';
-var { withRetracedErrors } = require('@mpieva/psydb-api-lib');
+var { withRetracedErrors, twoFactorAuth } = require('@mpieva/psydb-api-lib');
 
 var executeSystemEvents = async (context) => {
     var { db, dispatch, message, now } = context;
@@ -8,6 +8,8 @@ var executeSystemEvents = async (context) => {
     await withRetracedErrors(
         db.collection('personnelShadow').deleteOne({ _id })
     );
+
+    await twoFactorAuth.authenticator.remove({ db, personnelId: _id });
 
     await dispatch.makeMrproperMultiplexed({
         collection: 'personnel', channelIds: [ _id ], now

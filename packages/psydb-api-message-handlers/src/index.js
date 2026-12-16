@@ -8,6 +8,7 @@ var allHandlers = [
     require('./handlers/custom-record-types'),
     //require('./handlers/records'),
     require('./handlers/set-personnel-password'),
+    require('./handlers/reset-personnel-authenticator'),
     
     require('./handlers/system-role'),
     require('./handlers/personnel'),

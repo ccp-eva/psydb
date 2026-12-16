@@ -54,9 +54,19 @@ module.exports = {
         allowedIps: [ '::/0' ]
     },
 
-    // options for twoFactorAuth, currently only has 'isEnabled'
+    // options for twoFactorAuth; both methods can be enabled independently
+    // see docs/03_configuration.md
     twoFactorAuth: {
-        isEnabled: true
+        // codes sent via e-mail
+        email: { isEnabled: true },
+        // codes from an authenticator app (TOTP)
+        authenticator: {
+            isEnabled: false,
+            // required when enabled; encrypts the authenticator secrets in
+            // the database; generate with: openssl rand -base64 48
+            // keep a backup, but not together with the database dumps
+            encryptionKey: '',
+        },
     },
 
     // options for internationalization

@@ -1,0 +1,67 @@
+import React, { useState, useEffect } from 'react';
+import { useI18N } from '@mpieva/psydb-ui-contexts';
+import { PublicAgent } from '@mpieva/psydb-ui-request-agents';
+import { useWriteRequest } from '@mpieva/psydb-ui-hooks';
+import { AsyncButton } from '@mpieva/psydb-ui-layout';
+import { AuthenticatorSetup } from '@mpieva/psydb-ui-lib';
+
+import PublicLayout from './public-layout';
+import TwoFactorCodeInput from './two-factor-code-input';
+
+const TwoFactor = (ps) => {
+    var { onSuccessfulUpdate, onFailedUpdate } = ps;
+    var [ method, setMethod ] = useState();
+
+    var refreshAuth = () => (
+        PublicAgent.get('/api/init-ui')
+        .then(onSuccessfulUpdate, onFailedUpdate)
+    );
+
+    useEffect(() => {
+        PublicAgent.get('/api/two-factor-code/status').then(
+            (response) => {
+                var { method } = response.data.data;
+                // NOTE: no method means that 2fa is not required (anymore)
+                return method ? setMethod(method) : refreshAuth();
+            },
+            onFailedUpdate
+        );
+    }, []);
+
+    if (!method) {
+        return <PublicLayout />;
+    }
+    if (method === 'authenticator-setup') {
+        return <SetupDuringSignIn { ...ps } onFinished={ refreshAuth } />;
+    }
+    return <TwoFactorCodeInput { ...ps } method={ method } />;
+}
+
+const SetupDuringSignIn = (ps) => {
+    var { onFinished, onSuccessfulUpdate, onFailedUpdate } = ps;
+    var [{ translate }] = useI18N();
+
+    var back = useWriteRequest((agent) => (
+        agent.post('/api/sign-out')
+    ), { onSuccessfulUpdate, onFailedUpdate });
+
+    return (
+        <PublicLayout>
+            <header><b>
+                { translate('Two-Factor-Authentication Required') }
+            </b></header>
+            <p>{ translate('You need to set up an authenticator app to sign in.') }</p>
+            <AuthenticatorSetup
+                axios={ PublicAgent }
+                onFinished={ onFinished }
+            />
+            <div className='pt-3 mt-3 border-top'>
+                <AsyncButton { ...back.passthrough }>
+                    { translate('Back') }
+                </AsyncButton>
+            </div>
+        </PublicLayout>
+    );
+}
+
+export default TwoFactor;

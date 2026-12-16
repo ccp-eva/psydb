@@ -29,6 +29,7 @@
     "react-router-dom": "~5.2.0",
     "is-what": "~3.14.1",
     "formik": "~2.4.5",
+    "qrcode.react": "~4.2.0",
     "jsonpointer": "~5.0.1",
     "js-base64": "~3.7.5",
     "@cdxoo/inline-string": "~1.0.0",

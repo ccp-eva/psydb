@@ -91,7 +91,7 @@ var Driver = (options) => {
     // FIXME:
 
     driver.signIn = ({ email, password }) => (
-        writeRequest({ agent, url: '/sign-in', message: {
+        writeRequest({ agent, url: '/sign-in', payload: {
             email, password
         }})
     )

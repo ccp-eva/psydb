@@ -1,12 +1,9 @@
 import React from 'react';
 import { only } from '@mpieva/psydb-core-utils';
 
-import {
-    TwoFactorAuthCodeMismatch,
-    checkIfAnyTwoFactorStatusCode
-} from './two-factor-status-helper';
+import { checkIfAnyTwoFactorStatusCode } from './two-factor-status-helper';
 
-import TwoFactorCodeInput from './two-factor-code-input';
+import TwoFactor from './two-factor';
 import SignIn from './sign-in';
 
 const PublicLanding = (ps) => {
@@ -21,7 +18,7 @@ const PublicLanding = (ps) => {
 
     return (
         checkIfAnyTwoFactorStatusCode(authResponseStatus)
-        ? <TwoFactorCodeInput { ...pass } />
+        ? <TwoFactor { ...pass } />
         : <SignIn { ...pass } />
     )
 }

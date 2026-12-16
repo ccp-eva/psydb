@@ -4,7 +4,7 @@ var debug = require('debug')('psydb:api:endpoints:public:initUI');
 var { only } = require('@mpieva/psydb-core-utils');
 var { getSystemTimezone } = require('@mpieva/psydb-timezone-helpers');
 var { Permissions } = require('@mpieva/psydb-common-lib');
-var { ApiError, ResponseBody } = require('@mpieva/psydb-api-lib');
+var { ApiError, ResponseBody, twoFactorAuth } = require('@mpieva/psydb-api-lib');
 var { performSelfAuth } = require('@mpieva/psydb-api-self-auth');
 
 var publicInitUI = async (context, next) => {
@@ -28,15 +28,9 @@ var publicInitUI = async (context, next) => {
         }
     }
    
-    // FIXME: not sure if required: 
-    if (self && self.requires2FACode) {
-        authStatusCode = 803;
-    }
-
     var config = only({ from: apiConfig, pointers: [
         '/i18n',
         '/enabledLabMethods',
-        '/twoFactorAuth',
         '/branding',
         '/disableLogoOverlay',
 
@@ -66,6 +60,12 @@ var publicInitUI = async (context, next) => {
         '/dev_enableStudyRoadmap',
         '/dev_enableExtendedExperimentSearch',
     ]});
+
+    var enabledMethods = twoFactorAuth.getEnabledMethods(apiConfig);
+    config.twoFactorAuth = {
+        email: { isEnabled: enabledMethods.email },
+        authenticator: { isEnabled: enabledMethods.authenticator },
+    };
 
     config.serverZimezone = getSystemTimezone();
 

@@ -15,10 +15,14 @@ import {
 import { DefaultForm, Fields } from '@mpieva/psydb-ui-lib';
 
 import PublicLayout from './public-layout';
+import {
+    TwoFactorAuthCodeMismatch,
+    TwoFactorAuthTooManyAttempts,
+} from './two-factor-status-helper';
 
 const TwoFactorCodeInput = (ps) => {
     var {
-        onSignedIn, onSignedOut, isMismatch = false,
+        method,
         authResponseStatus,
         onSuccessfulUpdate, onFailedUpdate,
     } = ps;
@@ -38,7 +42,12 @@ const TwoFactorCodeInput = (ps) => {
         return agent.post('/api/sign-out', formData)
     }, { ...triggerBag });
 
-    var hasError = (authResponseStatus === 803);
+    var error = {
+        [TwoFactorAuthCodeMismatch]: 'Invalid Code!',
+        [TwoFactorAuthTooManyAttempts]: (
+            'Too many attempts! Please try again in 15 minutes.'
+        ),
+    }[authResponseStatus];
     var initialValues = {
         twoFactorCode: '',
     }
@@ -46,12 +55,14 @@ const TwoFactorCodeInput = (ps) => {
     var renderedFooter = (
         <>
             <SmallFormFooter>
-                <div className='pb-2'>
-                    <TwoFactorCodeResender />
-                </div>
-                { hasError && (
+                { method === 'email' && (
+                    <div className='pb-2'>
+                        <TwoFactorCodeResender />
+                    </div>
+                )}
+                { error && (
                     <b className='text-danger'>
-                        { translate('Invalid Code!') }
+                        { translate(error) }
                     </b>
                 )}
             </SmallFormFooter>
@@ -77,7 +88,7 @@ const TwoFactorCodeInput = (ps) => {
             >
                 {(formikProps) => (
                     <>
-                        <InfoText />
+                        <InfoText method={ method } />
                         
                         <Fields.SaneString
                             label={ translate('Code') }
@@ -93,17 +104,24 @@ const TwoFactorCodeInput = (ps) => {
     )
 }
 
-const InfoText = () => {
+const InfoText = ({ method }) => {
     var [{ translate }] = useI18N(); 
     return (
         <>
             <header><b>
                 { translate('Two-Factor-Authentication Required') }
             </b></header>
-            <p>{ translate(inlineText`
-                You should have received an e-mail containing a code,
-                please enter it here.
-            `) }</p>
+            <p>{ translate(
+                method === 'authenticator'
+                ? inlineText`
+                    Please enter the code from your authenticator app
+                    or one of your recovery codes.
+                `
+                : inlineText`
+                    You should have received an e-mail containing a code,
+                    please enter it here.
+                `
+            ) }</p>
         </>
     )
 }

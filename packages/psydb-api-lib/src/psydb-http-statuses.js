@@ -12,6 +12,7 @@ var extraStatuses = {
     // FIXME: not sure about this
     '801': 'Two Factor Auth Code Required',
     '803': 'Two Factor Auth Code Mismatch',
+    '804': 'Two Factor Auth Too Many Attempts',
 }
 
 var getStatus = (code) => (

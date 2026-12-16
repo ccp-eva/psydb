@@ -30,6 +30,7 @@ module.exports = {
     statistics: require('./statistics'),
     audit: require('./audit'),
     twoFactorCode: require('./two-factor-code'),
+    twoFactorAuthenticator: require('./two-factor-authenticator'),
 
     // XXX
     temp_fixesChecker: require('./temp_fixesChecker'),

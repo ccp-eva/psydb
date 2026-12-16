@@ -1,10 +1,13 @@
 'use strict';
 var debug = require('debug')('psydb:api-lib:two-factor-auth');
+var crypto = require('crypto');
 var nodemailer = require('nodemailer');
 
 var { range } = require('@mpieva/psydb-core-utils');
 var config = require('@mpieva/psydb-api-config');
 var withRetracedErrors = require('../with-retraced-errors');
+
+var CODE_LIFETIME_MS = 10 * 60 * 1000;
 
 var generateAndSendCode = async (bag) => {
     var { db, personnelId, recipientEmail } = bag;
@@ -15,7 +18,11 @@ var generateAndSendCode = async (bag) => {
     await withRetracedErrors(
         db.collection('twoFactorAuthCodes').updateOne(
             { personnelId },
-            { $set: { personnelId, code }},
+            { $set: {
+                personnelId,
+                code,
+                expiresAt: new Date(Date.now() + CODE_LIFETIME_MS)
+            }},
             { upsert:  true }
         )
     );
@@ -41,15 +48,6 @@ var generateAndSendCode = async (bag) => {
     }
 }
 
-var getRandomIntInclusive = (min, max) => {
-    const minCeiled = Math.ceil(min);
-    const maxFloored = Math.floor(max);
-    // The maximum is inclusive and the minimum is inclusive
-    return Math.floor(
-        Math.random() * (maxFloored - minCeiled + 1) + minCeiled
-    );
-}
-
-var R10 = () => getRandomIntInclusive(0,9);
+var R10 = () => crypto.randomInt(0, 10);
 
 module.exports = generateAndSendCode;

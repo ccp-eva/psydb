@@ -1,16 +1,20 @@
 'use strict';
 var debug = require('debug')('psydb:api-self-auth:performSelfAuth');
-var { ApiError, Self, withRetracedErrors } = require('@mpieva/psydb-api-lib');
+var { ApiError, Self, twoFactorAuth } = require('@mpieva/psydb-api-lib');
 var maybeHandleApiKeyAuth = require('./maybe-handle-api-key-auth');
 
 var performSelfAuth = async (bag) => {
     var { db, session, apiConfig, enableApiKeyAuth, request, ip } = bag;
     var { personnelId, hasFinishedTwoFactorAuth } = session;
 
-    if (enableApiKeyAuth) {
-        personnelId ||= await maybeHandleApiKeyAuth({
+    var verifiedApiKey = undefined;
+    if (!personnelId && enableApiKeyAuth) {
+        personnelId = await maybeHandleApiKeyAuth({
             db, request, ip, apiConfig
         });
+        if (personnelId) {
+            verifiedApiKey = request.query.apiKey;
+        }
     }
 
     if (!personnelId) {
@@ -18,30 +22,23 @@ var performSelfAuth = async (bag) => {
         throw new ApiError(401); // TODO
     }
 
-    var { apiKey } = request.query;
-
     // FIXME: maybe pass personnelId w/o query and
     // query db in self itself
     var self = await Self({
         db,
         query: { _id: personnelId },
-        apiKey,
+        apiKey: verifiedApiKey,
         // see FIXME in self
         /*projection: {
             'scientific.state': true,
             'gdpr.state': true
         }*/
-        enableTwoFactorAuth: (
-            apiConfig.twoFactorAuth?.isEnabled
-        ),
-        hasFinishedTwoFactorAuth
     });
 
     var {
         record,
         researchGroupIds,
         hasRootAccess,
-        twoFactorCodeStatus,
     } = self;
 
     if (!record) {
@@ -54,22 +51,14 @@ var performSelfAuth = async (bag) => {
         throw new ApiError(401); // TODO: 401
     }
 
-    if (twoFactorCodeStatus) {
-        var { exists, matches } = twoFactorCodeStatus;
-        if (exists) {
-            if (matches === true) {
-                session.hasFinishedTwoFactorAuth = true;
-            }
-            else if (matches === false) {
-                debug('2FA code mismatch');
-                throw new ApiError(803); // TODO
-            }
-            else {
-                debug('2FA code input required');
-                throw new ApiError(801); // TODO
-            }
+    // NOTE: api keys are not subject to 2fa; only skip it when the key was
+    // actually verified, not when there just is one in the query
+    if (!verifiedApiKey && !hasFinishedTwoFactorAuth) {
+        var enabledMethods = twoFactorAuth.getEnabledMethods(apiConfig);
+        if (enabledMethods.email || enabledMethods.authenticator) {
+            debug('2FA is not finished');
+            throw new ApiError(801);
         }
-
     }
 
     // TODO: we need to store passwords in another collection

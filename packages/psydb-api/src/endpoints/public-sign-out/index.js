@@ -5,8 +5,10 @@ var {
 
 var signOut = async (context, next) => {
     var { db, session } = context;
-    if (session) {
-        var { personnelId } = session;
+    var { personnelId, hasFinishedTwoFactorAuth } = session || {};
+    // NOTE: when finished the code was already used; a code that exists
+    // then belongs to another session that is just signing in
+    if (personnelId && !hasFinishedTwoFactorAuth) {
         await twoFactorAuth.removeCode({ db, personnelId });
     }
     
