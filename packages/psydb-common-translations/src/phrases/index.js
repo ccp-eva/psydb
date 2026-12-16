@@ -1713,7 +1713,7 @@ module.exports = [
     },
     {
         en: 'You should have received an e-mail containing a code, please enter it here.',
-        de: 'Sie sollten eine E-Mail mit einem Code erhalten haben, bitte geben Sie diesen hier ein.'
+        de: 'Es wurde eine E-Mail mit einem Code versendet, bitte diesen hier eingeben.'
     },
     {
         en: 'Back',
@@ -1737,7 +1737,7 @@ module.exports = [
     },
     {
         en: 'A new code was send to your e-mail. Please also check the junk folder.',
-        de: 'Ein neuer Code wurde an Ihre E-Mail versendet. Bitte prüfen Sie auch den Spam-Ordner.'
+        de: 'Ein neuer Code wurde per E-Mail versendet. Bitte auch den Spam-Ordner prüfen.'
     },
 
     {
@@ -1942,27 +1942,27 @@ module.exports = [
     },
     {
         en: 'Scan this QR code with your authenticator app, then enter the code shown in the app.',
-        de: 'Scannen Sie diesen QR-Code mit Ihrer Authenticator-App und geben Sie dann den in der App angezeigten Code ein.'
+        de: 'Bitte diesen QR-Code mit der Authenticator-App scannen und dann den in der App angezeigten Code eingeben.'
     },
     {
         en: 'Or enter this key manually:',
-        de: 'Oder geben Sie diesen Schlüssel manuell ein:'
+        de: 'Oder diesen Schlüssel manuell eingeben:'
     },
     {
         en: 'Please enter the code from your authenticator app or one of your recovery codes.',
-        de: 'Bitte geben Sie den Code aus Ihrer Authenticator-App oder einen Ihrer Wiederherstellungscodes ein.'
+        de: 'Bitte den Code aus der Authenticator-App oder einen Wiederherstellungscode eingeben.'
     },
     {
         en: 'You need to set up an authenticator app to sign in.',
-        de: 'Sie müssen eine Authenticator-App einrichten, um sich anzumelden.'
+        de: 'Bitte Authenticator-App einrichten um fortzufahren'
     },
     {
         en: 'Too many attempts! Please try again in 15 minutes.',
-        de: 'Zu viele Versuche! Bitte versuchen Sie es in 15 Minuten erneut.'
+        de: 'Zu viele Versuche! Bitte in 15 Minuten erneut versuchen.'
     },
     {
         en: 'Something went wrong. Please try again.',
-        de: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.'
+        de: 'Etwas ist schiefgelaufen. Bitte erneut versuchen.'
     },
     {
         en: 'Authenticator is set up!',
@@ -1978,15 +1978,15 @@ module.exports = [
     },
     {
         en: 'Keep these codes in a safe place. Each of them works once if you lose access to your authenticator. They are not shown again.',
-        de: 'Bewahren Sie diese Codes sicher auf. Jeder davon funktioniert einmal, falls Sie den Zugriff auf Ihren Authenticator verlieren. Sie werden nicht erneut angezeigt.'
+        de: 'Diese Codes bitte sicher aufbewahren. Jeder Code funktioniert einmal, falls der Zugriff auf den Authenticator verloren geht. Die Codes werden nicht erneut angezeigt.'
     },
     {
         en: 'I have saved the codes',
-        de: 'Ich habe die Codes gespeichert'
+        de: 'Codes wurden gespeichert'
     },
     {
         en: 'You have not set up an authenticator app yet. Once set up, you use its codes to sign in.',
-        de: 'Sie haben noch keine Authenticator-App eingerichtet. Nach der Einrichtung melden Sie sich mit deren Codes an.'
+        de: 'Es ist noch keine Authenticator-App eingerichtet. Nach der Einrichtung werden deren Codes für die Anmeldung verwendet.'
     },
     {
         en: 'Set Up Authenticator',
@@ -2002,11 +2002,11 @@ module.exports = [
     },
     {
         en: 'After removing the authenticator you will receive codes via e-mail again.',
-        de: 'Nach dem Entfernen des Authenticators erhalten Sie wieder Codes per E-Mail.'
+        de: 'Nach dem Entfernen des Authenticators werden Codes wieder per E-Mail versendet.'
     },
     {
         en: 'After removing the authenticator you have to set up a new one on your next sign-in.',
-        de: 'Nach dem Entfernen des Authenticators müssen Sie bei der nächsten Anmeldung einen neuen einrichten.'
+        de: 'Nach dem Entfernen des Authenticators muss bei der nächsten Anmeldung ein neuer eingerichtet werden.'
     },
     {
         en: 'Reset Authenticator',

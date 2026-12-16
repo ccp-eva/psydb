@@ -8,7 +8,10 @@ import { DefaultForm, Fields } from './formik';
 // used in account functions as well as during sign-in, where there is
 // only the public agent; therefore the axios instance is passed in
 export const AuthenticatorSetup = (ps) => {
-    var { axios, requirePassword = false, onFinished } = ps;
+    var {
+        axios, requirePassword = false, onFinished,
+        renderedBackButton,
+    } = ps;
 
     var [{ translate }] = useI18N();
     var [ setupData, setSetupData ] = useState();
@@ -59,6 +62,7 @@ export const AuthenticatorSetup = (ps) => {
                         buttonLabel={ translate('Next') }
                     />
                 )}
+                { renderedBackButton }
             </>
         );
     }
@@ -89,12 +93,15 @@ export const AuthenticatorSetup = (ps) => {
                             dataXPath='$.code'
                             required
                         />
-                        <AsyncButton
-                            type='submit'
-                            isTransmitting={ formikProps.isSubmitting }
-                        >
-                            { translate('Confirm') }
-                        </AsyncButton>
+                        <div className='d-flex justify-content-between'>
+                            { renderedBackButton }
+                            <AsyncButton
+                                type='submit'
+                                isTransmitting={ formikProps.isSubmitting }
+                            >
+                                { translate('Confirm') }
+                            </AsyncButton>
+                        </div>
                     </>
                 )}
             </DefaultForm>

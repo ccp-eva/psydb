@@ -54,12 +54,12 @@ const SetupDuringSignIn = (ps) => {
             <AuthenticatorSetup
                 axios={ PublicAgent }
                 onFinished={ onFinished }
+                renderedBackButton={(
+                    <AsyncButton { ...back.passthrough } variant='secondary'>
+                        { translate('Back') }
+                    </AsyncButton>
+                )}
             />
-            <div className='pt-3 mt-3 border-top'>
-                <AsyncButton { ...back.passthrough }>
-                    { translate('Back') }
-                </AsyncButton>
-            </div>
         </PublicLayout>
     );
 }

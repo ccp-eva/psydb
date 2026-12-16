@@ -71,7 +71,7 @@ const TwoFactorCodeInput = (ps) => {
                 <AsyncButton type='submit' { ...match.passthrough }>
                     { translate('Next') }
                 </AsyncButton>
-                <AsyncButton { ...back.passthrough }>
+                <AsyncButton { ...back.passthrough } variant='secondary'>
                     { translate('Back') }
                 </AsyncButton>
             </SmallFormFooter>
