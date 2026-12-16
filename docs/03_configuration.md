@@ -136,8 +136,9 @@ passwords of other staff members. Verify who is asking before doing so: when the
 authenticator is the only method, whoever signs in next with the password can
 set up a new one.
 
-> The older form `twoFactorAuth: { isEnabled: true }` still works and means
-> `email: { isEnabled: true }`.
+Resetting an authenticator also signs the user out everywhere. When users remove
+or replace their own authenticator, all their other sessions end. API keys are
+not affected.
 
 ### Internationalization (`i18n`)
 

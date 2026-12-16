@@ -59,6 +59,15 @@ var performSelfAuth = async (bag) => {
         throw new ApiError(401);
     }
 
+    // NOTE: happens when the authenticator was reset, removed or replaced
+    if (
+        !verifiedApiKey
+        && await twoFactorAuth.isSessionRevoked({ db, session })
+    ) {
+        debug('session was revoked');
+        throw new ApiError(401);
+    }
+
     // NOTE: api keys are not subject to 2fa; only skip it when the key was
     // actually verified, not when there just is one in the query
     if (!verifiedApiKey && !hasFinishedTwoFactorAuth) {

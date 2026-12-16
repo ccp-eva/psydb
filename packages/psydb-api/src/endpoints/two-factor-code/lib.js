@@ -28,6 +28,10 @@ var fetchSelfFromSession = async (context) => {
         debug('user is not allowed to log in');
         throw new ApiError(401);
     }
+    if (await twoFactorAuth.isSessionRevoked({ db, session })) {
+        debug('session was revoked');
+        throw new ApiError(401);
+    }
 
     return self;
 }

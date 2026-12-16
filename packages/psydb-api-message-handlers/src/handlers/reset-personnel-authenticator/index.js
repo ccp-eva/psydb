@@ -2,7 +2,8 @@
 var { ApiError, twoFactorAuth } = require('@mpieva/psydb-api-lib');
 var { SimpleHandler } = require('../../lib');
 
-// for staff members who lost their authenticator and recovery codes
+// for staff members who lost their authenticator and recovery codes;
+// also ends all of their sessions in case it was stolen
 var handler = SimpleHandler({
     messageType: 'reset-personnel-authenticator',
     createSchema: require('./schema'),
@@ -31,9 +32,12 @@ handler.checkAllowedAndPlausible = async (context) => {
 
 handler.triggerSystemEvents = async (context) => {
     var { db, message } = context;
-    await twoFactorAuth.authenticator.remove({
-        db, personnelId: message.payload.id
-    });
+    var { id: personnelId } = message.payload;
+
+    await twoFactorAuth.authenticator.remove({ db, personnelId });
+    // NOTE: must happen afterwards, so that nobody can sign in
+    // with the old authenticator in between
+    await twoFactorAuth.revokeSessions({ db, personnelId });
 }
 
 module.exports = handler;

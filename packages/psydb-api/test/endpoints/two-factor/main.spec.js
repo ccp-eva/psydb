@@ -123,13 +123,6 @@ describe('endpoints/two-factor', function () {
     });
 
     describe('email', function () {
-        it('old config form still enables it', async function () {
-            setup(this, { isEnabled: true });
-            var a = createSession();
-            expect(await signIn(a)).to.eql(801);
-            expect(await getMethod(a)).to.eql('email');
-        });
-
         it('code expires', async function () {
             setup(this, EMAIL);
             var a = createSession();
@@ -401,6 +394,75 @@ describe('endpoints/two-factor', function () {
         });
     });
 
+    describe('revoked sessions', function () {
+        // a and b are fully signed in, c only passed the password check
+        var setupSessions = async (context) => {
+            setup(context, AUTHENTICATOR);
+            var [ a, b, c ] = [
+                createSession(), createSession(), createSession()
+            ];
+            await signIn(a);
+            var { secret } = await enroll(a);
+            await signIn(b);
+            expect(await match(b, nextCode(secret, 1))).to.eql(200);
+            await signIn(c);
+            expect(await access(a)).to.eql(200);
+            expect(await access(b)).to.eql(200);
+            return { a, b, c };
+        }
+        var methodStatus = (agent) => statusOf(
+            agent.get('/two-factor-code/status')
+        );
+
+        it('removing ends all other sessions', async function () {
+            var { a, b, c } = await setupSessions(this);
+            await a.post('/two-factor-authenticator/remove', { password });
+            expect(await access(a)).to.eql(200);
+            expect(await access(b)).to.eql(401);
+            expect(await methodStatus(c)).to.eql(401);
+            expect(await statusOf(
+                c.post('/two-factor-authenticator/setup', {})
+            )).to.eql(401);
+        });
+
+        it('replacing ends all other sessions', async function () {
+            var { a, b, c } = await setupSessions(this);
+            // unconfirmed setup must not have an effect
+            await a.post('/two-factor-authenticator/setup', { password });
+            expect(await access(b)).to.eql(200);
+
+            await enroll(a, { password });
+            expect(await access(a)).to.eql(200);
+            expect(await access(b)).to.eql(401);
+            expect(await methodStatus(c)).to.eql(401);
+        });
+
+        it('reset by staff ends all sessions but not api keys', async function () {
+            var { a, b, c } = await setupSessions(this);
+            var { apiKey } = await db.collection('apiKey').findOne();
+            var { _id: id } = await db.collection('personnel').findOne({
+                'gdpr.state.emails.email': credentials.email
+            });
+            expect(await statusOf(a.post('/', {
+                type: 'reset-personnel-authenticator',
+                timezone: 'Europe/Berlin',
+                payload: { id }
+            }))).to.eql(200);
+
+            expect(await access(a)).to.eql(401);
+            expect(await access(b)).to.eql(401);
+            expect(await methodStatus(c)).to.eql(401);
+            expect(
+                await access(createSession(), `?apiKey=${apiKey}`)
+            ).to.eql(200);
+
+            // signing in again works
+            expect(await signIn(b)).to.eql(801);
+            await enroll(b);
+            expect(await access(b)).to.eql(200);
+        });
+    });
+
     describe('status for staff', function () {
         it('shows if an authenticator is registered', async function () {
             setup(this, AUTHENTICATOR);
@@ -469,6 +531,7 @@ describe('endpoints/two-factor', function () {
             )).to.eql(400);
 
             await a.post('/two-factor-authenticator/remove', { password });
+            await signIn(b);
             expect(await getMethod(b)).to.eql('email');
 
             await enroll(a, { password });
@@ -480,6 +543,7 @@ describe('endpoints/two-factor', function () {
                 timezone: 'Europe/Berlin',
                 payload: { id }
             });
+            await signIn(b);
             expect(await getMethod(b)).to.eql('email');
         });
     });

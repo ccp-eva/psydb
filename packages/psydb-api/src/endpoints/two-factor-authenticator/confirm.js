@@ -18,6 +18,9 @@ var confirm = async (context, next) => {
 
     await reserveAttemptOrThrow({ db, personnelId });
 
+    var isReplacement = await twoFactorAuth.authenticator.isEnrolled({
+        db, personnelId
+    });
     var recoveryCodes = await twoFactorAuth.authenticator.confirmSetup({
         db, apiConfig, personnelId,
         inputCode: request.body.code,
@@ -25,6 +28,13 @@ var confirm = async (context, next) => {
     });
     if (!recoveryCodes) {
         throw new ApiError(803);
+    }
+
+    // NOTE: the old authenticator might be in the wrong hands
+    if (isReplacement) {
+        await twoFactorAuth.revokeSessions({
+            db, personnelId, keepSession: session
+        });
     }
 
     await twoFactorAuth.clearAttempts({ db, personnelId });
