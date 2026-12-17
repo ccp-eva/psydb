@@ -1,0 +1,91 @@
+UPGRADE CHEAT SHEET
+Ubuntu 20.04 -> 22.04 | MongoDB 4.4 -> 6.0 | Node 18 -> 22 | Rush monorepo
+==========================================================================
+
+WARNINGS
+- Ubuntu 22.04 standard support ends April 2027. After that you need
+  Ubuntu Pro (free for up to 5 machines) or an upgrade to 24.04.
+- MongoDB 6.0 reached end of life in July 2025 (no more security fixes).
+- MongoDB 5.0 and later need a CPU with AVX:  grep -o avx /proc/cpuinfo | head -1
+- You can't downgrade MongoDB after raising the FCV, and you can't
+  downgrade Ubuntu at all. Rollback = snapshot + mongodump.
+
+ORDER:  0 backup -> 1 MongoDB (on 20.04) -> 2 Node -> 3 Ubuntu -> 4 Rush -> 5 verify
+
+
+0. BACKUPS
+----------
+mongodump --out ~/backup-$(date +%F)
+sudo tar czf ~/etc-backup.tgz /etc
+# take a VM snapshot too, if you can
+
+
+1. MONGODB 4.4 -> 5.0 -> 6.0  (still on Ubuntu 20.04)
+-----------------------------------------------------
+Run once with V=5.0, then once with V=6.0:
+
+V=5.0
+curl -fsSL https://www.mongodb.org/static/pgp/server-$V.asc | sudo gpg --dearmor -o /usr/share/keyrings/mongodb-$V.gpg
+echo "deb [signed-by=/usr/share/keyrings/mongodb-$V.gpg] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/$V multiverse" \
+  | sudo tee /etc/apt/sources.list.d/mongodb-org.list
+sudo apt update && sudo apt install -y mongodb-org
+sudo systemctl restart mongod
+
+When each version is running and healthy, raise the FCV:
+  5.0 (legacy shell: mongo):  db.adminCommand({ setFeatureCompatibilityVersion: "5.0" })
+  6.0 (use mongosh):          db.adminCommand({ setFeatureCompatibilityVersion: "6.0" })
+  check:                      db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })
+
+Replica set: upgrade the secondaries first, then rs.stepDown() on the
+primary and upgrade it.
+
+
+2. NODE 18 -> 22
+----------------
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+node -v
+
+Update the MongoDB driver / mongoose to a recent version (needed for MongoDB 6).
+
+
+3. UBUNTU 20.04 -> 22.04
+------------------------
+sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y
+sudo reboot
+sudo do-release-upgrade            # run it in tmux/screen if you're on SSH
+
+After the upgrade (third-party repos get disabled):
+# Mongo: switch to jammy builds (focal builds need libssl1.1, which 22.04 doesn't have)
+sudo sed -i 's/focal/jammy/' /etc/apt/sources.list.d/mongodb-org.list
+sudo apt update && sudo apt install --reinstall -y mongodb-org
+sudo systemctl restart mongod
+# Node: re-enable NodeSource
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+
+
+4. RUSH MONOREPO (after Node 22 is installed)
+---------------------------------------------
+Check rush.json first:
+- nodeSupportedVersionRange: must include Node 22, e.g. during the transition
+    ">=18.20.0 <19.0.0 || >=22.11.0 <23.0.0"
+- rushVersion: move to a recent 5.x
+- pnpmVersion: 8 or newer (pnpm 6/7 can break on Node 22)
+
+rush purge            # deletes common/temp and the project node_modules links
+# rush purge --unsafe # also wipes ~/.rush; only use if Rush itself misbehaves
+rush install          # or `rush update` if you changed versions / pnpmVersion
+rush rebuild          # full clean build
+
+Also update .nvmrc, the "engines" fields in package.json, CI images
+and Dockerfiles to Node 22.
+
+
+5. VERIFY
+---------
+lsb_release -a; node -v; mongod --version
+sudo systemctl status mongod
+mongosh --eval 'db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })'
+journalctl -u mongod;  /var/log/mongodb/mongod.log
+# smoke-test the app
