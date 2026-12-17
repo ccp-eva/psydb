@@ -5,7 +5,11 @@ var bcrypt = require('bcryptjs');
 var config = require('@mpieva/psydb-api-config');
 var { ApiError, sessions } = require('@mpieva/psydb-api-lib');
 
-var { SimpleHandler, isProtectedRootAccount } = require('../../lib');
+var {
+    SimpleHandler,
+    isProtectedRootAccount,
+    assertPasswordStrength,
+} = require('../../lib');
 
 var messageType = require('./message-type');
 var createSchema = require('./create-schema');
@@ -35,6 +39,21 @@ handler.checkAllowedAndPlausible = async ({
 
     if (isProtectedRootAccount({ record: personnelRecord, permissions })) {
         throw new ApiError(403);
+    }
+
+    var { method, password } = message.payload;
+    if (method === 'manual') {
+        var shadow = await (
+            db.collection('personnelShadow')
+            .findOne({ _id: personnelRecord._id }, { projection: {
+                'passwordHash': true,
+            }})
+        );
+        assertPasswordStrength({
+            password,
+            personnelRecord,
+            currentPasswordHash: shadow?.passwordHash,
+        });
     }
 };
 

@@ -92,3 +92,6 @@ export {
 
 export * from './default-record-remover-success-info';
 export * from './authenticator-setup';
+
+export { PasswordStrengthMeter } from './password-strength-meter';
+export * from './password-policy-messages';

@@ -64,7 +64,11 @@
     "date-fns": "~2.30.0",
     "camelcase": "~6.3.0",
     "sift": "~16.0.1",
-    "react-dropzone": "~3.13.4"
+    "react-dropzone": "~3.13.4",
+    "@zxcvbn-ts/core": "~4.3.0",
+    "@zxcvbn-ts/language-common": "~4.2.0",
+    "@zxcvbn-ts/language-de": "~4.1.2",
+    "@zxcvbn-ts/language-en": "~4.1.2"
   },
   "config": {
     "mongodbMemoryServer": {

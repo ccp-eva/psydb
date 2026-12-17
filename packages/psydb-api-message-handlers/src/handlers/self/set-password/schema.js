@@ -1,7 +1,7 @@
 'use strict';
 var {
     ExactObject,
-    ForeignId,
+    Password,
 } = require('@mpieva/psydb-schema-fields');
 
 var { Message } = require('@mpieva/psydb-schema-helpers');
@@ -11,11 +11,9 @@ var createSchema = ({ messageType } = {}) => {
         type: messageType,
         payload: ExactObject({
             properties: {
-                currentPassword: { type: 'string' },
-                newPassword: {
-                    type: 'string',
-                    minLength: 8
-                }
+                currentPassword: Password(),
+                // NOTE: length etc. is checked by assertPasswordStrength()
+                newPassword: Password(),
             },
             required: [
                 'currentPassword',

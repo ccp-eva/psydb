@@ -31,7 +31,11 @@
     "escape-string-regexp": "~4.0.0",
     "querystring-es3": "~0.2.1",
     "extend": "~3.0.2",
-    "url": "~0.11.4"
+    "url": "~0.11.4",
+    "@zxcvbn-ts/core": "~4.3.0",
+    "@zxcvbn-ts/language-common": "~4.2.0",
+    "@zxcvbn-ts/language-de": "~4.1.2",
+    "@zxcvbn-ts/language-en": "~4.1.2"
   },
   "devDependencies": {
     "jest": "~29.7.0",

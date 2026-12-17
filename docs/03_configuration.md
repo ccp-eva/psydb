@@ -139,6 +139,22 @@ Resetting an authenticator also signs the user out everywhere. When users remove
 or replace their own authenticator, all their other sessions end. API keys are
 not affected.
 
+### Password Policy (`passwordPolicy`)
+
+```js
+passwordPolicy: {
+    minScore: 3,
+},
+```
+
+- **minScore**: Minimum strength score (0-4) a new password needs, as
+  estimated by [zxcvbn](https://github.com/zxcvbn-ts/zxcvbn) (default: `3`,
+  "safely unguessable"). Applies when users change their own password and when
+  staff set a password manually.
+
+Passwords must also be at most 72 bytes long (bcrypt ignores everything after
+that) and differ from the current password.
+
 ### Internationalization (`i18n`)
 
 ```js
@@ -191,8 +207,12 @@ dev_enableForeignIdRefLinkInForms: false,
 dev_enableDangerousCRTFieldOps: false,
 dev_enableCSVSubjectImport: false,
 dev_enableCSVParticipationImport: false,
+dangerously_disablePasswordStrengthCheck: false,
 ```
 
 - **dev_enableDangerousCRTFieldOps**: Enables changing committed CRT field settings (use with caution).
 - **dev_enableCSVSubjectImport**: Enables importing subject data from CSV files.
 - **dev_enableCSVParticipationImport**: Enables importing participation data from CSV files.
+- **dangerously_disablePasswordStrengthCheck**: Skips the strength score and
+  "same as current password" checks, e.g. to use simple passwords on a local
+  development setup. Never enable this in production.

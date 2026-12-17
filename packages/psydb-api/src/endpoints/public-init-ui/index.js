@@ -33,6 +33,8 @@ var publicInitUI = async (context, next) => {
         '/enabledLabMethods',
         '/branding',
         '/disableLogoOverlay',
+        '/passwordPolicy',
+        '/dangerously_disablePasswordStrengthCheck',
 
         '/sideNav',
 

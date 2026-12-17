@@ -3,7 +3,10 @@ var debug = require('debug')('psydb:api:message-handlers');
 
 var bcrypt = require('bcryptjs');
 var { ApiError, sessions } = require('@mpieva/psydb-api-lib');
-var { SimpleHandler, PutMaker } = require('../../../lib/');
+var {
+    SimpleHandler,
+    assertPasswordStrength,
+} = require('../../../lib/');
 
 var createSchema = require('./schema');
 
@@ -20,7 +23,7 @@ handler.checkAllowedAndPlausible = async (context) => {
         cache,
     } = context;
 
-    var { currentPassword } = message.payload;
+    var { currentPassword, newPassword } = message.payload;
 
     var shadow = await (
         db.collection('personnelShadow')
@@ -36,6 +39,21 @@ handler.checkAllowedAndPlausible = async (context) => {
     else {
         throw new ApiError(400, 'PasswordMismatch');
     }
+
+    var personnelRecord = await (
+        db.collection('personnel')
+        .findOne({ _id: personnelId }, { projection: {
+            'gdpr.state.firstname': true,
+            'gdpr.state.lastname': true,
+            'gdpr.state.emails': true,
+        }})
+    );
+
+    assertPasswordStrength({
+        password: newPassword,
+        personnelRecord,
+        currentPasswordHash: passwordHash,
+    });
 }
 
 handler.triggerSystemEvents = async (context) => {

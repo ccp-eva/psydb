@@ -9,6 +9,7 @@ module.exports = {
     RemoveMaker: require('./remove-maker'),
 
     isProtectedRootAccount: require('./is-protected-root-account'),
+    assertPasswordStrength: require('./assert-password-strength'),
     checkForeignIdsExist: require('./check-foreign-ids-exist'),
     checkCRTFieldPointers: require('./check-crt-field-pointers'),
     createEventMessagesFromProps: (

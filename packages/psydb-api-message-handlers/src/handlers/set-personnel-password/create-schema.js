@@ -5,6 +5,7 @@ var {
     EventId,
     StringConst,
     DefaultBool,
+    Password,
 } = require('@mpieva/psydb-schema-fields');
 
 var MessageSchema = require('@mpieva/psydb-schema-helpers').Message,
@@ -27,10 +28,8 @@ var createSchema = ({ recordSchemas, message }) => {
                     id: Id(),
                     lastKnownEventId: EventId(),
                     method: StringConst({ value: 'manual' }),
-                    password: {
-                        type: 'string',
-                        minLength: 8
-                    },
+                    // NOTE: length etc. is checked by assertPasswordStrength()
+                    password: Password(),
                     sendMail: DefaultBool()
                 },
                 required: [

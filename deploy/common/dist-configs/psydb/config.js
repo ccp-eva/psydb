@@ -92,4 +92,5 @@ module.exports = {
     dev_enableDangerousCRTFieldOps: false,
     dev_enableCSVSubjectImport: false,
     dev_enableCSVParticipationImport: false,
+    dangerously_disablePasswordStrengthCheck: false,
 }

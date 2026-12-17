@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useHistory } from 'react-router';
 import { SelfContext, useI18N } from '@mpieva/psydb-ui-contexts';
 import { useSend } from '@mpieva/psydb-ui-hooks';
 import { WithDefaultModal, Button, Alert } from '@mpieva/psydb-ui-layout';
-import { DefaultForm, Fields } from '@mpieva/psydb-ui-lib';
+import {
+    DefaultForm,
+    Fields,
+    PasswordStrengthMeter,
+    translatePasswordPolicyError,
+    getWeakPasswordErrors,
+} from '@mpieva/psydb-ui-lib';
 
 export const ChangePasswordModal = WithDefaultModal({
     title: 'Change Password',
@@ -39,7 +45,15 @@ export const ChangePasswordModal = WithDefaultModal({
                 currentPassword,
                 newPassword,
             }).catch(err => {
-                if (err.response && err.response.data) {
+                var weakPasswordErrors = getWeakPasswordErrors(err);
+                if (weakPasswordErrors) {
+                    setError(
+                        weakPasswordErrors.map(it => (
+                            translatePasswordPolicyError(it, translate)
+                        )).join(' ')
+                    );
+                }
+                else if (err.response && err.response.data) {
                     var { apiStatus, data } = err.response.data;
                     if (apiStatus === 'InvalidMessageSchema') {
                         var { ajvErrors } = data;
@@ -74,6 +88,8 @@ const Form = (ps) => {
     var { error, onSubmit } = ps;
 
     var [{ translate }] = useI18N();
+    var { record: selfRecord } = useContext(SelfContext) || {};
+    var { firstname, lastname, emails } = selfRecord?.gdpr?.state || {};
 
     var initialValues = {
         currentPassword: '',
@@ -91,7 +107,7 @@ const Form = (ps) => {
                 initialValues={ initialValues }
                 onSubmit={ onSubmit }
             >
-                {() => (
+                {(formikProps) => (
                     <>
                         <Fields.Password
                             label={ translate('Current Password') }
@@ -103,6 +119,10 @@ const Form = (ps) => {
                             label={ translate('New Password') }
                             dataXPath='$.newPassword'
                             required
+                        />
+                        <PasswordStrengthMeter
+                            password={ formikProps.values['$'].newPassword }
+                            context={{ firstname, lastname, emails }}
                         />
                         <Fields.Password
                             label={ translate('Repeat New Password') }

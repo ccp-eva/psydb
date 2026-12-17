@@ -125,6 +125,39 @@ module.exports = [
         en: 'Current password is invalid!',
         de: 'Aktuelles Passwort ist ungültig!'
     },
+    {
+        en: 'Password strength',
+        de: 'Passwortstärke'
+    },
+    { en: 'Very weak', de: 'Sehr schwach' },
+    { en: 'Weak', de: 'Schwach' },
+    { en: 'Fair', de: 'Mittel' },
+    { en: 'Good', de: 'Gut' },
+    { en: 'Strong', de: 'Stark' },
+    {
+        en: 'Password strength check is disabled (development only).',
+        de: 'Prüfung der Passwortstärke ist deaktiviert (nur für Entwicklung).'
+    },
+    {
+        en: 'Long passphrases of several words are easy to remember and hard to guess.',
+        de: 'Lange Passphrasen aus mehreren Wörtern sind leicht zu merken und schwer zu erraten.'
+    },
+    {
+        en: 'Password is too long (at most ${maxBytes} characters; umlauts count double).',
+        de: 'Das Passwort ist zu lang (höchstens ${maxBytes} Zeichen; Umlaute zählen doppelt).'
+    },
+    {
+        en: 'Password is too easy to guess; add a few more uncommon words.',
+        de: 'Das Passwort ist zu leicht zu erraten; ein paar weitere seltene Wörter hinzufügen.'
+    },
+    {
+        en: 'New password must differ from the current one.',
+        de: 'Das neue Passwort muss sich vom aktuellen unterscheiden.'
+    },
+    {
+        en: 'Password does not meet the requirements.',
+        de: 'Das Passwort erfüllt die Anforderungen nicht.'
+    },
     
     {
         en: 'Current Password',
