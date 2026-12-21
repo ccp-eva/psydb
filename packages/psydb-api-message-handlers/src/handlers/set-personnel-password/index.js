@@ -127,7 +127,15 @@ handler.triggerOtherSideEffects = async (options) => {
     );
 
     var recipient = getRecipientMail(record.gdpr.state.emails);
-    if (recipient) {
+    if (!recipient) {
+        return;
+    }
+    if (!config.smtp) {
+        console.warn('No smtp config; skipping password change mail');
+        return;
+    }
+
+    try {
         var { senderEmail, ...transportConfig } = config.smtp;
         var transport = nodemailer.createTransport({
             ...transportConfig
@@ -139,6 +147,9 @@ handler.triggerOtherSideEffects = async (options) => {
             subject: 'PsyDB - Password Change',
             text: `New Password: ${password}`,
         })
+    }
+    catch (e) {
+        console.error('Could not send password change mail:', e.message);
     }
 };
 

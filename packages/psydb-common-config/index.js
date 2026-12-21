@@ -7,7 +7,7 @@ var common = {
     },
     twoFactorAuth: {
         email: { isEnabled: false },
-        authenticator: { isEnabled: false },
+        authenticator: { isEnabled: true, enableRecoveryCodes: false },
     },
     apiKeyAuth: {
         isEnabled: true,

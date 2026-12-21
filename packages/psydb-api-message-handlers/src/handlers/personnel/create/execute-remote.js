@@ -26,9 +26,12 @@ var maybeSendPasswordMail = async (context, next = noop) => {
 
 
     var recipient = getRecipientMail(emails);
-    if (sendMail && canLogIn && recipient) {
-        var { senderEmail, ...transportConfig } = config.smtp;
+    if (sendMail && canLogIn && recipient && !config.smtp) {
+        console.warn('No smtp config; skipping account created mail');
+    }
+    else if (sendMail && canLogIn && recipient) {
         try {
+            var { senderEmail, ...transportConfig } = config.smtp;
             var transport = nodemailer.createTransport({
                 ...transportConfig
             });
@@ -41,6 +44,7 @@ var maybeSendPasswordMail = async (context, next = noop) => {
             });
         }
         catch (e) {
+            console.error('Could not send account created mail:', e.message);
             // XXX: addRemoteError()
             remoteErrors.push(
                 new ApiError(700, {
