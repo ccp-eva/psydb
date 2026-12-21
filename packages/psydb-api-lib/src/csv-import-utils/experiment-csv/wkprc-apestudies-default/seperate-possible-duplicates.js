@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:lib:csv-import-utils');
 var { keyBy } = require('@mpieva/psydb-core-utils');
 var { aggregateToArray } = require('@mpieva/psydb-mongo-adapter');
 
@@ -75,8 +76,8 @@ var seperatePossibleDuplicates = async (bag) => {
         }
     }
 
-    console.log(todo.experiments);
-    console.log(possibleDuplicates.experiments);
+    debug(todo.experiments);
+    debug(possibleDuplicates.experiments);
     return { todo, possibleDuplicates }
 }
 

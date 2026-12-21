@@ -227,7 +227,7 @@ var listEndpoint = async (context, next) => {
     );
 
     console.dir(ejson(stages), { depth: null });
-    console.log(aggregateItems);
+    debug(aggregateItems);
 
     for (var group of aggregateItems) {
         for (var dup of group) {

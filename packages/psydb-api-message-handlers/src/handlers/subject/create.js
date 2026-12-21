@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 var nanoid = require('nanoid');
 var jsonpointer = require('jsonpointer');
 var escapeRX = require('escape-string-regexp');
@@ -35,8 +36,8 @@ module.exports = GenericRecordHandler({
             timezone
         } = destructured;
        
-        console.log(additionalCreateProps);
-        console.log(timezone);
+        debug(additionalCreateProps);
+        debug(timezone);
         var { forceDuplicate } = additionalCreateProps;
 
         if (!forceDuplicate) {

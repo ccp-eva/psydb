@@ -42,7 +42,7 @@ describe('csv-column-remappers/subject', () => {
         var a = remapper.csv2obj({ colkey: 'some_string' });
         var b = remapper.csv2obj({ colkey: 'some_hsi_list[0]' });
 
-        console.log({ a, b });
+        //console.log({ a, b });
         expect(a).to.eql('gdpr.state.custom.some_string');
         expect(b).to.eql('scientific.state.custom.some_hsi_list.0');
     });
@@ -57,7 +57,7 @@ describe('csv-column-remappers/subject', () => {
             path: 'scientific.state.custom.some_hsi_list[0]'
         });
 
-        console.log({ a, b });
+        //console.log({ a, b });
         expect(a).to.eql([ 'some_string' ]);
         expect(b).to.eql([ 'some_hsi_list[0]' ]);
     })

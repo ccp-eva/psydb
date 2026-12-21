@@ -74,7 +74,7 @@ handler.triggerSystemEvents = async (handlerContext) => {
         'state.experimentOperatorTeamId': labTeamId
     }};
 
-   console.log(experimentUpdate);
+   debug(experimentUpdate);
 
     dispatch({
         collection: 'experiment',

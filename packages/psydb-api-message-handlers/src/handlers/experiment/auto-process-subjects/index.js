@@ -56,7 +56,7 @@ handler.triggerSystemEvents = async (handlerContext) => {
         .filter(it => it.participationStatus === 'unknown')
     );
 
-    console.log(todos);
+    debug(todos);
 
     var experimentUpdate = { $set: {
         ...todos.reduce((acc, it) => {
@@ -66,7 +66,7 @@ handler.triggerSystemEvents = async (handlerContext) => {
         'state.isPostprocessed': true
     }};
 
-   console.log(experimentUpdate);
+   debug(experimentUpdate);
 
     dispatch({
         collection: 'experiment',

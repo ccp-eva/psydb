@@ -70,7 +70,7 @@ var createProcessEvent = ({ eventMiddleware, ...rest }) => async (message) => {
 };
 
 var createSend = (processEvent, context) => async (message, onSuccess) => {
-    console.log(message.type);
+    debug(message.type);
     var { status, body } = await processEvent(message);
     if (status === 200) {
         var modified = body.data;

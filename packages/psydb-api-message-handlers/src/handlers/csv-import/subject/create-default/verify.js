@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 var { ejson, without } = require('@mpieva/psydb-core-utils');
 var { CRTSettingsList } = require('@mpieva/psydb-common-lib');
 var {
@@ -76,8 +77,8 @@ var tryPrepareImport = async (context, next) => {
     catch (e) {
         if (e instanceof CSVImportError) {
             // TODO
-            console.log(e);
-            console.log(e.getInfo());
+            debug(e);
+            debug(e.getInfo());
             throw new ApiError(409, 'cannot parse csv contents');
         }
         else {

@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 var { jsonpointer, compareIds } = require('@mpieva/psydb-core-utils');
 var { aggregateToArray } = require('@mpieva/psydb-mongo-adapter');
 var { fetchCRTSettings } = require('@mpieva/psydb-api-lib');
@@ -31,14 +32,14 @@ var maybeFixateExperimentTestingAges = async (bag) => {
     var dobField = subjectCRT.findOneCustomField({
         'props.isSpecialAgeFrameField': true
     });
-    console.log(dobField);
+    debug(dobField);
 
     if (!dobField) {
         return;
     }
     
     var dob = jsonpointer.get(subject, dobField.pointer);
-    console.log(dob);
+    debug(dob);
 
     if (!dob) {
         return;
@@ -61,7 +62,7 @@ var maybeFixateExperimentTestingAges = async (bag) => {
             compareIds(it.subjectId, subject._id)
         ))
 
-        console.log({ experimentId });
+        debug({ experimentId });
         await dispatch({
             collection: 'experiment',
             channelId: experimentId,
@@ -78,14 +79,14 @@ var maybeFixateParticipationTestingAges = async (bag) => {
     var dobField = subjectCRT.findOneCustomField({
         'props.isSpecialAgeFrameField': true
     });
-    console.log(dobField);
+    debug(dobField);
 
     if (!dobField) {
         return;
     }
     
     var dob = jsonpointer.get(subject, dobField.pointer);
-    console.log(dob);
+    debug(dob);
 
     if (!dob) {
         return;
@@ -106,7 +107,7 @@ var maybeFixateParticipationTestingAges = async (bag) => {
         SET[`${prefix}.${ix}.testingAge`] = testingAge;
     }
 
-    console.log(SET);
+    debug(SET);
 
     await dispatch({
         collection: 'subject',

@@ -1,9 +1,10 @@
 'use strict';
+var debug = require('debug')('psydb:api:lib:convert-constraints-to-mongo-path');
 var convertPointerToPath = require('./convert-pointer-to-path');
 
 var convertConstraintsToMongoPath = (constraints, options) => {
     options = options || {};
-    console.log(constraints);
+    debug(constraints);
     if (constraints === undefined) {
         return {};
     }

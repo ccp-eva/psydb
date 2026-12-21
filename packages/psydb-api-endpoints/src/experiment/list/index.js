@@ -94,7 +94,7 @@ var listEndpoint = async (context, next) => {
         a = unique(a);
     }
     debug('mingo end')
-    console.log(a);
+    debug(a);
     throw new Error();
 
     var crtypes = [
@@ -102,7 +102,7 @@ var listEndpoint = async (context, next) => {
         ...fromItems('/state/studyRecordType'),
         ...fromItems('/state/subjectData/subjectType')
     ]
-    console.log(crtypes);
+    debug(crtypes);
 
     // TODO: related crts
     //var relatedCustomRecordTypes = await fetchCRTLabelsManual(db, [

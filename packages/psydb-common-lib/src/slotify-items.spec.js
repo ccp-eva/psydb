@@ -20,7 +20,7 @@ describe('slotifyItems()', () => {
             slotDuration: 100,
         });
 
-        console.log(slotified);
+        //console.log(slotified);
     });
 
     it('slotifies via custom ptr', () => {
@@ -38,7 +38,7 @@ describe('slotifyItems()', () => {
             intervalPointer: '/foo'
         });
 
-        console.log(slotified);
+        //console.log(slotified);
     });
 
 });

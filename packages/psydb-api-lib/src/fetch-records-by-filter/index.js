@@ -221,7 +221,7 @@ var fetchRecordByFilter = async (bag) => {
     var totalRecordCount = (
         countResult && countResult[0] ? countResult[0].COUNT : 0
     );
-    console.log({ totalRecordCount });
+    debug({ totalRecordCount });
 
     var labelStage = undefined;
     if (recordLabelDefinition) {

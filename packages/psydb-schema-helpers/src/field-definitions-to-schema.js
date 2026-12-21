@@ -2,13 +2,13 @@
 var fields = require('@mpieva/psydb-schema-fields');
 
 var fieldDefinitionsToSchema = (fieldDefinitions) => {
-    console.log(fieldDefinitions);
+    //console.log(fieldDefinitions);
 
     var schemaProperties = {};
     for (var definition of fieldDefinitions) {
         var { key, type, props } = definition;
         
-        console.log(key, type);
+        //console.log(key, type);
         
         schemaProperties[key] = (
             fields[type](props)

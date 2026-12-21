@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:lib:rohrpost-channel-history');
 require('mingo/init/system');
 var { copy } = require('copy-anything');
 var { createUpdater } = require('mingo/updater');
@@ -18,10 +19,10 @@ var spoolEvents = (bag) => {
 
         var prev = copy(onto);
         var u = performUpdate(onto, ops, arrayFilters);
-        console.log({ it });
-        console.log({ u });
-        console.log(flatten(only({ from: prev, paths: u })));
-        console.log(flatten(only({ from: onto, paths: u })));
+        debug({ it });
+        debug({ u });
+        debug(flatten(only({ from: prev, paths: u })));
+        debug(flatten(only({ from: onto, paths: u })));
     }
 
     return [ onto, updates ];

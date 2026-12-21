@@ -50,7 +50,7 @@ var HelperSetItemRecordMessage = ({ op }) => {
         payload
     });
 
-    console.log(schema);
+    //console.log(schema);
 
     return schema;
 }

@@ -23,7 +23,7 @@ var OneofResolver = () => {
         ] = traverseArgs;
 
         if (currentData === undefined) {
-            console.log(
+            debug(
                 `skipping as data is undefined for ${inSchemaPointer}`
             );
             return;

@@ -132,7 +132,7 @@ var Driver = (options) => {
                     // relies on stack being a specific format
                     // NOTE: mabe at least instead of console
                     // use debug
-                    console.log(
+                    debug(
                         'REQUEST CONFIG:',
                         only({ from: e.response.config, paths: [
                             'baseURL', 'url', 'data'

@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 var { prepareStateUpdate } = require('@mpieva/psydb-api-message-handler-lib');
 
 var maybeOverrideNullEnd = require('./maybe-override-null-end');
@@ -12,7 +13,7 @@ var executeSystemEvents = async (context) => {
     var { study } = cache.get();
 
     await maybeOverrideNullEnd(context);
-    console.log(props.runningPeriod);
+    debug(props.runningPeriod);
 
     var { SET, UNSET } = prepareStateUpdate({
         values: props

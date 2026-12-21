@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:lib:fetch-related-labels-for-many');
 
 var createSchemaForRecordType =require('./create-schema-for-record-type');
 var fetchRelatedLabels = require('./fetch-related-labels');
@@ -13,7 +14,7 @@ var fetchRelatedLabelsForMany = async ({
     var resolveSchema = undefined;
 
     if (collectionName === 'customRecordType') {
-        console.log('related on CRT collection')
+        debug('related on CRT collection')
         var targetCollections = [];
         for (var it of records) {
             if (!targetCollections.includes(it.collection)) {

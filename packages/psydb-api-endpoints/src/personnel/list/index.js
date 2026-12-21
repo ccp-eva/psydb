@@ -84,7 +84,7 @@ var listEndpoint = async (context, next) => {
         }
     }, {});
     ///
-    console.log(constraints);
+    debug(constraints);
    
     var definedQuickSearch = convertFiltersToQueryPairs({
         filters, displayFields,

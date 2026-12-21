@@ -69,8 +69,8 @@ var lazyResolveZero = ({
         }
 
         if (!currentData.entries) {
-            console.log(inSchemaPointer);
-            console.log(currentData);
+            debug(inSchemaPointer);
+            debug(currentData);
         }
         for (var [index, dataItem] of currentData.entries()) {
             //console.log(dataItem);

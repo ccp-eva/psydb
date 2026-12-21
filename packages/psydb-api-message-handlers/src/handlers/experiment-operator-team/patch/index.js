@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 var { copy } = require('copy-anything');
 var {
     ApiError,
@@ -38,7 +39,7 @@ var handler = GenericRecordHandler({
             .countDocuments({ 'state.experimentOperatorTeamId': id })
         );
 
-        console.log(experimentCount);
+        debug(experimentCount);
         var full = Schema.Full({
             messageType: type,
             hasExperiments: experimentCount > 0

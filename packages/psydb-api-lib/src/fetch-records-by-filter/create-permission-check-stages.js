@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:lib:fetch-records-by-filter');
 var inline = require('@cdxoo/inline-string');
 
 var {
@@ -9,7 +10,7 @@ var {
 
 var createPermissionCheckStages = (bag) => {
     var { permissions, collection } = bag;
-    console.log(collection);
+    debug(collection);
 
     if (permissions.isRoot()) {
         return [];

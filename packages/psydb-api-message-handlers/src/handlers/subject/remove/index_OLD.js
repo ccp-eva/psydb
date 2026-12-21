@@ -47,7 +47,7 @@ handler.checkAllowedAndPlausible = async ({
         participatedInStudies
     }} = state;
 
-    console.log({
+    debug({
         invitedForExperiments,
         participatedInStudies
     });

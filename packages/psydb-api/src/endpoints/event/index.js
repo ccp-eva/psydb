@@ -41,7 +41,7 @@ var createMessageHandling = ({
             } = incomingMessage.payload;
 
             if (password, newPassword, currentPassword) {
-                console.log('redacting payload password');
+                debug('redacting payload password');
             }
             return {
                 ...incomingMessage,

@@ -10,7 +10,7 @@ var countExperimentSubjects = (options) => {
     var { subjectData } = experimentRecord.state;
     var count = 0;
     for (var it of subjectData) {
-        console.log({ subjectTypeKey, it });
+        //console.log({ subjectTypeKey, it });
         // FIXME: this might be obsolete wehn we actually remove subjects
         var isUnparticipated = (
             enums.unparticipationStatus.keys.includes(it.participationStatus)

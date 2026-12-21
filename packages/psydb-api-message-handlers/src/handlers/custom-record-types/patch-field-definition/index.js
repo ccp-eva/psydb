@@ -1,4 +1,5 @@
 'use strict';
+var debug = require('debug')('psydb:api:message-handlers');
 
 var allSchemaCreators = require('@mpieva/psydb-schema-creators');
 var { pathify } = require('@mpieva/psydb-core-utils');
@@ -114,7 +115,7 @@ var triggerSystemEvents = async (context) => {
     );
 
     var pathified = pathify(fieldProps, { prefix: `${fieldPath}.props`});
-    console.log(pathified);
+    debug(pathified);
 
     await dispatch({
         collection: 'customRecordType',
